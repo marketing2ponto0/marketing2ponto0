@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Marketing 2.0 — Muito mais que uma agência! Especializada em mídias sociais e crescimento digital, com tráfego pago já incluso." />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <meta name="theme-color" content="#A01313" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Marketing 2.0" />
+    <title>Marketing 2.0 — Muito mais que uma agência!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Nunito:wght@900&display=swap" rel="stylesheet" />
+    <style>
+      /* Padrão visual exato do site de e-books (valores copiados de lá) */
+      :root{
+        --red:#A01313; --red-dark:#bf1a1a; --red-light:#bf1a1a; --ouro:#C8A96E; --ouro-txt:#A01313;
+        --bg:#ffffff; --ink:#080808; --fg2:#3b3732; --ink-soft:#6f6a62;
+        --surface:#F8F5F0; --surface-2:#EFE9DF;
+        --border:#e3ddd3; --border-strong:#c9bfae;
+        --card:#F8F5F0;
+        --header-bg:rgba(255,255,255,.92);
+        --cta-bg:#080808;
+        --shadow-red:0 20px 50px -20px rgba(160,19,19,.45);
+      }
+      /* Padrão e-books: fundo claro sempre, logo original bordô no branco —
+         sem inversão automática no modo escuro do aparelho. */
+      :root{color-scheme:light}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth; overflow-x:clip}
+      body{
+        margin:0; background:var(--bg); color:var(--ink); overflow-x:clip;
+        font-family:Inter,system-ui,sans-serif;
+        -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+      }
+      h1,h2,h3,h4{font-family:Montserrat,sans-serif; letter-spacing:-.02em; margin:0}
+      p{margin:0}
+      a{color:inherit; text-decoration:none}
+      button{font-family:inherit; cursor:pointer; min-height:2.25rem}
+      img{max-width:100%}
+      ::selection{background:var(--red); color:#fff}
+      ::-webkit-scrollbar{width:8px}
+      ::-webkit-scrollbar-thumb{background:var(--red); border-radius:4px}
+      ::-webkit-scrollbar-track{background:var(--surface-2)}
+
+      .wrap{max-width:80rem; margin:0 auto; padding-left:1.25rem; padding-right:1.25rem}
+      @media(min-width:768px){.wrap{padding-left:1.5rem; padding-right:1.5rem}}
+      .hl{color:var(--red)}
+      .eyebrow{
+        font-family:Montserrat,sans-serif; font-weight:800; letter-spacing:4px;
+        font-size:12px; color:var(--ouro-txt); text-transform:uppercase;
+      }
+      .sec-head{max-width:48rem; margin:0 auto; text-align:center}
+      .sec-head h2{font-size:clamp(1.8rem,4.5vw,3rem); font-weight:800; line-height:1.08; margin-top:1.25rem}
+      .sec-head p{margin-top:1.1rem; font-size:1.05rem; line-height:1.6; color:var(--ink-soft)}
+      .section{padding:5rem 0}
+      @media(min-width:768px){.section{padding:6rem 0}}
+      .section-alt{background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border)}
+
+      .btn{
+        display:inline-flex; align-items:center; gap:.5rem; border-radius:999px;
+        padding:.85rem 1.6rem; font-size:.875rem; font-weight:700; border:1px solid transparent;
+        transition:background .2s,color .2s,border-color .2s,transform .2s;
+      }
+      .btn-red{background:var(--red); color:#fff; box-shadow:var(--shadow-red)}
+      .btn-red:hover{background:var(--red-dark)}
+      .btn-ghost{border-color:var(--border-strong); background:transparent; color:var(--ink)}
+      .btn-ghost:hover{background:var(--surface-2)}
+      .btn-white{background:#fff; color:#080808}
+      .btn-white:hover{background:#F1ECE4}
+      .btn svg{width:1rem; height:1rem; flex-shrink:0}
+
+      /* ---------- Header ---------- */
+      header.site{
+        position:sticky; top:0; z-index:40;
+        border-bottom:1px solid var(--border);
+        background:var(--header-bg); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      }
+      .header-in{display:flex; align-items:center; justify-content:space-between; gap:10px; height:68px; max-width:1180px; padding-left:20px; padding-right:20px}
+      .logo-link{display:flex; align-items:center; flex-shrink:0}
+      .logo-link img{display:block; height:34px; width:auto; max-width:none; object-fit:contain}
+      @media(max-width:380px){.logo-link img{height:30px}}
+      nav.main{display:none; align-items:center; gap:1.3rem; font-size:.84rem; color:var(--ink-soft); white-space:nowrap}
+      @media(min-width:1024px){nav.main{display:flex}}
+      nav.main a{padding:.5rem 0; font-weight:600; transition:color .2s}
+      nav.main a:hover{color:var(--ink)}
+      nav.main a.active{color:var(--red)}
+      .header-cta{display:none}
+      @media(min-width:1024px){.header-cta{display:inline-flex; padding:.6rem 1.25rem}}
+      .burger{
+        display:inline-flex; width:2.75rem; height:2.75rem; align-items:center; justify-content:center;
+        border-radius:.6rem; border:1px solid var(--border); background:transparent; color:var(--ink);
+      }
+      .burger svg{width:1.3rem; height:1.3rem}
+      @media(min-width:1024px){.burger{display:none}}
+      .mobile-menu{display:none; border-top:1px solid var(--border); background:var(--header-bg)}
+      .mobile-menu.open{display:block}
+      .mobile-menu nav{display:flex; flex-direction:column; gap:.25rem; padding:1rem 1.5rem 1.25rem; font-size:.95rem}
+      .mobile-menu a{padding:.8rem .75rem; border-radius:.6rem; color:var(--ink-soft); font-weight:600}
+      .mobile-menu a:hover,.mobile-menu a.active{background:var(--surface-2); color:var(--ink)}
+      .mobile-menu .btn{margin-top:.6rem; justify-content:center}
+
+      /* ---------- Views ---------- */
+      .view{display:none}
+      .view.active{display:block}
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative; overflow:hidden}
+      .hero-grid{display:grid; gap:2.5rem; align-items:center; padding-top:56px; padding-bottom:30px}
+      @media(min-width:1024px){.hero-grid{grid-template-columns:1fr 1fr; gap:3.5rem}}
+      .hero h1{font-family:Montserrat,sans-serif; font-weight:900; font-size:clamp(32px,6vw,58px); line-height:.98; margin:12px 0 14px; text-transform:uppercase; letter-spacing:-1px}
+      .hero .lead{max-width:580px; color:var(--fg2); font-size:17px; line-height:1.55; margin:0}
+      .hero .lead b{color:var(--ink)}
+      .hero-actions{margin-top:2rem; display:flex; flex-wrap:wrap; gap:.75rem}
+      .hero-stats{margin-top:3rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; max-width:28rem}
+      .hero-stats .num{font-size:1.9rem; font-weight:900; color:var(--red); line-height:1}
+      .hero-stats .lbl{margin-top:.35rem; font-size:.72rem; color:var(--ink-soft); line-height:1.35}
+      .perf-card{
+        position:relative; border:1px solid var(--border); border-radius:1.4rem;
+        background:var(--card); padding:1.6rem; box-shadow:0 24px 60px -30px rgba(8,8,8,.25);
+      }
+      @media(min-width:768px){.perf-card{padding:2rem}}
+      .perf-top{display:flex; align-items:center; justify-content:space-between}
+      .perf-top .t1{font-size:.75rem; color:var(--ink-soft)}
+      .perf-top .t2{font-weight:800}
+      .live-pill{background:rgba(160,19,19,.12); color:var(--red); font-size:.68rem; font-weight:800; padding:.3rem .7rem; border-radius:999px; text-transform:uppercase; letter-spacing:.06em}
+      .perf-rows{margin-top:1.5rem; display:flex; flex-direction:column; gap:1rem}
+      .perf-row{display:flex; align-items:center; gap:.75rem; font-size:.875rem}
+      .perf-dot{width:.65rem; height:.65rem; border-radius:50%; flex-shrink:0}
+      .perf-name{width:5.5rem; flex-shrink:0; font-weight:600}
+      .perf-bar{flex:1; height:.5rem; border-radius:999px; background:var(--surface-2); overflow:hidden}
+      .perf-fill{height:100%; border-radius:999px}
+      .perf-pct{font-size:.75rem; font-family:ui-monospace,monospace; color:var(--ink-soft); width:2.5rem; text-align:right}
+      .perf-nums{margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; text-align:center}
+      .perf-nums .v{font-size:1.15rem; font-weight:800}
+      .perf-nums .v.red{color:var(--red)}
+      .perf-nums .k{font-size:.6rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-top:.2rem}
+      .perf-conv{
+        margin-top:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;
+        border-radius:1rem; padding:1rem 1.25rem; background:linear-gradient(90deg,var(--red-dark),var(--red)); color:#fff;
+      }
+      .perf-conv .k{font-size:.62rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; opacity:.85}
+      .perf-conv .v{font-size:1.5rem; font-weight:900}
+
+      /* ---------- Marquee ---------- */
+      .marquee-band{border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--surface); padding:2rem 0; overflow:hidden}
+      .marquee-band .cap{font-size:.7rem; text-transform:uppercase; letter-spacing:.2em; color:var(--red); font-weight:800; margin-bottom:1.4rem}
+      .marquee{overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+      .marquee + .marquee{margin-top:1rem}
+      .marquee-track{display:flex; gap:2.5rem; width:max-content; white-space:nowrap; font-weight:800; font-size:1rem; color:var(--ink-soft)}
+      .marquee-track span{transition:color .2s}
+      .marquee-track span:hover{color:var(--red)}
+      .mq-left{animation:mqL 32s linear infinite}
+      .mq-right{animation:mqR 32s linear infinite}
+      .marquee-band:hover .mq-left,.marquee-band:hover .mq-right{animation-play-state:paused}
+      @keyframes mqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      @keyframes mqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+      @media (prefers-reduced-motion: reduce){
+        .mq-left,.mq-right{animation:none}
+        html{scroll-behavior:auto}
+      }
+
+      /* ---------- Cards ---------- */
+      .grid-3{display:grid; gap:1rem}
+      @media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+      .grid-2{display:grid; gap:1rem}
+      @media(min-width:768px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+      @media(min-width:1024px){.grid-2-lg3{grid-template-columns:repeat(3,1fr)}}
+      .card{
+        border:1px solid var(--border); background:var(--card); border-radius:1rem;
+        padding:2rem; display:flex; flex-direction:column;
+        transition:border-color .25s, box-shadow .25s, transform .25s;
+      }
+      .card:hover{border-color:var(--red); box-shadow:0 18px 40px -22px rgba(8,8,8,.28); transform:translateY(-4px)}
+      .icon-box{
+        width:3rem; height:3rem; display:grid; place-items:center; border-radius:.8rem; flex-shrink:0;
+        background:linear-gradient(135deg,var(--red),var(--red-dark)); color:#fff;
+        transition:background .25s,color .25s;
+      }
+      .icon-box svg{width:1.35rem; height:1.35rem}
+      .card:hover .icon-box{background:#080808; color:#fff}
+      .card h3{font-size:1.1rem; font-weight:800; margin-top:1.25rem; transition:color .2s}
+      .card:hover h3{color:var(--red)}
+      .card .desc{margin-top:.6rem; font-size:.9rem; line-height:1.65; color:var(--ink-soft); flex:1}
+      .check-list{list-style:none; margin:1.25rem 0 0; padding:0; display:flex; flex-direction:column; gap:.55rem}
+      .check-list li{display:flex; align-items:flex-start; gap:.55rem; font-size:.8rem; color:var(--ink-soft); line-height:1.5}
+      .check-list svg{width:.9rem; height:.9rem; color:var(--red); flex-shrink:0; margin-top:.15rem}
+      .badge{
+        align-self:flex-start; margin-top:1.5rem; border:1px solid rgba(160,19,19,.4);
+        background:rgba(160,19,19,.07); color:var(--red); border-radius:999px;
+        padding:.3rem .8rem; font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em;
+      }
+
+      /* MVV */
+      .mvv-label{font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.2em; color:var(--red)}
+      .wide-panel{
+        margin-top:2.5rem; border:1px solid var(--border); background:var(--card); border-radius:1rem; padding:2rem;
+        transition:border-color .25s, box-shadow .25s;
+      }
+      @media(min-width:768px){.wide-panel{padding:2.5rem}}
+      .wide-panel:hover{border-color:var(--red); box-shadow:0 18px 40px -22px rgba(8,8,8,.28)}
+      .wide-grid{display:grid; gap:2.5rem}
+      @media(min-width:1024px){.wide-grid{grid-template-columns:2fr 1fr}}
+      .wide-panel h2{font-size:1.4rem; font-weight:800}
+      .wide-panel .body{margin-top:1.25rem; font-size:.95rem; line-height:1.75; color:var(--ink-soft); white-space:pre-line}
+      .bullet-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1rem}
+      .bullet-list li{display:flex; align-items:flex-start; gap:.75rem; font-size:.9rem; line-height:1.55}
+      .bullet-ic{width:1.5rem; height:1.5rem; display:grid; place-items:center; border-radius:.5rem; background:var(--red); color:#fff; flex-shrink:0; margin-top:.05rem}
+      .bullet-ic svg{width:.85rem; height:.85rem}
+
+      /* Diferenciais (home list) */
+      .dif-split{display:grid; gap:3rem; align-items:center}
+      @media(min-width:1024px){.dif-split{grid-template-columns:1fr 1fr; gap:5rem}}
+      .dif-split h2{font-size:clamp(2rem,4.5vw,3.4rem); font-weight:900; line-height:1.12; margin-top:1.25rem}
+      .dif-split .txt{margin-top:2rem; display:flex; flex-direction:column; gap:1.25rem; font-size:1rem; line-height:1.7; color:var(--ink-soft); max-width:32rem}
+      .dif-split .txt b{color:var(--ink)}
+      .dif-list{display:flex; flex-direction:column; gap:.75rem}
+      .dif-item{
+        position:relative; display:flex; align-items:center; gap:1rem;
+        border:1px solid var(--border); background:var(--card); border-radius:.8rem; padding:1.15rem 1.25rem;
+        transition:border-color .25s;
+      }
+      .dif-item:hover{border-color:rgba(160,19,19,.5)}
+      .dif-item .icon-box{width:2.6rem; height:2.6rem; border-radius:.6rem; background:rgba(160,19,19,.1); color:var(--red)}
+      .dif-item:hover .icon-box{background:var(--red); color:#fff}
+      .dif-item .icon-box svg{width:1.2rem; height:1.2rem}
+      .dif-item h3{font-size:.98rem; font-weight:800; margin:0}
+      .dif-item p{font-size:.83rem; color:var(--ink-soft); margin-top:.2rem; line-height:1.5}
+
+      /* Processo */
+      .proc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem}
+      @media(min-width:768px){.proc-grid{display:flex; gap:1rem}}
+      .proc-step{flex:1; text-align:center; position:relative}
+      .proc-num{
+        width:5rem; height:5rem; margin:0 auto; display:grid; place-items:center; border-radius:1.2rem;
+        background:var(--card); border:1px solid var(--border); box-shadow:0 10px 25px -12px rgba(8,8,8,.2);
+        font-size:1.8rem; font-weight:900; color:var(--red); transition:background .3s,color .3s;
+      }
+      @media(min-width:768px){.proc-num{width:6rem; height:6rem; font-size:2.2rem}}
+      .proc-step:hover .proc-num{background:var(--red); color:#fff}
+      .proc-step h3{font-size:1rem; font-weight:800; margin-top:1.25rem}
+      .proc-step p{font-size:.82rem; color:var(--ink-soft); line-height:1.6; margin-top:.6rem; max-width:15rem; margin-left:auto; margin-right:auto}
+      .proc-card .big-num{font-size:3rem; font-weight:900; line-height:1}
+      .proc-card:hover .big-num{color:var(--red)}
+
+      /* Motion (telas reais do sistema) */
+      .motion{position:relative; margin-top:1.5rem; border-radius:1rem; overflow:hidden; background:#080808; aspect-ratio:48/25; border:1px solid var(--border); box-shadow:0 24px 50px -24px rgba(8,8,8,.45)}
+      .motion img.slide{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0; transition:opacity .8s ease}
+      .motion img.slide.on{opacity:1; animation:kenburns 7s ease forwards}
+      @keyframes kenburns{from{transform:scale(1.01)}to{transform:scale(1.07)}}
+      .motion-legenda{
+        position:absolute; top:.8rem; left:.8rem; max-width:min(78%,26rem);
+        background:rgba(8,8,8,.82); color:#fff; border-radius:.7rem; padding:.55rem .8rem;
+        backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+      }
+      .motion-legenda .n{font-size:.58rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#C8A96E}
+      .motion-legenda .t{font-size:.85rem; font-weight:800; line-height:1.3; margin-top:.15rem}
+      @media(max-width:560px){
+        .motion-legenda{top:.45rem; left:.45rem; max-width:88%; padding:.35rem .6rem; border-radius:.55rem}
+        .motion-legenda .n{display:none}
+        .motion-legenda .t{font-size:.68rem; margin-top:0; line-height:1.25}
+        .motion-cap{display:none}
+        .motion-bar{padding:.5rem .6rem}
+        .motion-play{padding:.5rem .85rem; font-size:.72rem}
+      }
+      @media (prefers-reduced-motion: reduce){.motion img.slide.on{animation:none}}
+      .motion-bar{position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; gap:.75rem; padding:.8rem 1rem; background:linear-gradient(transparent, rgba(0,0,0,.78)); color:#fff}
+      .motion-play{display:inline-flex; align-items:center; gap:.5rem; background:var(--red); color:#fff; border:none; border-radius:999px; padding:.6rem 1.1rem; font-weight:800; font-size:.8rem}
+      .motion-play:hover{background:var(--red-dark)}
+      .motion-dots{display:flex; gap:.4rem; margin-left:auto}
+      .motion-dots button{width:.55rem; height:.55rem; min-height:0; border-radius:50%; border:none; padding:0; background:rgba(255,255,255,.45)}
+      .motion-dots button.on{background:#fff; transform:scale(1.25)}
+      .motion-prog{position:absolute; left:0; bottom:0; height:3px; background:var(--red-light); width:0}
+      .motion-cap{font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.9}
+
+      /* Grupo */
+      .logo-plate{
+        height:5.5rem; border-radius:.8rem; background:#fff; border:1px solid var(--border);
+        display:flex; align-items:center; justify-content:center; gap:.7rem;
+        padding:.9rem 1.1rem; overflow:hidden; text-align:center;
+      }
+      .logo-plate img{max-height:100%; max-width:100%; width:auto; object-fit:contain}
+      .logo-plate .logo-text{font-weight:900; font-size:1.05rem; letter-spacing:-.01em; color:#080808; text-align:left; line-height:1.15}
+      .logo-plate .logo-text small{display:block; font-size:.58rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--red); margin-top:.2rem}
+      .logo-plate.plate-dark{background:#000; border-color:#000}
+      .grupo-card .tag{font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:var(--ink-soft); margin-top:.35rem}
+      .grupo-card:hover .tag{color:var(--red)}
+      .grupo-link{margin-top:1.5rem; display:inline-flex; align-items:center; gap:.4rem; font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.12em; color:var(--red)}
+      .grupo-link svg{width:.85rem; height:.85rem}
+
+      /* Notícias (matérias da Marketing 2.0 no MKT Portal) */
+      .news-grid{display:grid; gap:1rem; max-width:52rem; margin:3.5rem auto 0}
+      .news-card{
+        border:1px solid var(--border); background:var(--card); border-radius:1rem; overflow:hidden;
+        display:grid; grid-template-columns:104px 1fr;
+        transition:border-color .25s, box-shadow .25s, transform .25s;
+      }
+      @media(min-width:768px){.news-card{grid-template-columns:168px 1fr}}
+      .news-card:hover{border-color:var(--red); box-shadow:0 18px 40px -22px rgba(8,8,8,.28); transform:translateY(-3px)}
+      .news-card .news-img{overflow:hidden; background:#080808; min-height:100%}
+      .news-card .news-img img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
+      .news-body{padding:1.15rem 1.25rem; display:flex; flex-direction:column; flex:1; min-width:0}
+      @media(min-width:768px){.news-body{padding:1.4rem 1.6rem}}
+      .news-meta{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .75rem; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft)}
+      .news-meta .news-tag{background:var(--red); color:#fff; border-radius:999px; padding:.28rem .7rem; letter-spacing:.08em}
+      .news-card h3{font-size:1.15rem; font-weight:800; line-height:1.35; margin-top:.9rem; transition:color .2s}
+      .news-card:hover h3{color:var(--red)}
+      .news-card .news-sum{margin-top:.65rem; font-size:.9rem; line-height:1.65; color:var(--ink-soft); flex:1}
+      .news-link{margin-top:1.4rem; display:inline-flex; align-items:center; gap:.45rem; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.12em; color:var(--red)}
+      .news-link svg{width:.9rem; height:.9rem}
+      .news-cta{margin-top:2.5rem; text-align:center}
+      @media(max-width:767px){
+        .news-grid{margin-top:2.25rem; gap:.85rem}
+        .news-card h3{font-size:1rem; margin-top:.65rem}
+        .news-card .news-sum{font-size:.85rem; line-height:1.55}
+        .news-link{margin-top:1rem}
+      }
+
+      /* Depoimentos */
+      .stars{color:var(--red); letter-spacing:.25em; font-size:.85rem; margin-top:1.25rem}
+      .quote{font-style:italic; font-size:.98rem; line-height:1.7; margin-top:1rem; flex:1}
+      .person{margin-top:2rem; padding-top:1.75rem; border-top:1px solid var(--border); display:flex; align-items:center; gap:1rem}
+      .avatar{
+        width:3rem; height:3rem; display:grid; place-items:center; border-radius:50%; flex-shrink:0;
+        border:1px solid rgba(160,19,19,.35); background:rgba(160,19,19,.06); color:var(--red);
+        font-weight:800; font-size:.85rem;
+      }
+      .person .nm{font-weight:800; font-size:.95rem}
+      .person .rl{font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-top:.15rem}
+
+      /* CTA band */
+      .cta-band{
+        background:#080808; color:#fff; padding:4rem 0; position:relative; overflow:hidden;
+      }
+      .cta-band::before{
+        content:""; position:absolute; inset:0;
+        background:radial-gradient(ellipse 60% 90% at 100% 0%, rgba(160,19,19,.45), transparent 60%);
+        pointer-events:none;
+      }
+      .cta-in{position:relative; display:flex; flex-direction:column; gap:2rem}
+      @media(min-width:768px){.cta-in{flex-direction:row; align-items:center; justify-content:space-between}}
+      .cta-in .k{font-size:.7rem; text-transform:uppercase; letter-spacing:.2em; color:#C8A96E; font-weight:800}
+      .cta-in h2{font-size:clamp(1.6rem,3.5vw,2.3rem); font-weight:900; line-height:1.2; margin-top:.75rem; max-width:38rem}
+      .cta-in h2 .hl{color:#bf1a1a}
+
+      /* Page header */
+      .page-head{padding:4.5rem 0 0}
+      @media(min-width:768px){.page-head{padding:5.5rem 0 0}}
+      .page-head h1{font-size:clamp(2.2rem,5.5vw,3.6rem); font-weight:900; line-height:1.08; margin-top:1.25rem}
+
+      /* Portfolio */
+      .pf-list{display:flex; flex-direction:column; gap:3rem; margin-top:3.5rem}
+      .pf-item{
+        position:relative; border:1px solid var(--border); border-radius:1.4rem; overflow:hidden;
+        background:var(--card); box-shadow:0 16px 40px -24px rgba(8,8,8,.25);
+        transition:transform .25s, box-shadow .25s;
+      }
+      .pf-item:hover{transform:translateY(-4px); box-shadow:0 24px 50px -24px rgba(8,8,8,.3)}
+      .pf-item img{display:block; width:100%; height:auto}
+      .pf-num{
+        position:absolute; top:1rem; right:1rem; background:rgba(0,0,0,.6); color:#fff;
+        font-size:.65rem; font-weight:800; padding:.35rem .7rem; border-radius:999px; backdrop-filter:blur(4px);
+      }
+      .pf-expand{
+        position:absolute; bottom:1rem; right:1rem; width:2.75rem; height:2.75rem; border:none;
+        display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.92); color:var(--red);
+        box-shadow:0 8px 20px rgba(0,0,0,.25); opacity:0; transition:opacity .2s, background .2s, color .2s;
+      }
+      .pf-item:hover .pf-expand{opacity:1}
+      .pf-expand:hover{background:var(--red); color:#fff}
+      .pf-expand svg{width:1.15rem; height:1.15rem}
+      @media (hover:none){.pf-expand{opacity:1}}
+      .pf-cta{margin-top:4rem; text-align:center}
+      .pf-cta p{color:var(--ink-soft); margin-bottom:1.75rem}
+      .pf-cta .row{display:flex; flex-wrap:wrap; justify-content:center; gap:1rem}
+
+      /* Fullscreen viewer */
+      .viewer{
+        position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.96);
+        display:none; align-items:center; justify-content:center; padding:1rem;
+      }
+      .viewer.open{display:flex}
+      .viewer img{max-height:100%; max-width:100%; object-fit:contain}
+      .viewer button{
+        border:none; background:rgba(255,255,255,.14); color:#fff; border-radius:999px;
+        display:inline-flex; align-items:center; gap:.4rem; font-weight:700; font-size:.75rem;
+        transition:background .2s,color .2s;
+      }
+      .viewer button:hover{background:var(--red); color:#fff}
+      .viewer button svg{width:1.2rem; height:1.2rem}
+      .v-close{position:absolute; top:1.25rem; right:1.25rem; padding:.7rem 1.1rem}
+      .v-prev,.v-next{position:absolute; top:50%; transform:translateY(-50%); width:3rem; height:3rem; justify-content:center; padding:0}
+      .v-prev{left:1rem}.v-next{right:1rem}
+      .v-counter{
+        position:absolute; bottom:1.5rem; left:50%; transform:translateX(-50%);
+        display:flex; align-items:center; gap:.75rem; background:rgba(255,255,255,.14);
+        padding:.55rem 1rem; border-radius:999px; color:#fff; font-size:.75rem; font-weight:700;
+      }
+      .v-counter .sep{width:1px; height:1rem; background:rgba(255,255,255,.3)}
+      .v-counter button{background:transparent; padding:.2rem .3rem; min-height:0}
+
+      /* Contato */
+      .contact-grid{display:grid; gap:3rem; align-items:start}
+      @media(min-width:1024px){.contact-grid{grid-template-columns:1fr 1fr}}
+      .contact-card{
+        display:flex; align-items:center; gap:1rem; border:1px solid var(--border); background:var(--card);
+        border-radius:1rem; padding:1.1rem 1.25rem; transition:border-color .25s, box-shadow .25s, transform .25s;
+      }
+      .contact-card:hover{border-color:var(--red); box-shadow:0 16px 34px -20px rgba(8,8,8,.25); transform:translateY(-2px)}
+      .contact-card .icon-box{width:2.8rem; height:2.8rem; border-radius:.7rem; background:var(--red); color:#fff}
+      .contact-card .icon-box svg{width:1.25rem; height:1.25rem}
+      .contact-card .k{font-size:.75rem; color:var(--ink-soft)}
+      .contact-card .v{font-weight:700; font-size:.98rem; margin-top:.1rem; word-break:break-word}
+      .contact-stack{display:flex; flex-direction:column; gap:1rem; margin-top:2rem}
+      .social-chips{display:flex; flex-wrap:wrap; gap:.5rem; padding-top:.5rem}
+      .social-chips a{
+        padding:.5rem .85rem; border-radius:.55rem; background:var(--ink); color:#fff;
+        font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; transition:background .2s;
+      }
+      .social-chips a:hover{background:var(--red); color:#fff}
+      form.lead{
+        border:1px solid var(--border); border-radius:1rem; background:var(--card);
+        padding:1.6rem; display:flex; flex-direction:column; gap:1rem;
+      }
+      @media(min-width:768px){form.lead{padding:2rem}}
+      .form-2{display:grid; gap:1rem}
+      @media(min-width:640px){.form-2{grid-template-columns:1fr 1fr}}
+      label.f{display:block}
+      label.f span{display:block; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:.5rem}
+      label.f input, label.f select, label.f textarea{
+        width:100%; border:1px solid var(--border-strong); background:var(--bg); color:var(--ink);
+        border-radius:.6rem; padding:.8rem 1rem; font-size:.9rem; font-family:inherit;
+        transition:border-color .2s; min-height:2.75rem;
+      }
+      label.f textarea{resize:vertical}
+      label.f input:focus, label.f select:focus, label.f textarea:focus{outline:none; border-color:var(--red)}
+      .form-note{font-size:.7rem; color:var(--ink-soft); text-align:center; line-height:1.5}
+      .sent-box{text-align:center; padding:2.5rem 0}
+      .sent-box .ok{
+        width:3.5rem; height:3.5rem; margin:0 auto; display:grid; place-items:center; border-radius:50%;
+        background:rgba(160,19,19,.12); color:var(--red);
+      }
+      .sent-box .ok svg{width:1.5rem; height:1.5rem}
+      .sent-box h3{font-size:1.25rem; font-weight:800; margin-top:1.25rem}
+      .sent-box p{margin-top:.6rem; font-size:.9rem; color:var(--ink-soft); line-height:1.6}
+
+      /* Grupo detail */
+      .back-link{display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; color:var(--ink-soft); font-weight:600; padding:.5rem 0; min-height:2.25rem}
+      .back-link:hover{color:var(--red)}
+      .back-link svg{width:1rem; height:1rem}
+      .detail-panel{
+        margin-top:2rem; border:1px solid var(--border); border-radius:1rem; padding:2rem;
+        background:linear-gradient(135deg, rgba(160,19,19,.06), transparent 55%), var(--card);
+      }
+      @media(min-width:768px){.detail-panel{padding:2.5rem}}
+      .detail-panel .lead-txt{margin-top:1.5rem; font-size:1.05rem; line-height:1.75}
+      .detail-bullets{list-style:none; margin:2rem 0 0; padding:0; display:grid; gap:.8rem}
+      @media(min-width:640px){.detail-bullets{grid-template-columns:1fr 1fr}}
+      .detail-bullets li{display:flex; align-items:flex-start; gap:.7rem; font-size:.9rem; line-height:1.55}
+      .detail-bullets svg{width:1rem; height:1rem; color:var(--red); flex-shrink:0; margin-top:.2rem}
+      .others-title{font-size:.8rem; text-transform:uppercase; letter-spacing:.16em; color:var(--ink-soft); font-weight:700; margin-top:3rem}
+
+      /* Rodapé padrão Marketing 2.0: bloco preto + tarja branca */
+      footer.site{margin-top:60px; font-family:Montserrat,sans-serif}
+      .footer-black{background:#000; border-top:4px solid #a01313; color:#fff}
+      .footer-black-in{display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:28px 20px 26px; max-width:1120px; margin:0 auto}
+      .footer-brand{font-weight:900; font-size:20px; letter-spacing:-.3px; color:#a01313; white-space:nowrap}
+      .footer-brand .branco{font-style:normal; font-weight:900; color:#fff; margin-left:5px}
+      .footer-sub{margin:5px 0 0; font-size:12px; color:#fff}
+      .footer-slogan{margin:5px 0 0; color:#bf1a1a; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; font-weight:600}
+      .footer-pill{
+        align-self:flex-start; font-size:12px; font-weight:800; color:#fff;
+        border:1px solid #a01313; padding:8px 14px; border-radius:30px; white-space:nowrap;
+      }
+      .footer-nav{display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; align-self:stretch; font-size:.8rem}
+      .footer-nav a{color:rgba(255,255,255,.72); font-weight:600; padding:.35rem 0}
+      .footer-nav a:hover{color:#fff}
+      .footer-social{display:flex; gap:.35rem; align-items:center; margin-left:auto}
+      .footer-social a{display:grid; place-items:center; width:2.25rem; height:2.25rem; color:rgba(255,255,255,.72)}
+      .footer-social svg{width:1.05rem; height:1.05rem}
+      .footer-social a:hover{color:#bf1a1a}
+      .footer-white{background:#fff; border-top:1px solid #e5e5e5; color:#000; font-size:11.5px}
+      .footer-white-in{
+        display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;
+        padding:12px 20px;
+        padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+        font-size:11.5px; color:#000;
+      }
+      .footer-white-in span{white-space:nowrap}
+      @media(max-width:520px){.footer-white-in{justify-content:center; text-align:center; font-size:10px; padding:12px 10px; padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}}
+      .footer-dev{display:flex; align-items:center; gap:8px; color:#000; font-weight:600}
+      .footer-dev img{display:block; height:20px; width:auto; max-width:none; object-fit:contain}
+
+      .wa-float{
+        position:fixed; right:1rem; z-index:50;
+        bottom:calc(1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+        width:3.25rem; height:3.25rem; display:grid; place-items:center;
+        transition:transform .2s;
+      }
+      @media(min-width:768px){.wa-float{right:1.5rem; width:3.5rem; height:3.5rem}}
+      .wa-float:hover{transform:scale(1.07)}
+      .wa-float svg{width:100%; height:100%; filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
+
+      /* Logos originais em lockup (ícone + nome, como nos sites) */
+      .lockup{display:flex; align-items:center; gap:.65rem; text-align:left}
+      .lockup .lk-main{font-weight:900; font-size:1.3rem; letter-spacing:-.02em; line-height:1.05; color:#080808; white-space:nowrap}
+      .lockup .lk-sub{display:block; font-size:.66rem; font-weight:700; margin-top:.15rem}
+      .lockup-buski .lk-main .ki{color:#DF2B1D}
+      .lockup-buski .lk-sub{color:#DF2B1D}
+      .lockup-buski svg{width:2.6rem; height:2.6rem; flex-shrink:0}
+      .lockup-agenda .lk-main{color:#0A6B8A; font-family:"Nunito","Montserrat",sans-serif; font-size:1.45rem}
+      .agenda-mark{
+        width:2.6rem; height:2.6rem; border-radius:.65rem; flex-shrink:0;
+        background:linear-gradient(135deg,#0A6B8A,#00B4D8); display:grid; place-items:center;
+        box-shadow:0 3px 10px rgba(10,107,138,.3);
+      }
+      .agenda-mark svg{width:1.35rem; height:1.35rem; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+      .lockup-leads img{height:2.5rem; width:auto}
+      .lockup-leads .lk-main .prontos{color:#A01313}
+      .lockup-leads .lk-sub{color:rgba(8,8,8,.55); font-weight:600}
+      .logo-plate.plate-dark{padding:.45rem .8rem}
+      .logo-plate.plate-full{padding:.3rem .5rem}
+      .logo-plate.plate-full img{object-fit:contain}
+      .logo-plate.plate-icon img{height:3.4rem; width:auto; max-width:3.4rem; object-fit:contain}
+      .logo-plate.plate-icon .logo-text{font-size:1.15rem}
+
+      /* ---------- Mobile ---------- */
+      @media(max-width:767px){
+        .section{padding:3.25rem 0}
+        .sec-head h2{font-size:1.65rem}
+        .sec-head p{font-size:.98rem}
+        .eyebrow{letter-spacing:3px}
+        .hero-grid{padding-top:38px; padding-bottom:22px}
+        .hero-actions{margin-top:1.6rem}
+        .hero-actions .btn{flex:1 1 100%; justify-content:center; padding:1rem 1.4rem}
+        @media(min-width:480px){.hero-actions .btn{flex:1 1 auto}}
+        .hero-stats{gap:1rem; margin-top:2.25rem}
+        .hero-stats .num{font-size:1.45rem}
+        .perf-card{padding:1.25rem}
+        .perf-name{width:4.4rem; font-size:.8rem}
+        .perf-nums .v{font-size:1rem}
+        .perf-conv .v{font-size:1.25rem}
+        .card{padding:1.4rem}
+        .wide-panel{padding:1.4rem}
+        .detail-panel{padding:1.4rem}
+        .logo-plate{height:5.25rem; padding:.7rem .9rem}
+        .lockup .lk-main{font-size:1.15rem}
+        .lockup-agenda .lk-main{font-size:1.3rem}
+        .page-head{padding-top:3rem}
+        .page-head h1{font-size:2rem}
+        .cta-band{padding:3rem 0}
+        .cta-in .btn{justify-content:center; width:100%}
+        .proc-grid{gap:1.75rem 1rem}
+        .proc-num{width:4.2rem; height:4.2rem; font-size:1.5rem}
+        .contact-card{padding:1rem}
+        form.lead{padding:1.25rem}
+        .pf-list{gap:1.75rem; margin-top:2.25rem}
+        .motion{aspect-ratio:16/10}
+        .footer-social{margin-left:0}
+        .v-prev{left:.4rem}.v-next{right:.4rem}
+        .v-prev,.v-next{width:2.6rem; height:2.6rem}
+        .marquee-track{font-size:.9rem; gap:2rem}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="logo-link" href="#" data-nav="home" aria-label="Marketing 2.0 — início">
+          <img src="assets/logo.png" alt="Marketing 2.0 — Muito mais que uma agência!" width="1815" height="350" />
+        </a>
+        <nav class="main" id="mainNav" aria-label="Navegação principal"></nav>
+        <a class="btn btn-red header-cta" href="#" data-nav="contato">Falar agora
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg id="burgerOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <svg id="burgerClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <nav id="mobileNav" aria-label="Navegação móvel"></nav>
+      </div>
+    </header>
+
+    <main id="app"></main>
+
+    <footer class="site">
+      <div class="footer-black">
+        <div class="footer-black-in">
+          <div>
+            <div class="footer-brand">Marketing<span class="branco">2.0</span></div>
+            <p class="footer-sub">Agência especializada em mídias sociais e crescimento digital.</p>
+            <p class="footer-slogan">Muito mais que uma agência!</p>
+          </div>
+          <a class="footer-pill" href="https://www.marketing2ponto0.com.br" target="_blank" rel="noreferrer">marketing2ponto0.com.br</a>
+          <div class="footer-nav">
+            <a href="#" data-nav="servicos">Serviços</a>
+            <a href="#" data-nav="grupo">Grupo</a>
+            <a href="#" data-nav="noticias">Notícias</a>
+            <a href="#" data-nav="portfolio">Portfólio</a>
+            <a href="#" data-nav="contato">Contato</a>
+            <div class="footer-social" id="footerSocial"></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-white">
+        <div class="footer-white-in">
+          <span>© <span id="year"></span> Marketing 2.0 · Todos os direitos reservados</span>
+          <span class="footer-dev">Desenvolvido por <img src="assets/logo.png" alt="Marketing 2.0" width="1815" height="350" /></span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noreferrer" aria-label="Falar no WhatsApp"></a>
+
+    <div class="viewer" id="viewer" role="dialog" aria-label="Portfólio em tela cheia">
+      <img id="viewerImg" src="assets/portfolio/pf-slide-01.jpg" alt="Portfólio Marketing 2.0 — página 1 de 16" />
+      <button class="v-close" id="vClose" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        Sair
+      </button>
+      <button class="v-prev" id="vPrev" type="button" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="v-next" id="vNext" type="button" aria-label="Próxima página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <div class="v-counter">
+        <span id="vCount"></span>
+        <span class="sep"></span>
+        <button id="vExit" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:.9rem;height:.9rem"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+          Sair
+        </button>
+      </div>
+    </div>
+
+    <script>
+      /* ============ Ícones (SVG inline) ============ */
+      var I = {
+        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+        arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+        arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
+        target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+        eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>',
+        heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+        chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 13v3"/><path d="M12 9v7"/><path d="M17 5v11"/></svg>',
+        megaphone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+        repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+        pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/><path d="m15 5 3 3"/></svg>',
+        message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+        search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+        instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>',
+        video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 10 6-3v10l-6-3"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>',
+        palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+        trending: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+        compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+        layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+        rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+        camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+        printer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>',
+        code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+        pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
+        tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>',
+        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',
+        link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+        mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+        phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+        external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+        maximize: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
+        wa: '<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#25D366" d="M16.003 0C7.166 0 .01 7.156.01 15.993c0 2.82.74 5.575 2.146 8.003L0 32l8.2-2.148a15.94 15.94 0 0 0 7.803 1.99h.007c8.836 0 15.993-7.157 15.993-15.994 0-4.273-1.664-8.29-4.688-11.313A15.87 15.87 0 0 0 16.003 0Z"/><path fill="#FFFFFF" d="M23.44 19.02c-.4-.2-2.37-1.17-2.74-1.3-.37-.13-.64-.2-.9.2-.27.4-1.03 1.3-1.26 1.56-.23.27-.47.3-.87.1-.4-.2-1.69-.62-3.22-1.98-1.19-1.06-1.99-2.37-2.22-2.77-.23-.4-.02-.62.18-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.13-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.32-.78-.65-.67-.9-.68l-.77-.01c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.34 0 1.97 1.43 3.87 1.63 4.14.2.27 2.82 4.3 6.83 6.03 2.38.94 3.32 1.02 4.51.86.73-.1 2.24-.92 2.55-1.8.32-.9.32-1.66.22-1.82-.1-.17-.37-.27-.77-.47Z"/></svg>',
+        fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+        linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+        tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1 .05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>'
+      };
+
+      /* ============ Dados (conteúdo do site original) ============ */
+      var WHATSAPP_NUMBER = "5511934503566";
+      var WHATSAPP = "https://wa.me/5511934503566?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.";
+      /* Contato identificado: quem vem de um card sem site externo (UP, A3H, Achadinhos) já chega dizendo de onde veio */
+      var contatoInteresse = null;
+      function whatsappDe(nome){
+        return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" +
+          encodeURIComponent("Olá! Vim pelo site da Marketing 2.0 e quero saber mais sobre " + nome + ".");
+      }
+      var CONTACT_EMAIL = "contato@marketing2ponto0.com.br";
+      var SOCIAL = {
+        instagram: "https://www.instagram.com/marketing2ponto0",
+        facebook: "https://www.facebook.com/marketing2ponto0",
+        linkedin: "https://www.linkedin.com/company/marketing2ponto0",
+        tiktok: "https://www.tiktok.com/@marketing2ponto0"
+      };
+
+      var stats = [
+        { num: "+10", label: "anos no mercado" },
+        { num: "+50", label: "clientes ativos" },
+        { num: "+100K", label: "leads captados" }
+      ];
+
+      var clientLogos = [
+        "Clinic Medicina Diagnóstica","Visãotek","Parador do Pay","Canoa Cantareira"
+      ];
+
+      var quemSomos = {
+        title: "O Motor de Crescimento do Seu Negócio",
+        desc: "Há uma década, a Marketing 2.0 transforma marcas em líderes de mercado. Unimos inteligência estratégica, inovação contínua e execução de alta performance para entregar o que realmente importa: crescimento previsível, posicionamento forte e escala para o seu negócio.\n\nCuidamos da sua presença digital e física com a responsabilidade e a precisão de quem domina o ecossistema de vendas e comunicação, gerando valor real para sua empresa, seus clientes e sua equipe.",
+        bullets: [
+          "Atendimento personalizado e próximo.",
+          "Estratégias baseadas em dados e performance.",
+          "Equipe criativa e apaixonada por resultados.",
+          "Transparência em cada etapa do processo.",
+          "Sistemas sempre com a marca Marketing 2.0, sem white label: parceiros atuam como representantes comissionados."
+        ]
+      };
+
+      var mvv = [
+        { icon: "target", label: "Missão", title: "Crescimento digital com inteligência", desc: "Ajudar empresas a crescerem no ambiente digital com estratégias inteligentes, criativas e mensuráveis." },
+        { icon: "eye", label: "Visão", title: "Referência em marketing no Brasil", desc: "Ser referência em marketing no Brasil, reconhecida pela inovação e resultados consistentes." },
+        { icon: "heart", label: "Valores", title: "Nossos pilares", desc: "Comprometimento, criatividade, transparência e foco em resultados." }
+      ];
+
+      var diferenciais = [
+        { icon: "chart", title: "Estratégia para criação de conteúdo", desc: "Planejamento editorial personalizado para cada marca e público-alvo.", bullets: ["Estudo de público-alvo","Calendário editorial","Linhas de comunicação"] },
+        { icon: "megaphone", title: "Tráfego pago (ADS) já incluso", desc: "Google, Meta e TikTok Ads integrados — sem custo extra.", bullets: ["Google Ads (Pesquisa)","Meta Ads (Insta/Face)","TikTok Ads"] },
+        { icon: "repeat", title: "Movimentação diária", desc: "Presença ativa e interações todos os dias da semana.", bullets: ["Stories diários","Posts regulares","Engajamento ativo"] },
+        { icon: "pen", title: "Legendas com metodologia própria", desc: "Copywriting que prende o leitor e converte seguidores em clientes.", bullets: ["Metodologia de conversão","Gatilhos mentais","CTAs persuasivos"] },
+        { icon: "message", title: "Interagir via Direct", desc: "Gestão ativa de mensagens para fortalecer relacionamento.", bullets: ["Resposta rápida","Qualificação de leads","Atendimento humano"] },
+        { icon: "search", title: "Análise de concorrência e tendências", desc: "Monitoramos o mercado para manter sua marca à frente.", bullets: ["Benchmarking","Monitoramento de nicho","Inovação constante"] }
+      ];
+
+      var servicos = [
+        { icon: "instagram", title: "Gestão de Redes Sociais", desc: "Instagram, Facebook, TikTok, Threads e LinkedIn. Conteúdo e movimentação diária para crescer de verdade.", badge: "Core service", details: ["Planejamento de conteúdo","Postagens diárias","Gestão de comunidade","Monitoramento de métricas"] },
+        { icon: "megaphone", title: "Tráfego Pago (ADS)", desc: "Campanhas de alta performance no Google, Meta e TikTok. Já incluso no pacote — sem cobrar à parte.", badge: "Incluso", details: ["Google Ads & YouTube","Meta Ads (Instagram)","TikTok Ads","Gestão de orçamento"] },
+        { icon: "video", title: "Posts, Stories e Vídeos", desc: "Criação visual profissional: posts para feed, stories dinâmicos e vídeos para reels e TikTok.", badge: "Criação visual", details: ["Design profissional","Edição de vídeos/reels","Stories interativos","Identidade visual p/ posts"] },
+        { icon: "palette", title: "Criação de Logos e Mascotes", desc: "Identidade visual com personalidade, logos, mascotes e peças para todos os canais.", badge: "Branding", details: ["Logotipos exclusivos","Mascotes personalizados","Manual da marca","Papelaria digital"] },
+        { icon: "pen", title: "Copywriting Estratégico", desc: "Legendas com metodologia que prende o leitor e converte seguidores em clientes reais.", badge: "Conteúdo", details: ["Legendas persuasivas","Roteiros para vídeos","Copy para anúncios","Tom de voz da marca"] },
+        { icon: "trending", title: "Análise e Relatórios", desc: "Relatórios mensais com métricas reais: alcance, engajamento, leads e ROI.", badge: "Inteligência", details: ["KPIs mensais","Análise de ROI","Insights de crescimento","Reunião de alinhamento"] },
+        { icon: "code", title: "Sites, Landing Pages e E-commerce", desc: "Site ou loja prontos para vender, integrados às campanhas e ao WhatsApp — com preço fechado, sem surpresa.", badge: "Preço fechado", details: ["Landing Basic: R$ 1.500","Landing Profissional: R$ 2.200","Manutenção: R$ 80/mês","E-commerce hospedado: R$ 1.550 + R$ 150/mês","E-commerce auto-hospedado: R$ 2.300"] }
+      ];
+
+      var processo = [
+        { step: "01", icon: "compass", title: "Diagnóstico", desc: "Analisamos sua presença digital, concorrentes e oportunidades do mercado." },
+        { step: "02", icon: "layers", title: "Estratégia", desc: "Plano personalizado com canais, frequência, linha editorial e metas claras." },
+        { step: "03", icon: "rocket", title: "Execução", desc: "Criamos, publicamos e interagimos diariamente. ADS ativo desde o 1º mês." },
+        { step: "04", icon: "trending", title: "Otimização", desc: "Monitoramos dados em tempo real e ajustamos para maximizar resultados." }
+      ];
+
+      var depoimentos = [
+        { quote: "Medicina diagnóstica com presença diária nas redes, conteúdo educativo e avaliações do Google respondidas com aprovação da equipe.", name: "Clinic", role: "Medicina Diagnóstica", initials: "CL" },
+        { quote: "Ótica e prótese ocular com artes padronizadas, carrosséis educativos e atendimento direto pelo WhatsApp.", name: "Visãotek", role: "Ótica e prótese ocular", initials: "VT" },
+        { quote: "Bar e entretenimento com movimentação diária nas redes e campanhas para encher a casa nos fins de semana.", name: "Parador do Pay", role: "Bar e entretenimento", initials: "PP" },
+        { quote: "Restaurante e espaço de eventos com conteúdo constante para atrair público da região.", name: "Canoa Cantareira", role: "Restaurante e eventos", initials: "CC" }
+      ];
+
+      var grupo = [
+        { id: "up-fotos", name: "UP Fotos e Vídeos", tag: "Produção audiovisual", icon: "camera", sistema: true,
+          logo: "assets/logos/up-fotos.png", plateCls: "plate-full",
+          description: "Produção audiovisual completa para marcas que precisam de imagem forte: fotografia de produto, ensaios institucionais, vídeos para redes sociais, reels e cobertura de eventos.",
+          bullets: ["Fotografia de produto e catálogo","Ensaios institucionais e de equipe","Reels, shorts e vídeos verticais","Cobertura de eventos e making of","Edição, cor e finalização profissional"] },
+        { id: "a3h-print", name: "A3H Print", tag: "Comunicação impressa", icon: "printer", sistema: true,
+          logo: "assets/logos/a3h-print.png", plateCls: "plate-full",
+          description: "Comunicação impressa e visual com acabamento premium: do cartão de visita à fachada, garantindo que a marca seja consistente no digital e no físico.",
+          bullets: ["Cartões, folders e materiais promocionais","Banners, faixas e adesivos","Comunicação visual e fachadas","Brindes e materiais personalizados","Acabamento premium e entrega rápida"] },
+        { id: "trinity", name: "Trinity Tech", tag: "Loja de sites e sistemas prontos", icon: "code", site: "https://trinitytech.marketing2ponto0.com.br",
+          logo: "assets/logos/trinity.png", plateCls: "plate-full",
+          description: "Loja de sites e sistemas prontos da Marketing 2.0, com carrinho em produção: você escolhe o modelo, compra online e a gente entrega funcionando, integrado às suas campanhas.",
+          bullets: ["Sites e sistemas prontos para comprar online","Carrinho de compras em produção","Landing pages e lojas virtuais","Integração com pagamento e WhatsApp","Entrega com a marca Marketing 2.0, sem white label"] },
+        { id: "buskiache", name: "Buskiache", tag: "Guia comercial + delivery", icon: "pin", site: "https://www.buskiache.com.br",
+          logo: "assets/logos/buskiache.png", logoText: "Buskiache", logoSub: "Buscou, achou!", plateCls: "plate-icon",
+          description: "Guia comercial com delivery que conecta o comércio local a novos clientes: o cliente encontra, pede e a loja vende — com taxa de apenas 7% de cada comércio.",
+          bullets: ["Guia comercial com busca por cidade e categoria","Delivery integrado para o comércio local","Taxa de 7% de cada comércio, sem mensalidade escondida","Perfil destacado, promoções e campanhas locais","Mais visibilidade e pedidos para o comércio de bairro"] },
+        { id: "midia-ooh", name: "Mídia OOH 360º", tag: "TV e rádio indoor", icon: "tv", site: "https://midiaooh360.com.br",
+          logo: "assets/logos/midia-ooh.png",
+          description: "Sistema de TV e rádio indoor para comércios: sua programação, seus anúncios e os de parceiros rodando na tela do ponto de venda, com gestão remota e opção de revenda.",
+          bullets: ["TV indoor em qualquer Smart TV com internet","Rádio indoor com locuções e ofertas","Programação e playlists gerenciadas à distância","Espaço publicitário para monetizar sua tela","Modelo de revenda para agências e parceiros"] },
+        { id: "venda-no-link", name: "Venda no Link", tag: "Vendas por link e catálogo", icon: "link", site: "https://www.vendanolink.com.br",
+          logo: "assets/logos/venda-no-link.png",
+          description: "Plataforma para vender direto pelo link: catálogo digital, checkout rápido e pedidos que caem no WhatsApp, com produtos ilimitados — ideal para quem vende por redes sociais.",
+          bullets: ["R$ 50/mês, R$ 275,40/semestre ou R$ 500/ano","Produtos ilimitados em todos os planos","Catálogo digital pronto para compartilhar","Link único para bio, stories e WhatsApp","Checkout simples, cupons e pedidos organizados"] },
+        { id: "reputacao-pro", name: "Reputação Pro", tag: "Avaliações do Google com IA", icon: "award", site: "https://reputacaopro.marketing2ponto0.com.br",
+          logo: "assets/logos/reputacao-pro.png", plateCls: "plate-dark",
+          description: "Sistema que responde as avaliações da sua empresa no Google com inteligência artificial: a resposta é gerada na hora, mas nada é publicado sem a aprovação do dono. R$ 29,90/mês ou R$ 297/ano.",
+          bullets: ["R$ 29,90/mês ou R$ 297/ano, contas ilimitadas","Respostas geradas com IA para cada avaliação","Você aprova ou edita antes de publicar","Funciona para várias contas e unidades","Mais confiança para quem pesquisa sua empresa"] },
+        { id: "leads-prontos", name: "Leads Prontos", tag: "Leads qualificados", icon: "target", site: "https://leads.marketing2ponto0.com.br",
+          lockup: "leads",
+          description: "Plataforma de leads qualificados para quem vende planos e serviços: você escolhe o perfil, desbloqueia o contato e fala direto com quem já demonstrou interesse.",
+          bullets: ["Leads de pessoas que pediram cotação","Dados de contato liberados na compra","Carteira de saldo com recarga via Pix","Filtro por tipo de contratação e quantidade de vidas","Painel simples, direto no celular"] },
+        { id: "agenda-facil", name: "Agenda Fácil", tag: "Agendamento para clínicas", icon: "compass", site: "https://agendafacil.marketing2ponto0.com.br",
+          lockup: "agenda",
+          description: "Sistema de agendamento online para clínicas e consultórios: o paciente marca pelo celular, a clínica organiza a agenda e reduz faltas e ligações.",
+          bullets: ["Planos de R$ 299, R$ 279 e R$ 249 por mês","Unidade extra por R$ 120/mês","Agendamento online para clínicas e consultórios","Portal do paciente simples e rápido","Painel da clínica com a agenda do dia"] },
+        { id: "ebooks", name: "E-books Marketing 2.0", tag: "Loja de e-books", icon: "layers", site: "https://ebooks.marketing2ponto0.com.br",
+          logo: "assets/logo.png",
+          description: "Loja digital com catálogo de 260 e-books de saúde, marketing digital e ganhar dinheiro: conteúdo adaptado para o Brasil, direto ao ponto, com entrega do arquivo por e-mail após a compra.",
+          bullets: ["Catálogo com 260 títulos e crescendo","E-books a R$ 12,90","PDFzinhos a R$ 7,90","Pacote com 4 e-books por R$ 29,90","Leitura no celular, tablet ou computador"] },
+        { id: "mkt-portal", name: "MKT Portal", tag: "Portal de notícias e guias comerciais", icon: "megaphone", site: "https://www.mktportal.com.br",
+          logo: "assets/logos/mkt-portal.png",
+          description: "Portal de notícias e guias comerciais do grupo, com cobertura regional e nacional: política, cidade, cultura, esporte e entretenimento, alimentado todos os dias.",
+          bullets: ["Notícias regionais e nacionais todos os dias","Guias comerciais das cidades atendidas","Cobertura da Bacia do Juquery e do litoral","Espaço para anunciantes e parceiros","Matérias com foto, vídeo e arte própria"] },
+        { id: "parceiros", name: "Parceiros Credenciados", tag: "Representantes com comissão recorrente", icon: "rocket", site: "https://parceiros.marketing2ponto0.com.br",
+          logo: "assets/logos/parceiros.png", logoText: "Parceiros", logoSub: "Credenciados", plateCls: "plate-icon",
+          description: "Programa de representantes da Marketing 2.0: você vende os sistemas do grupo com seu link personalizado e recebe comissão recorrente todo mês, enquanto o cliente pagar. Sem white label — a marca é sempre Marketing 2.0, e o parceiro atua como representante comissionado.",
+          bullets: ["Licença anual de R$ 497, plano único","Comissão de 10% até 250 clientes ativos","20% acima de 250 e 30% acima de 500 clientes","Link personalizado para vender os sistemas do grupo","A Marketing 2.0 cuida do sistema, suporte e cobrança"] },
+        { id: "robo-de-vendas", name: "Robô de Vendas", tag: "Anúncios assistidos em grupos e Marketplace", icon: "rocket", site: "https://robodevendas.marketing2ponto0.com.br",
+          logo: "assets/logos/robo-de-vendas.png", logoText: "Robô de Vendas", logoSub: "Marketing 2.0", plateCls: "plate-icon",
+          description: "O robô preenche tudo para você — foto, título e descrição prontos no destino, com texto variado a cada grupo — e quem aperta o botão Publicar é você. Publicação assistida, com limites de segurança dentro do próprio robô: sem automação total e sem promessa de risco zero.",
+          bullets: ["R$ 19,90/mês ou R$ 197/ano","Anúncio preenchido, você confirma e publica","Texto variado a cada grupo, sem repetir igualzinho","Limites de segurança dentro do próprio robô","Marketplace e grupos, direto do celular"] },
+        { id: "futuro-politico", name: "O Futuro Político", tag: "Mapa de votos e estrutura de campanha", icon: "chart", site: "https://ofuturopolitico.marketing2ponto0.com.br",
+          logo: "assets/logos/futuro-politico.png", logoText: "O Futuro Político", logoSub: "Campanha e mandato", plateCls: "plate-icon",
+          description: "Estrutura completa para político e assessores: mapa de votos de todas as cidades com histórico desde 2000, visitas e relatos da rua, histórico do mandato e apuração ao vivo no dia da eleição — num lugar só.",
+          bullets: ["Mapa de votos de todas as cidades, desde 2000","Apuração ao vivo no dia da eleição","Visitas, relatos e histórico do mandato","Essencial R$ 197/ano · Profissional R$ 397/ano","Completo R$ 497/ano, com equipe de assessores"] },
+        { id: "achadinhos", name: "Achadinhos", tag: "Ofertas prontas para afiliados", icon: "search", sistema: true,
+          logo: "assets/logos/achadinhos.svg", logoText: "Love Achadinhos", logoSub: "Marketing 2.0", plateCls: "plate-icon",
+          description: "Sistema de achados e ofertas para afiliados venderem pelo WhatsApp: ele encontra as ofertas nos marketplaces, cria o texto de venda pronto e deixa tudo na fila — você só confere e aperta enviar, com o seu link de afiliado.",
+          bullets: ["Licença de R$ 197/ano, sem mensalidade de API","Ofertas encontradas nos marketplaces","Textos de venda prontos para cada achadinho","Fila pronta para compartilhar nos seus grupos","Seu link de afiliado: a comissão é sua"] },
+        { id: "sistema-imobiliario", name: "Sistema Imobiliário", tag: "CRM completo para corretores e imobiliárias", icon: "home", sistema: true,
+          lockup: "imobiliario",
+          description: "CRM completo do corretor, com site de imóveis e agente trabalhando junto: do lead que chega ao contrato assinado, sem redigitar nada — a operação inteira do corretor e da imobiliária organizada num lugar só.",
+          bullets: ["Funil de leads do primeiro contato ao fechamento","Cadastro de imóveis com fotos tratadas e anúncio gerado","Contratos preenchidos sem redigitar os dados","Simulador de financiamento SAC e Price, com verificação de financiabilidade","Garimpo de proprietários para captar novos imóveis","Site de imóveis e agente integrados ao CRM"] }
+      ];
+
+      /* Notícias reais da Marketing 2.0 publicadas no MKT Portal (editoria Marketing).
+         Ao subir notícia nova no portal, acrescentar aqui no topo: foto em assets/noticias/,
+         título, resumo e data como estão na matéria, e o link #m-<id> dela no portal. */
+      var noticias = [
+        { id: 1536, data: "21 de dezembro de 2026", categoria: "Marketing",
+          titulo: "5 tendências de marketing digital para 2027, segundo a Meta",
+          resumo: "IA em toda a campanha, criadores vendendo, Reels premium, conversa que vira venda e catálogo pronto pra IA: as 5 tendências da Meta para 2027.",
+          foto: "assets/noticias/noticia-1536.jpg",
+          alt: "Arte da matéria Tendências 2027 da Marketing 2.0, com robô segurando um celular",
+          link: "https://www.mktportal.com.br/#m-1536" },
+        { id: 1196, data: "28 de novembro de 2026", categoria: "Marketing",
+          titulo: "Ri Happy pede recuperação extrajudicial para renegociar R$ 827 milhões",
+          resumo: "Rede de brinquedos protocolou pedido na Justiça de São Paulo para renegociar dívidas que envolvem seis empresas do grupo, incluindo PBKids.",
+          foto: "assets/noticias/noticia-1196.jpg",
+          alt: "Arte da matéria Ri Happy em crise da Marketing 2.0, com a fachada de uma loja Ri Happy",
+          link: "https://www.mktportal.com.br/#m-1196" }
+      ];
+
+      var servicoOptions = ["Gestão de Redes Sociais","Tráfego Pago (ADS)","Criação de Conteúdo","Branding & Logo","Site ou Landing Page","E-commerce","Sistema do Grupo Marketing 2.0","Ser Parceiro Credenciado","Pacote completo","Quero orientação"];
+
+      var NAV = [
+        { view: "home", label: "Início" },
+        { view: "quem-somos", label: "Quem Somos" },
+        { view: "diferenciais", label: "Diferenciais" },
+        { view: "servicos", label: "Serviços" },
+        { view: "processo", label: "Processo" },
+        { view: "grupo", label: "Grupo" },
+        { view: "noticias", label: "Notícias" },
+        { view: "depoimentos", label: "Clientes" },
+        { view: "portfolio", label: "Portfólio" },
+        { view: "contato", label: "Contato" }
+      ];
+
+      var SLIDES = [];
+      for (var si = 1; si <= 16; si++) {
+        SLIDES.push("assets/portfolio/pf-slide-" + (si < 10 ? "0" + si : si) + ".jpg");
+      }
+
+      /* ============ Helpers de renderização ============ */
+      function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+      function iconBox(name){ return '<div class="icon-box">' + I[name] + "</div>"; }
+      function checkList(items){
+        return '<ul class="check-list">' + items.map(function(b){ return "<li>" + I.check + "<span>" + esc(b) + "</span></li>"; }).join("") + "</ul>";
+      }
+      function secHead(eyebrow, title, highlight, desc){
+        return '<div class="sec-head"><span class="eyebrow">' + esc(eyebrow) + "</span><h2>" + esc(title) +
+          (highlight ? ' <span class="hl">' + esc(highlight) + "</span>" : "") + "</h2>" +
+          (desc ? "<p>" + esc(desc) + "</p>" : "") + "</div>";
+      }
+      function pageHead(eyebrow, title, highlight, desc){
+        return '<div class="page-head"><div class="wrap"><div class="sec-head"><span class="eyebrow">' + esc(eyebrow) + "</span><h1>" + esc(title) +
+          (highlight ? ' <span class="hl">' + esc(highlight) + "</span>" : "") + "</h1>" +
+          (desc ? "<p>" + esc(desc) + "</p>" : "") + "</div></div></div>";
+      }
+      function ctaBand(){
+        return '<section class="cta-band"><div class="wrap cta-in"><div>' +
+          '<div class="k">Pronto para crescer?</div>' +
+          '<h2><span class="hl">Transforme suas redes</span> em canais de crescimento real</h2></div>' +
+          '<a class="btn btn-white" href="#" data-nav="contato">Quero uma proposta gratuita ' + I.arrow + "</a>" +
+          "</div></section>";
+      }
+      function mvvCards(){
+        return mvv.map(function(m){
+          return '<article class="card">' + iconBox(m.icon) +
+            '<div class="mvv-label" style="margin-top:1.25rem">' + esc(m.label) + "</div>" +
+            "<h3 style='margin-top:.5rem'>" + esc(m.title) + "</h3>" +
+            '<p class="desc">' + esc(m.desc) + "</p></article>";
+        }).join("");
+      }
+      function quemSomosPanel(){
+        return '<div class="wide-panel"><div class="wide-grid"><div>' +
+          "<h2>" + esc(quemSomos.title) + "</h2>" +
+          '<p class="body">' + esc(quemSomos.desc) + "</p></div>" +
+          '<ul class="bullet-list">' + quemSomos.bullets.map(function(b){
+            return '<li><span class="bullet-ic">' + I.check + "</span><span>" + esc(b) + "</span></li>";
+          }).join("") + "</ul></div></div>";
+      }
+      function servicoCards(full){
+        return servicos.map(function(s){
+          return '<article class="card"><div style="display:flex; align-items:center; gap:1rem">' + iconBox(s.icon) +
+            "<h3 style='margin-top:0'>" + esc(s.title) + "</h3></div>" +
+            '<p class="desc">' + esc(s.desc) + "</p>" +
+            (full ? checkList(s.details) : "") +
+            '<span class="badge">' + esc(s.badge) + "</span></article>";
+        }).join("");
+      }
+      function diferencialCards(full){
+        return diferenciais.map(function(d){
+          return '<article class="card">' + iconBox(d.icon) +
+            "<h3>" + esc(d.title) + "</h3>" +
+            '<p class="desc">' + esc(d.desc) + "</p>" +
+            (full ? checkList(d.bullets) : "") + "</article>";
+        }).join("");
+      }
+      function depoimentoCards(){
+        return depoimentos.map(function(t){
+          return '<article class="card">' + iconBox("award") +
+            '<div class="stars">Cliente Marketing 2.0</div>' +
+            '<p class="quote" style="font-style:normal">' + esc(t.quote) + '</p>' +
+            '<div class="person"><div class="avatar">' + esc(t.initials) + '</div><div>' +
+            '<div class="nm">' + esc(t.name) + '</div><div class="rl">' + esc(t.role) + "</div></div></div></article>";
+        }).join("");
+      }
+      function logoPlate(g){
+        if (g.logo) {
+          return '<div class="logo-plate' + (g.plateCls ? " " + g.plateCls : "") + '"><img src="' + g.logo + '" alt="Logo ' + esc(g.name) + '" loading="lazy"/>' +
+            (g.logoText ? '<span class="logo-text">' + esc(g.logoText) + "<small>" + esc(g.logoSub || "") + "</small></span>" : "") +
+            "</div>";
+        }
+        if (g.lockup === "buski") {
+          return '<div class="logo-plate"><span class="lockup lockup-buski">' +
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="#DF2B1D" stroke-width="5"/><line x1="29" y1="29" x2="41" y2="41" stroke="#DF2B1D" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="20" r="5.5" fill="#DF2B1D"/></svg>' +
+            '<span class="lk-main">Bus<span class="ki">ki</span>ache<span class="lk-sub">Buscou, achou!</span></span></span></div>';
+        }
+        if (g.lockup === "agenda") {
+          return '<div class="logo-plate"><span class="lockup lockup-agenda">' +
+            '<span class="agenda-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>' +
+            '<span class="lk-main">AgendaFácil</span></span></div>';
+        }
+        if (g.lockup === "leads") {
+          return '<div class="logo-plate"><span class="lockup lockup-leads">' +
+            '<img src="assets/logos/leads-icone.png" alt="" loading="lazy"/>' +
+            '<span class="lk-main">Leads <span class="prontos">Prontos</span><span class="lk-sub">por Marketing 2.0</span></span></span></div>';
+        }
+        if (g.lockup === "imobiliario") {
+          return '<div class="logo-plate"><span class="icon-box" style="width:3.4rem;height:3.4rem;border-radius:.9rem">' + I.home + "</span>" +
+            '<span class="logo-text">Sistema Imobiliário<small>Agente Corretor · Marketing 2.0</small></span></div>';
+        }
+        return iconBox(g.icon);
+      }
+      function grupoCards(){
+        return grupo.map(function(g){
+          return '<article class="card grupo-card">' + logoPlate(g) +
+            "<h3>" + esc(g.name) + '</h3><div class="tag">' + esc(g.tag) + "</div>" +
+            '<p class="desc">' + esc(g.description) + "</p>" +
+            checkList(g.bullets.slice(0,3)) +
+            '<a class="btn btn-red" style="margin-top:1.5rem; justify-content:center" href="#" data-nav="grupo-' + g.id + '">Conhecer ' + (g.site || g.sistema ? "o sistema" : "a empresa") + " " + I.arrow + "</a>" +
+            "</article>";
+        }).join("");
+      }
+
+      function noticiaCards(){
+        return noticias.map(function(n){
+          return '<a class="news-card" href="' + n.link + '" target="_blank" rel="noreferrer">' +
+            '<span class="news-img"><img src="' + n.foto + '" alt="' + esc(n.alt) + '" loading="lazy"/></span>' +
+            '<span class="news-body">' +
+              '<span class="news-meta"><span class="news-tag">' + esc(n.categoria) + '</span><span>' + esc(n.data) + "</span></span>" +
+              "<h3>" + esc(n.titulo) + "</h3>" +
+              '<span class="news-sum">' + esc(n.resumo) + "</span>" +
+              '<span class="news-link">Ler a matéria no MKT Portal ' + I.external + "</span>" +
+            "</span></a>";
+        }).join("");
+      }
+      function noticiasSection(){
+        return '<section class="section"><div class="wrap">' +
+          secHead("Notícias", "Marketing 2.0", "no MKT Portal", "As notícias da marca publicadas no nosso portal: tendências, mercado e o que muda para quem vende e anuncia. Toque para ler a matéria completa.") +
+          '<div class="news-grid">' + noticiaCards() + "</div>" +
+          '<div class="news-cta"><a class="btn btn-ghost" href="https://www.mktportal.com.br" target="_blank" rel="noreferrer">Ver o MKT Portal ' + I.external + "</a></div>" +
+        "</div></section>";
+      }
+
+      /* ============ Páginas ============ */
+      function viewHome(){
+        var perfRows = [
+          { name: "Instagram", pct: 82, color: "#E1306C" },
+          { name: "Facebook", pct: 54, color: "#1877F2" },
+          { name: "TikTok", pct: 67, color: "#FF0050" },
+          { name: "LinkedIn", pct: 38, color: "#A01313" }
+        ].map(function(c){
+          return '<div class="perf-row"><span class="perf-dot" style="background:' + c.color + '"></span>' +
+            '<span class="perf-name">' + c.name + '</span>' +
+            '<span class="perf-bar"><span class="perf-fill" style="display:block; width:' + c.pct + "%; background:" + c.color + '"></span></span>' +
+            '<span class="perf-pct">' + c.pct + "%</span></div>";
+        }).join("");
+
+        var row1 = clientLogos.slice(0,2), row2 = clientLogos.slice(2);
+        function mqRow(items, cls){
+          var doubled = items.concat(items, items, items, items, items, items);
+          return '<div class="marquee"><div class="marquee-track ' + cls + '">' +
+            doubled.map(function(l){ return "<span>" + esc(l) + "</span>"; }).join("") + "</div></div>";
+        }
+
+        return '' +
+        '<section class="hero"><div class="wrap hero-grid"><div>' +
+          '<span class="eyebrow">Agência especializada em mídias sociais</span>' +
+          '<h1>Muito mais<br/>que uma<br/><span class="hl">agência!</span></h1>' +
+          '<p class="lead">Especializados em <b>mídias sociais</b> e crescimento digital, com <b>sistemas próprios</b> para vender, agendar, anunciar e crescer. Criatividade, dados e <b>tráfego pago já incluso</b> para resultados reais.</p>' +
+          '<div class="hero-actions">' +
+            '<a class="btn btn-red" href="#" data-nav="contato">Quero crescer agora ' + I.arrow + "</a>" +
+            '<a class="btn btn-ghost" href="' + WHATSAPP + '" target="_blank" rel="noreferrer"><span style="width:1.1rem;height:1.1rem;display:inline-block">' + I.wa + "</span> WhatsApp</a>" +
+          "</div>" +
+          '<div class="hero-stats">' + stats.map(function(s){
+            return "<div><div class='num'>" + esc(s.num) + "</div><div class='lbl'>" + esc(s.label) + "</div></div>";
+          }).join("") + "</div>" +
+        "</div>" +
+        '<div class="perf-card">' +
+          '<div class="perf-top"><div><div class="t1">Performance</div><div class="t2">Últimos 30 dias</div></div><span class="live-pill">ao vivo</span></div>' +
+          '<div class="perf-rows">' + perfRows + "</div>" +
+          '<div class="perf-nums">' +
+            '<div><div class="v">247k</div><div class="k">alcance total</div></div>' +
+            '<div><div class="v" style="color:var(--red)">8,4%</div><div class="k">engajamento</div></div>' +
+            '<div><div class="v">1,2k</div><div class="k">seguidores</div></div>' +
+          "</div>" +
+          '<a class="perf-conv" href="#" data-nav="contato"><span class="k">Conversão este mês</span><span class="v">+72,5%</span></a>' +
+        "</div></div></section>" +
+
+        '<div class="marquee-band"><div class="wrap"><p class="cap">Marcas que crescem com a Marketing 2.0</p></div>' +
+          mqRow(row1, "mq-left") + mqRow(row2, "mq-right") + "</div>" +
+
+        '<section class="section"><div class="wrap">' +
+          secHead("Quem somos", "Missão, visão e", "valores", "Marketing 2.0 | O Motor de Crescimento do Seu Negócio") +
+          '<div class="grid-3" style="margin-top:3.5rem">' + mvvCards() + "</div>" +
+          quemSomosPanel() +
+        "</div></section>" +
+
+        '<section class="section" style="padding-top:0"><div class="wrap"><div class="dif-split"><div>' +
+          '<span class="eyebrow">Nosso maior diferencial</span>' +
+          "<h2>Diferente dos demais que fazem pacotes</h2>" +
+          '<div class="txt">' +
+            "<p>Diferente dos demais que fazem pacotes por publicações, <b>nós focamos na movimentação e engajamento</b>, movimentando diariamente e várias vezes por dia!</p>" +
+            "<p>Especializados em mídias sociais, focados em ampliar a presença online das marcas e criar <b>conexões reais com seus públicos</b>.</p>" +
+          "</div>" +
+          '<div style="margin-top:2.5rem"><a class="btn btn-red" href="#" data-nav="contato">Quero esse diferencial</a></div>' +
+        '</div><div class="dif-list">' +
+          diferenciais.map(function(d){
+            return '<div class="dif-item"><div class="icon-box">' + I[d.icon] + "</div><div><h3>" + esc(d.title) + "</h3><p>" + esc(d.desc) + "</p></div></div>";
+          }).join("") +
+        "</div></div></div></section>" +
+
+        '<section class="section section-alt"><div class="wrap">' +
+          secHead("O que entregamos", "Soluções completas para sua", "marca", "Do planejamento estratégico à execução diária: tudo o que sua marca precisa em um só lugar.") +
+          '<div class="grid-3" style="margin-top:3.5rem">' + servicoCards(true) + "</div>" +
+        "</div></section>" +
+
+        '<section class="section"><div class="wrap">' +
+          secHead("Como trabalhamos", "Do primeiro contato ao", "resultado", "Um método claro em quatro etapas para transformar sua presença digital.") +
+          '<div class="proc-grid" style="margin-top:3.5rem">' + processo.map(function(p){
+            return '<div class="proc-step"><div class="proc-num">' + p.step + "</div><h3>" + esc(p.title) + "</h3><p>" + esc(p.desc) + "</p></div>";
+          }).join("") + "</div>" +
+        "</div></section>" +
+
+        '<section class="section section-alt"><div class="wrap">' +
+          secHead("Grupo Marketing 2.0", "Um ecossistema", "completo", "São 16 empresas e sistemas próprios conectados para entregar tudo que sua marca precisa — do post à plataforma, sempre com a marca Marketing 2.0, sem white label. Toque em um deles para conhecer.") +
+          '<div class="grid-3" style="margin-top:3.5rem">' + grupoCards() + "</div>" +
+        "</div></section>" +
+
+        noticiasSection() +
+
+        '<section class="section section-alt"><div class="wrap">' +
+          secHead("Quem já cresceu com a gente", "Clientes", "reais, marcas reais", "Marcas atendidas hoje pela Marketing 2.0, com movimentação diária e tráfego pago incluso.") +
+          '<div class="grid-3" style="margin-top:3.5rem">' + depoimentoCards() + "</div>" +
+        "</div></section>" +
+
+        ctaBand();
+      }
+
+      function viewServicos(){
+        return pageHead("O que entregamos", "Soluções completas para sua", "marca", "Do planejamento estratégico à execução diária: tudo o que sua marca precisa em um só lugar.") +
+          '<section class="section"><div class="wrap"><div class="grid-3">' + servicoCards(true) + "</div></div></section>" + ctaBand();
+      }
+
+      function viewQuemSomos(){
+        return pageHead("Quem somos", "Marketing 2.0 |", "O Motor de Crescimento do Seu Negócio", "") +
+          '<section class="section"><div class="wrap">' + quemSomosPanel() +
+          '<div class="grid-3" style="margin-top:1.5rem">' + mvvCards() + "</div>" +
+          '<div class="hero-stats" style="margin:3rem auto 0; max-width:36rem">' + stats.map(function(s){
+            return "<div style='text-align:center'><div class='num'>" + esc(s.num) + "</div><div class='lbl'>" + esc(s.label) + "</div></div>";
+          }).join("") + "</div>" +
+          "</div></section>" + ctaBand();
+      }
+
+      function viewDiferenciais(){
+        return pageHead("Nosso maior diferencial", "Diferente dos demais que fazem", "pacotes", "Foco em movimentação e engajamento diário, com ADS incluso e conexões reais com o público.") +
+          '<section class="section"><div class="wrap"><div class="grid-3">' + diferencialCards(true) + "</div>" +
+          '<div style="margin-top:3rem; text-align:center"><a class="btn btn-red" href="#" data-nav="contato">Quero esse diferencial ' + I.arrow + "</a></div>" +
+          "</div></section>" + ctaBand();
+      }
+
+      function viewProcesso(){
+        return pageHead("Como trabalhamos", "Do primeiro contato ao", "resultado", "Um método claro em quatro etapas para transformar sua presença digital.") +
+          '<section class="section"><div class="wrap"><div class="grid-2 grid-2-lg3" style="grid-template-columns:1fr">' +
+          '<div class="grid-2">' + processo.map(function(p){
+            return '<article class="card proc-card"><div style="display:flex; align-items:flex-start; justify-content:space-between"><div class="big-num">' + p.step + "</div>" + iconBox(p.icon) + "</div><h3>" + esc(p.title) + '</h3><p class="desc">' + esc(p.desc) + "</p></article>";
+          }).join("") + "</div></div></div></section>" + ctaBand();
+      }
+
+      function viewGrupo(){
+        return pageHead("Grupo Marketing 2.0", "Um ecossistema", "completo", "São 16 empresas e sistemas próprios conectados para entregar tudo que sua marca precisa — do post à plataforma, sempre com a marca Marketing 2.0, sem white label. Toque em um deles para conhecer.") +
+          '<section class="section"><div class="wrap"><div class="grid-3">' + grupoCards() + "</div></div></section>" + ctaBand();
+      }
+
+      /* Legenda de cada tela real, na ordem em que a narração apresenta o sistema */
+      var TELAS = {
+        "buskiache": ["Guia comercial com busca por cidade e categoria", "Empresas da região em destaque no guia", "Anúncios e destaques locais para o comércio de bairro"],
+        "midia-ooh": ["Sua rede de TV indoor, sob o seu controle", "8 modos de tela, um para cada negócio", "Planos de licenciamento para comércios e revenda"],
+        "venda-no-link": ["Catálogo digital conectado ao Facebook, WhatsApp e Instagram", "Como funciona: crie a conta, cadastre e comece a vender", "Para todos os segmentos, com pedidos no WhatsApp"],
+        "reputacao-pro": ["Avaliações do Google e perfil em um só lugar", "Feito para social media, agências e gestores de várias contas", "Da avaliação à resposta publicada em minutos"],
+        "leads-prontos": ["Leads qualificados, prontos para fechar", "Como funciona e os leads disponíveis no painel", "Tipos de leads à venda, por perfil de contratação"],
+        "agenda-facil": ["Sua clínica organizada, seus pacientes satisfeitos", "Tudo que sua clínica precisa, em um só sistema", "Preço justo para qualquer tamanho de clínica"],
+        "ebooks": ["E-books para aprender e crescer", "Categorias de marketing digital, saúde e renda extra", "Títulos com preço na tela e entrega por e-mail"],
+        "mkt-portal": ["Portal de notícias com espaço para anunciantes", "Últimas notícias regionais e nacionais", "Matérias com foto, vídeo e arte própria"],
+        "parceiros": ["Comissão recorrente em escada: 10%, 20% e 30%", "O que você pode vender: os sistemas do grupo", "Licença anual de R$ 497, plano único"],
+        "robo-de-vendas": ["O robô preenche, você confirma e publica", "Limites de segurança dentro do próprio robô", "Planos de R$ 19,90/mês ou R$ 197/ano"],
+        "futuro-politico": ["Campanha e mandato na palma da mão", "Mapa de votos desde 2000 e visitas da rua", "Planos de R$ 197, R$ 397 e R$ 497 por ano"],
+        "achadinhos": ["Ofertas prontas para os seus grupos", "Encontra a oferta, cria o texto, deixa na fila", "Licença de R$ 197/ano para afiliados"]
+      };
+      function motionHtml(item){
+        var legendas = TELAS[item.id];
+        if (!legendas) return "";
+        var slides = [1,2,3].map(function(n){
+          return '<img class="slide' + (n===1 ? " on" : "") + '" src="assets/screens/' + item.id + "-" + n + '.jpg" alt="Tela real de ' + esc(item.name) + ": " + esc(legendas[n-1]) + '" loading="' + (n===1 ? "eager" : "lazy") + '"/>';
+        }).join("");
+        return '<div class="motion" id="motionBox" data-motion="' + item.id + '">' + slides +
+          '<div class="motion-legenda"><div class="n" id="motionNum">Tela 1 de 3 · telas reais do sistema</div>' +
+            '<div class="t" id="motionLegenda">' + esc(legendas[0]) + "</div></div>" +
+          '<div class="motion-bar">' +
+            '<button class="motion-play" id="motionPlay" type="button" aria-label="Ouvir a apresentação narrada de ' + esc(item.name) + '">▶ Ouvir apresentação</button>' +
+            '<span class="motion-cap">Narração tela por tela</span>' +
+            '<span class="motion-dots">' + [0,1,2].map(function(n){ return '<button type="button" data-dot="' + n + '" class="' + (n===0?"on":"") + '" aria-label="Ver a tela ' + (n+1) + ": " + esc(legendas[n]) + '"></button>'; }).join("") + "</span>" +
+          "</div>" +
+          '<div class="motion-prog" id="motionProg"></div>' +
+          '<audio id="motionAudio" src="assets/audio/' + item.id + '.mp3" preload="none"></audio>' +
+        "</div>";
+      }
+      function viewGrupoDetail(id){
+        var item = null, i;
+        for (i = 0; i < grupo.length; i++) if (grupo[i].id === id) item = grupo[i];
+        if (!item) return viewGrupo();
+        var others = grupo.filter(function(g){ return g.id !== id; }).map(function(g){
+          return '<a class="card" href="#" data-nav="grupo-' + g.id + '" style="cursor:pointer">' + logoPlate(g) +
+            "<h3>" + esc(g.name) + '</h3><div class="tag" style="font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:var(--ink-soft); margin-top:.35rem">' + esc(g.tag) + "</div></a>";
+        }).join("");
+        return '<section class="section" style="padding-top:3rem"><div class="wrap" style="max-width:64rem">' +
+          '<a class="back-link" href="#" data-nav="grupo">' + I.arrowLeft + " Voltar para o grupo</a>" +
+          '<div style="margin-top:1rem">' + secHead("Grupo Marketing 2.0", item.name, "", item.tag) + "</div>" +
+          '<div class="detail-panel">' + logoPlate(item) + motionHtml(item) +
+            '<p class="lead-txt">' + esc(item.description) + "</p>" +
+            '<p class="others-title" style="margin-top:2rem">O que ele faz e apresenta</p>' +
+            '<ul class="detail-bullets" style="margin-top:1rem">' + item.bullets.map(function(b){
+              return "<li>" + I.check + "<span>" + esc(b) + "</span></li>";
+            }).join("") + "</ul>" +
+            (item.site
+              ? '<div style="margin-top:2.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:1rem">' +
+                '<a class="btn btn-red" href="' + item.site + '" target="_blank" rel="noopener noreferrer">Acessar ' + esc(item.name) + ' <span style="width:1rem;height:1rem;display:inline-block">' + I.external + "</span></a>" +
+                '<span style="font-size:.85rem; color:var(--ink-soft); font-weight:600">' + esc(item.site.replace("https://","").replace("www.","")) + "</span></div>"
+              : '<div style="margin-top:2.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem">' +
+                '<a class="btn btn-red" href="' + whatsappDe(item.name) + '" target="_blank" rel="noopener noreferrer"><span style="width:1.1rem;height:1.1rem;display:inline-block">' + I.wa + "</span> Falar sobre " + esc(item.name) + "</a>" +
+                '<a class="btn btn-ghost" href="#" data-nav="contato" data-interesse="' + esc(item.name) + '">Solicitar orçamento ' + I.arrow + "</a></div>") +
+          "</div>" +
+          '<p class="others-title">Outras empresas e sistemas do grupo</p>' +
+          '<div class="grid-3" style="margin-top:1rem">' + others + "</div>" +
+          "</div></section>" + ctaBand();
+      }
+
+      function viewNoticias(){
+        return pageHead("Notícias", "Marketing 2.0", "no MKT Portal", "As notícias da marca publicadas no nosso portal: tendências, mercado e o que muda para quem vende e anuncia. Toque para ler a matéria completa.") +
+          '<section class="section"><div class="wrap">' +
+          '<div class="news-grid" style="margin-top:0">' + noticiaCards() + "</div>" +
+          '<div class="news-cta"><a class="btn btn-red" href="https://www.mktportal.com.br" target="_blank" rel="noreferrer">Ver todas no MKT Portal ' + I.external + "</a></div>" +
+          "</div></section>" + ctaBand();
+      }
+
+      function viewDepoimentos(){
+        return pageHead("Quem já cresceu com a gente", "Clientes", "reais, marcas reais", "Marcas atendidas hoje pela Marketing 2.0, com movimentação diária e tráfego pago incluso.") +
+          '<section class="section"><div class="wrap"><div class="grid-3">' + depoimentoCards() + "</div>" +
+          '<div style="margin-top:3.5rem">' +
+            '<p style="text-align:center; font-size:.72rem; text-transform:uppercase; letter-spacing:.2em; color:var(--red); font-weight:800; margin-bottom:1.25rem">Marcas que crescem com a Marketing 2.0</p>' +
+            '<p style="text-align:center; color:var(--ink-soft); font-weight:700; line-height:2; max-width:52rem; margin:0 auto">' + clientLogos.map(esc).join(" &nbsp;·&nbsp; ") + "</p>" +
+          "</div></div></section>" + ctaBand();
+      }
+
+      function viewPortfolio(){
+        var items = SLIDES.map(function(src, idx){
+          var n = idx + 1, nn = (n < 10 ? "0" + n : "" + n);
+          return '<div class="pf-item"><img src="' + src + '" alt="Portfólio Marketing 2.0 — página ' + n + '" loading="' + (idx < 2 ? "eager" : "lazy") + '"/>' +
+            '<span class="pf-num">#' + nn + "</span>" +
+            '<button class="pf-expand" type="button" data-full="' + idx + '" aria-label="Ver página ' + n + ' em tela cheia">' + I.maximize + "</button></div>";
+        }).join("");
+        return pageHead("Portfólio", "Conheça parte do", "nosso trabalho", "Cases, entregas e resultados que transformam marcas em líderes — apresentação completa em 16 páginas.") +
+          '<div class="wrap" style="max-width:64rem"><div class="pf-list">' + items + "</div>" +
+          '<div class="pf-cta"><p>Pronto para ter resultados como esses na sua marca?</p><div class="row">' +
+            '<a class="btn btn-red" href="#" data-nav="contato">Quero crescer agora ' + I.arrow + "</a>" +
+            '<a class="btn btn-ghost" href="' + WHATSAPP + '" target="_blank" rel="noreferrer"><span style="width:1.1rem;height:1.1rem;display:inline-block">' + I.wa + "</span> WhatsApp</a>" +
+          "</div></div></div>" +
+          '<div style="height:5rem"></div>';
+      }
+
+      function viewContato(){
+        var options = servicoOptions.map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; }).join("");
+        var waHref = contatoInteresse ? whatsappDe(contatoInteresse) : WHATSAPP;
+        var msgInicial = contatoInteresse ? "Olá! Vim pelo site da Marketing 2.0 e quero saber mais sobre " + contatoInteresse + "." : "";
+        return '<section class="section"><div class="wrap contact-grid" style="max-width:72rem"><div>' +
+          '<span class="eyebrow">Fale com a gente</span>' +
+          '<h1 style="font-size:clamp(2rem,5vw,3.2rem); font-weight:900; line-height:1.12; margin-top:1rem">Vamos conversar<br/>sobre o seu <span class="hl">negócio</span></h1>' +
+          '<p style="margin-top:1rem; color:var(--ink-soft); line-height:1.65; max-width:28rem">Preencha o formulário e um especialista entrará em contato em até 24h com uma análise inicial gratuita.</p>' +
+          '<div class="contact-stack">' +
+            '<a class="contact-card" href="' + waHref + '" target="_blank" rel="noreferrer"><span class="icon-box"><span style="width:1.3rem;height:1.3rem;display:block">' + I.wa + '</span></span><span><span class="k">WhatsApp' + (contatoInteresse ? " · " + esc(contatoInteresse) : "") + '</span><span class="v" style="display:block">(11) 9.3450-3566</span></span></a>' +
+            '<a class="contact-card" href="mailto:' + CONTACT_EMAIL + '"><span class="icon-box">' + I.mail + '</span><span><span class="k">E-mail</span><span class="v" style="display:block">' + CONTACT_EMAIL + "</span></span></a>" +
+            '<div class="contact-card" style="align-items:flex-start"><span class="icon-box">' + I.instagram + '</span><span style="flex:1"><span class="k">Redes sociais</span><span class="v" style="display:block">@marketing2ponto0</span>' +
+              '<span class="social-chips">' +
+                '<a href="' + SOCIAL.instagram + '" target="_blank" rel="noreferrer">Instagram</a>' +
+                '<a href="' + SOCIAL.facebook + '" target="_blank" rel="noreferrer">Facebook</a>' +
+                '<a href="' + SOCIAL.linkedin + '" target="_blank" rel="noreferrer">LinkedIn</a>' +
+                '<a href="' + SOCIAL.tiktok + '" target="_blank" rel="noreferrer">TikTok</a>' +
+              "</span></span></div>" +
+            '<div class="contact-card"><span class="icon-box">' + I.phone + '</span><span><span class="k">Atendimento</span><span class="v" style="display:block">Seg a Sex · 8h às 17h</span></span></div>' +
+          "</div></div>" +
+          '<form class="lead" id="leadForm" novalidate>' +
+            '<div class="form-2">' +
+              '<label class="f"><span>Nome *</span><input name="nome" required placeholder="Seu nome"/></label>' +
+              '<label class="f"><span>Empresa</span><input name="empresa" placeholder="Sua empresa"/></label>' +
+            "</div>" +
+            '<div class="form-2">' +
+              '<label class="f"><span>E-mail *</span><input name="email" type="email" required placeholder="seu@email.com"/></label>' +
+              '<label class="f"><span>WhatsApp</span><input name="whatsapp" placeholder="(11) 9 XXXX-XXXX"/></label>' +
+            "</div>" +
+            '<label class="f"><span>Serviço</span><select name="servico"><option value="" disabled selected>Selecione...</option>' + options + "</select></label>" +
+            '<label class="f"><span>Mensagem</span><textarea name="mensagem" rows="4" placeholder="Conte sobre seu negócio...">' + esc(msgInicial) + "</textarea></label>" +
+            '<p id="formError" style="display:none; color:var(--red); font-size:.85rem; text-align:center; font-weight:600"></p>' +
+            '<button class="btn btn-red" type="submit" style="justify-content:center; width:100%">Enviar mensagem ' + I.arrow + "</button>" +
+            '<p class="form-note">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta para agilizar a conversa.</p>' +
+          "</form>" +
+        "</div></section>";
+      }
+
+      var VIEWS = {
+        "home": viewHome,
+        "servicos": viewServicos,
+        "quem-somos": viewQuemSomos,
+        "diferenciais": viewDiferenciais,
+        "processo": viewProcesso,
+        "grupo": viewGrupo,
+        "noticias": viewNoticias,
+        "depoimentos": viewDepoimentos,
+        "portfolio": viewPortfolio,
+        "contato": viewContato
+      };
+
+      /* ============ Navegação ============ */
+      var app = document.getElementById("app");
+      var currentView = "home";
+
+      function baseView(v){ return v.indexOf("grupo-") === 0 ? "grupo" : v; }
+
+      function navigate(view){
+        stopMotion();
+        currentView = view;
+        var html;
+        if (view.indexOf("grupo-") === 0) html = viewGrupoDetail(view.slice(6));
+        else html = (VIEWS[view] || viewHome)();
+        app.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: "auto" });
+        closeMenu();
+        markActive();
+        bindView();
+        try { history.replaceState(null, "", "#" + view); } catch (e) {}
+        document.title = titleFor(view);
+      }
+
+      function titleFor(view){
+        var map = {
+          "home": "Marketing 2.0 — Muito mais que uma agência!",
+          "servicos": "Serviços — Marketing 2.0",
+          "quem-somos": "Quem Somos — Marketing 2.0",
+          "diferenciais": "Diferenciais — Marketing 2.0",
+          "processo": "Processo — Marketing 2.0",
+          "grupo": "Grupo — Marketing 2.0",
+          "noticias": "Notícias — Marketing 2.0",
+          "depoimentos": "Clientes — Marketing 2.0",
+          "portfolio": "Portfólio — Marketing 2.0",
+          "contato": "Contato — Marketing 2.0"
+        };
+        if (view.indexOf("grupo-") === 0) {
+          for (var i = 0; i < grupo.length; i++) if (grupo[i].id === view.slice(6)) return grupo[i].name + " — Grupo Marketing 2.0";
+          return "Grupo — Marketing 2.0";
+        }
+        return map[view] || map.home;
+      }
+
+      function markActive(){
+        var base = baseView(currentView);
+        var links = document.querySelectorAll("[data-nav-link]");
+        for (var i = 0; i < links.length; i++) {
+          links[i].classList.toggle("active", links[i].getAttribute("data-nav-link") === base);
+        }
+      }
+
+      var motionTimer = null;
+      var motionStop = null;
+      function stopMotion(){
+        if (motionTimer) { clearInterval(motionTimer); motionTimer = null; }
+        if (motionStop) { motionStop(); motionStop = null; }
+      }
+      function initMotion(){
+        stopMotion();
+        var box = document.getElementById("motionBox");
+        if (!box) return;
+        var legendas = TELAS[box.getAttribute("data-motion")] || [];
+        var slides = box.querySelectorAll("img.slide");
+        var dots = box.querySelectorAll("[data-dot]");
+        var audio = document.getElementById("motionAudio");
+        var playBtn = document.getElementById("motionPlay");
+        var prog = document.getElementById("motionProg");
+        var legEl = document.getElementById("motionLegenda");
+        var numEl = document.getElementById("motionNum");
+        var idx = 0;
+        function show(n){
+          idx = (n + slides.length) % slides.length;
+          for (var i = 0; i < slides.length; i++) {
+            slides[i].classList.toggle("on", i === idx);
+            dots[i].classList.toggle("on", i === idx);
+          }
+          if (legEl && legendas[idx]) legEl.textContent = legendas[idx];
+          if (numEl) numEl.textContent = "Tela " + (idx + 1) + " de " + slides.length + " · telas reais do sistema";
+        }
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function startTimer(){
+          if (reduced) return;
+          if (motionTimer) clearInterval(motionTimer);
+          motionTimer = setInterval(function(){
+            if (audio && !audio.paused) return;
+            show(idx + 1);
+          }, 4000);
+        }
+        startTimer();
+        for (var d = 0; d < dots.length; d++) {
+          dots[d].addEventListener("click", function(){
+            var n = parseInt(this.getAttribute("data-dot"), 10);
+            show(n);
+            /* Com a narração tocando, o toque na tela pula a voz para aquele trecho */
+            if (audio && !audio.paused && audio.duration) {
+              audio.currentTime = (n / slides.length) * audio.duration + 0.05;
+            }
+            startTimer();
+          });
+        }
+        if (playBtn && audio) {
+          motionStop = function(){ try { audio.pause(); } catch (e) {} };
+          playBtn.addEventListener("click", function(){
+            if (audio.paused) {
+              var p = audio.play();
+              if (p && p.catch) p.catch(function(){ playBtn.textContent = "▶ Ouvir apresentação"; });
+              playBtn.textContent = "❚❚ Pausar apresentação";
+            } else {
+              audio.pause();
+              playBtn.textContent = "▶ Ouvir apresentação";
+            }
+          });
+          audio.addEventListener("timeupdate", function(){
+            if (!audio.duration) return;
+            var p = audio.currentTime / audio.duration;
+            prog.style.width = (p * 100) + "%";
+            var n = Math.min(slides.length - 1, Math.floor(p * slides.length));
+            if (n !== idx) show(n);
+          });
+          audio.addEventListener("ended", function(){
+            playBtn.textContent = "▶ Ouvir de novo";
+            prog.style.width = "0";
+            show(0);
+            startTimer();
+          });
+        }
+      }
+      function bindView(){
+        var expandBtns = app.querySelectorAll("[data-full]");
+        for (var i = 0; i < expandBtns.length; i++) {
+          expandBtns[i].addEventListener("click", function(){
+            openViewer(parseInt(this.getAttribute("data-full"), 10));
+          });
+        }
+        initMotion();
+        var form = document.getElementById("leadForm");
+        if (form) form.addEventListener("submit", onLeadSubmit);
+      }
+
+      function onLeadSubmit(e){
+        e.preventDefault();
+        var form = e.target;
+        var nome = form.nome.value.trim();
+        var email = form.email.value.trim();
+        var err = document.getElementById("formError");
+        if (!nome || !email || email.indexOf("@") < 1) {
+          err.textContent = "Preencha nome e um e-mail válido para continuar — ou fale direto pelo WhatsApp.";
+          err.style.display = "block";
+          return;
+        }
+        var empresa = form.empresa.value.trim();
+        var whatsapp = form.whatsapp.value.trim();
+        var servico = form.servico.value;
+        var mensagem = form.mensagem.value.trim();
+        var linhas = ["Nome: " + nome];
+        if (contatoInteresse) linhas.push("Interesse: " + contatoInteresse);
+        if (empresa) linhas.push("Empresa: " + empresa);
+        linhas.push("E-mail: " + email);
+        if (whatsapp) linhas.push("WhatsApp: " + whatsapp);
+        if (servico) linhas.push("Serviço: " + servico);
+        if (mensagem) linhas.push("Mensagem: " + mensagem);
+        var texto = "Olá! Sou " + nome + " e vim pelo site.\n\n" + linhas.join("\n");
+        window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(texto), "_blank", "noopener,noreferrer");
+        form.innerHTML = '<div class="sent-box"><div class="ok">' + I.check + "</div>" +
+          "<h3>Mensagem enviada!</h3>" +
+          "<p>Recebemos seu contato e já abrimos o WhatsApp para agilizar a conversa. Falaremos em breve.</p></div>";
+      }
+
+      /* Clique global em [data-nav] */
+      document.addEventListener("click", function(e){
+        var t = e.target.closest ? e.target.closest("[data-nav]") : null;
+        if (!t) return;
+        e.preventDefault();
+        contatoInteresse = t.getAttribute("data-interesse") || null;
+        navigate(t.getAttribute("data-nav"));
+      });
+
+      /* ============ Menu / header ============ */
+      var mainNav = document.getElementById("mainNav");
+      var mobileNav = document.getElementById("mobileNav");
+      mainNav.innerHTML = NAV.map(function(n){
+        return '<a href="#" data-nav="' + n.view + '" data-nav-link="' + n.view + '">' + n.label + "</a>";
+      }).join("");
+      mobileNav.innerHTML = NAV.map(function(n){
+        return '<a href="#" data-nav="' + n.view + '" data-nav-link="' + n.view + '">' + n.label + "</a>";
+      }).join("") + '<a class="btn btn-red" href="#" data-nav="contato">Falar agora ' + I.arrow + "</a>";
+
+      var burger = document.getElementById("burger");
+      var mobileMenu = document.getElementById("mobileMenu");
+      var menuOpen = false;
+      function closeMenu(){
+        menuOpen = false;
+        mobileMenu.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Abrir menu");
+        document.getElementById("burgerOpen").style.display = "";
+        document.getElementById("burgerClose").style.display = "none";
+      }
+      burger.addEventListener("click", function(){
+        menuOpen = !menuOpen;
+        mobileMenu.classList.toggle("open", menuOpen);
+        burger.setAttribute("aria-expanded", String(menuOpen));
+        burger.setAttribute("aria-label", menuOpen ? "Fechar menu" : "Abrir menu");
+        document.getElementById("burgerOpen").style.display = menuOpen ? "none" : "";
+        document.getElementById("burgerClose").style.display = menuOpen ? "" : "none";
+      });
+
+      /* ============ Rodapé / WhatsApp ============ */
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("waFloat").href = WHATSAPP;
+      document.getElementById("waFloat").innerHTML = I.wa;
+      document.getElementById("footerSocial").innerHTML =
+        '<a href="' + SOCIAL.instagram + '" target="_blank" rel="noreferrer" aria-label="Instagram">' + I.instagram + "</a>" +
+        '<a href="' + SOCIAL.facebook + '" target="_blank" rel="noreferrer" aria-label="Facebook">' + I.fb + "</a>" +
+        '<a href="' + SOCIAL.linkedin + '" target="_blank" rel="noreferrer" aria-label="LinkedIn">' + I.linkedin + "</a>" +
+        '<a href="' + SOCIAL.tiktok + '" target="_blank" rel="noreferrer" aria-label="TikTok">' + I.tiktok + "</a>";
+
+      /* ============ Visualizador do portfólio ============ */
+      var viewer = document.getElementById("viewer");
+      var viewerImg = document.getElementById("viewerImg");
+      var vCount = document.getElementById("vCount");
+      var vIndex = 0;
+
+      function renderViewer(){
+        viewerImg.src = SLIDES[vIndex];
+        viewerImg.alt = "Portfólio Marketing 2.0 — página " + (vIndex + 1) + " de " + SLIDES.length;
+        vCount.textContent = (vIndex + 1) + " / " + SLIDES.length;
+      }
+      function openViewer(idx){
+        vIndex = idx;
+        renderViewer();
+        viewer.classList.add("open");
+        document.body.style.overflow = "hidden";
+        if (viewer.requestFullscreen) viewer.requestFullscreen().catch(function(){});
+      }
+      function closeViewer(){
+        viewer.classList.remove("open");
+        document.body.style.overflow = "";
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+      }
+      function stepViewer(dir){ vIndex = (vIndex + dir + SLIDES.length) % SLIDES.length; renderViewer(); }
+
+      document.getElementById("vClose").addEventListener("click", closeViewer);
+      document.getElementById("vExit").addEventListener("click", closeViewer);
+      document.getElementById("vPrev").addEventListener("click", function(){ stepViewer(-1); });
+      document.getElementById("vNext").addEventListener("click", function(){ stepViewer(1); });
+      document.addEventListener("fullscreenchange", function(){
+        if (!document.fullscreenElement && viewer.classList.contains("open")) {
+          viewer.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+      });
+      document.addEventListener("keydown", function(e){
+        if (!viewer.classList.contains("open")) return;
+        if (e.key === "ArrowRight") stepViewer(1);
+        if (e.key === "ArrowLeft") stepViewer(-1);
+        if (e.key === "Escape") closeViewer();
+      });
+
+      /* ============ Início ============ */
+      var initial = "home";
+      try {
+        var h = (location.hash || "").replace("#", "");
+        if (h && (VIEWS[h] || h.indexOf("grupo-") === 0)) initial = h;
+      } catch (e) {}
+      navigate(initial);
+    </script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script></body>
+</html>
