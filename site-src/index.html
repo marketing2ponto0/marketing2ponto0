@@ -404,6 +404,8 @@
       .mvv-dica{position:absolute; left:0; right:0; bottom:-3.6rem; text-align:center;
         color:var(--ink-soft); font-size:.78rem; font-weight:600}
       @media(max-width:767px){.mvv-baralho{margin-top:2.25rem; height:26rem}}
+      .mvv-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin-top:3rem}
+      @media(max-width:767px){.mvv-grid{grid-template-columns:1fr; margin-top:2rem}}
       /* Pódio giratório (25/12/2026): primeiro na frente no centro,
          os outros atrás espiando dos lados — tocar/arrastar gira,
          sem setas/pontos poluindo */
@@ -1492,14 +1494,8 @@
             '<p class="desc">' + esc(m.desc) + "</p></article>";
         }).join("");
       }
-      function mvvCarrossel(){
-        var cards = mvv.map(function(m, i){
-          return '<article class="card pos-' + i + '" data-mvv="' + i + '" role="button" tabindex="0" aria-label="' + esc(m.label) + ' — toque para ver o próximo">' + iconBox(m.icon) +
-            '<div class="mvv-label" style="margin-top:1.25rem">' + esc(m.label) + "</div>" +
-            "<h3 style='margin-top:.5rem'>" + esc(m.title) + "</h3>" +
-            '<p class="desc">' + esc(m.desc) + "</p></article>";
-        }).join("");
-        return '<div class="mvv-baralho" id="mvvBaralho">' + cards + '<p class="mvv-dica">Toque no card para ver o próximo</p></div>';
+      function mvvGrid(){
+        return '<div class="mvv-grid">' + mvvCards() + '</div>';
       }
       /* Pódio giratório genérico: pos-0 frente, pos-1/pos-2 atrás dos
          lados, resto oculto atrás. Tocar gira; arrastar gira no sentido. */
@@ -2317,7 +2313,7 @@
 
         '<section class="section"><div class="wrap">' +
           secHead("Quem somos", "Missão, visão e", "valores", "Marketing 2.0 | O Motor de Crescimento do Seu Negócio") +
-          mvvCarrossel() +
+          mvvGrid() +
           quemSomosPanel() +
         "</div></section>" +
 
@@ -2377,7 +2373,7 @@
       function viewQuemSomos(){
         return pageHead("Quem somos", "Marketing 2.0 |", "O Motor de Crescimento do Seu Negócio", "") +
           '<section class="section"><div class="wrap">' + quemSomosPanel() +
-          mvvCarrossel() +
+          mvvGrid() +
           '<div class="hero-stats" style="margin:3rem auto 0; max-width:36rem">' + statsHtml(true) + "</div>" +
           "</div></section>" + fundadorSection() + agendaSection() + ctaBand();
       }
