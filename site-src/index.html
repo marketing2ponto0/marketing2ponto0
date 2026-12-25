@@ -9,6 +9,37 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <meta name="theme-color" content="#A01313" />
+    <!-- Medição (Meta Pixel / GA4): preencher com os IDs reais e publicar.
+         Sem ID confirmado, nada é carregado. Só dispara após aceite de cookies. -->
+    <script>
+      window.MKT_MEDICAO = { metaPixelId: "", ga4Id: "" };
+      window.mktMedir = function(evento, dados){
+        try {
+          if (localStorage.getItem("mkt-cookies") !== "aceito") return;
+          if (window.fbq) fbq("track", evento, dados || {});
+          if (window.gtag) gtag("event", evento, dados || {});
+        } catch (e) {}
+      };
+      window.mktLigarMedicao = function(){
+        var m = window.MKT_MEDICAO || {};
+        if (m.metaPixelId && !window.fbq) {
+          !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+          n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+          (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', m.metaPixelId); fbq('track', 'PageView');
+        }
+        if (m.ga4Id && !window.gtag) {
+          var g = document.createElement('script'); g.async = true;
+          g.src = 'https://www.googletagmanager.com/gtag/js?id=' + m.ga4Id;
+          document.head.appendChild(g);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function(){ dataLayer.push(arguments); };
+          gtag('js', new Date()); gtag('config', m.ga4Id);
+        }
+      };
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Marketing 2.0" />
@@ -136,10 +167,12 @@
       .perf-bar{flex:1; height:.5rem; border-radius:999px; background:var(--surface-2); overflow:hidden}
       .perf-fill{height:100%; border-radius:999px}
       .perf-pct{font-size:.75rem; font-family:ui-monospace,monospace; color:var(--ink-soft); width:2.5rem; text-align:right}
-      .perf-nums{margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; text-align:center}
-      .perf-nums .v{font-size:1.15rem; font-weight:800}
-      .perf-nums .v.red{color:var(--red)}
-      .perf-nums .k{font-size:.6rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-top:.2rem}
+      .perf-chips{margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem}
+      .perf-chip{display:inline-flex; align-items:center; gap:.45rem; padding:.45rem .8rem; border-radius:999px; background:rgba(255,255,255,.75); border:1px solid var(--border); font-size:.82rem; font-weight:700}
+      .perf-lines{margin-top:1.25rem; display:flex; flex-direction:column; gap:.7rem}
+      .perf-line{display:flex; align-items:center; gap:.7rem; font-size:.9rem}
+      .perf-line b{font-weight:800}
+      .perf-line span{color:var(--ink-soft)}
       .perf-conv{
         margin-top:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;
         border-radius:1rem; padding:1rem 1.25rem; background:linear-gradient(90deg,var(--red-dark),var(--red)); color:#fff;
@@ -195,6 +228,21 @@
         background:rgba(160,19,19,.07); color:var(--red); border-radius:999px;
         padding:.3rem .8rem; font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em;
       }
+
+      /* Cases */
+      .case-label{font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.2em; color:var(--red); margin-top:1.25rem}
+      .case-num{font-size:2rem; font-weight:900; color:var(--red); line-height:1.1; margin-top:1rem}
+      .case-num small{display:block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-top:.3rem}
+      .case-logo{height:6.5rem; border:1px solid rgba(201,168,76,.4); border-radius:1rem;
+        background:linear-gradient(180deg,#fff,#FBF6EC); display:flex; align-items:center; justify-content:center;
+        padding:.8rem 1rem; box-sizing:border-box; overflow:hidden}
+      .case-logo img{max-width:100%; max-height:100%; object-fit:contain; display:block}
+      .case-logo .case-logo-nome{font-family:Montserrat,sans-serif; font-weight:900; font-size:1.25rem;
+        color:var(--ink); text-align:center; line-height:1.2}
+      .case-insta{margin-top:1rem; display:inline-flex; align-items:center; gap:.45rem;
+        font-size:.8rem; font-weight:800; color:var(--red)}
+      .case-insta svg{width:1rem; height:1rem}
+      .case-insta:hover{text-decoration:underline}
 
       /* MVV */
       .mvv-label{font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.2em; color:var(--red)}
@@ -294,44 +342,175 @@
       .grupo-link svg{width:.85rem; height:.85rem}
 
       /* Notícias (matérias da Marketing 2.0 no MKT Portal) */
-      .news-grid{display:grid; gap:1rem; max-width:52rem; margin:3.5rem auto 0}
+      /* Card horizontal no tamanho real do MKT Portal (25/12/2026):
+         feed de coluna única (wrap 720px), gap 14px, miniatura da arte
+         1080×1450 à esquerda com 120px de largura, sem corte; selos de
+         editoria/categoria, título, resumo e data à direita. */
+      .news-grid{display:flex; flex-direction:column; gap:14px; max-width:720px; margin:3.5rem auto 0}
       .news-card{
-        border:1px solid var(--border); background:var(--card); border-radius:1rem; overflow:hidden;
-        display:grid; grid-template-columns:104px 1fr;
+        display:grid; grid-template-columns:120px 1fr; gap:14px;
+        border:1px solid var(--border); background:var(--card); border-radius:14px; overflow:hidden;
         transition:border-color .25s, box-shadow .25s, transform .25s;
       }
-      @media(min-width:768px){.news-card{grid-template-columns:168px 1fr}}
-      .news-card:hover{border-color:var(--red); box-shadow:0 18px 40px -22px rgba(8,8,8,.28); transform:translateY(-3px)}
-      .news-card .news-img{overflow:hidden; background:#080808; min-height:100%}
-      .news-card .news-img img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
-      .news-body{padding:1.15rem 1.25rem; display:flex; flex-direction:column; flex:1; min-width:0}
-      @media(min-width:768px){.news-body{padding:1.4rem 1.6rem}}
-      .news-meta{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .75rem; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft)}
-      .news-meta .news-tag{background:var(--red); color:#fff; border-radius:999px; padding:.28rem .7rem; letter-spacing:.08em}
-      .news-card h3{font-size:1.15rem; font-weight:800; line-height:1.35; margin-top:.9rem; transition:color .2s}
+      .news-card:hover{border-color:var(--red); box-shadow:0 18px 40px -22px rgba(8,8,8,.28); transform:translateY(-1px)}
+      .news-card .news-img{position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--card); min-width:0}
+      .news-card .news-img img{display:block; width:100%; height:auto}
+      .news-body{padding:10px 12px 10px 0; display:flex; flex-direction:column; gap:3px; min-width:0}
+      .news-meta{display:flex; flex-wrap:wrap; align-items:center; gap:7px}
+      .news-meta .news-tag{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:3px 9px; border-radius:999px; color:#fff; line-height:1.4; background:#A01313}
+      .news-meta .news-subtag{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:2px 9px; border-radius:999px; border:1px solid var(--border); color:var(--ink-soft); line-height:1.5}
+      .news-card h3{font-family:Georgia,'Times New Roman',serif; font-size:16px; font-weight:600; line-height:1.18; letter-spacing:-.01em; margin:0; transition:color .2s;
+        display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
       .news-card:hover h3{color:var(--red)}
-      .news-card .news-sum{margin-top:.65rem; font-size:.9rem; line-height:1.65; color:var(--ink-soft); flex:1}
-      .news-link{margin-top:1.4rem; display:inline-flex; align-items:center; gap:.45rem; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.12em; color:var(--red)}
-      .news-link svg{width:.9rem; height:.9rem}
+      .news-card .news-sum{font-size:12.5px; line-height:1.5; color:var(--ink-soft); margin:0;
+        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+      .news-when{font-size:11px; color:var(--ink-soft); margin-top:2px}
+      .news-link{margin-top:auto; padding-top:6px; display:inline-flex; align-items:center; gap:.4rem; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--red)}
+      .news-link svg{width:.85rem; height:.85rem}
       .news-cta{margin-top:2.5rem; text-align:center}
-      @media(max-width:767px){
-        .news-grid{margin-top:2.25rem; gap:.85rem}
-        .news-card h3{font-size:1rem; margin-top:.65rem}
-        .news-card .news-sum{font-size:.85rem; line-height:1.55}
-        .news-link{margin-top:1rem}
-      }
+      @media(max-width:767px){.news-grid{margin-top:2.25rem}}
+      /* Notícias passando pro lado (manual, sem automático): só as 3
+         últimas da editoria Marketing 2.0, card no tamanho do portal */
+      .news-carrossel{position:relative; max-width:720px; margin:3.5rem auto 0}
+      .news-track{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+        scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:.25rem .25rem 1rem; cursor:grab}
+      .news-track::-webkit-scrollbar{display:none}
+      .news-track.arrastando{cursor:grabbing; scroll-snap-type:none}
+      .news-track .news-card{flex:0 0 calc(100% - .5rem); scroll-snap-align:start; min-width:0}
+      .news-nav{display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:.25rem}
+      .news-seta{width:2.75rem; height:2.75rem; flex:0 0 auto; border-radius:50%;
+        border:1.5px solid var(--border-strong); background:var(--surface); color:#a01313;
+        font-size:1.15rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center}
+      .news-seta:hover{border-color:#a01313}
+      .news-pontos{display:flex; gap:.5rem}
+      .news-ponto{width:.65rem; height:.65rem; min-height:0; border-radius:999px; border:0; padding:0;
+        cursor:pointer; background:var(--border-strong); transition:all .25s ease}
+      .news-ponto.ativo{width:1.6rem; background:#a01313}
+      .news-dica{text-align:center; color:var(--ink-soft); font-size:.8rem; margin:1.6rem 0 1.2rem}
+      /* Missão, Visão e Valores em baralho reto (25/12/2026): cards
+         empilhados retos, tocar/arrastar passa o da frente pra trás —
+         sem leque, sem setas/pontos/dica */
+      .mvv-baralho{position:relative; margin-top:3.5rem; height:25.5rem; max-width:32rem; margin-left:auto; margin-right:auto; margin-bottom:5.5rem}
+      .mvv-baralho .card{position:absolute; top:0; bottom:0; left:8%; width:84%; margin:0; overflow:hidden; cursor:pointer;
+        transition:transform .45s ease, opacity .45s ease; touch-action:pan-y; user-select:none; -webkit-user-select:none}
+      .mvv-baralho .card.pos-0{z-index:3; transform:translate(0,0) scale(1); opacity:1;
+        box-shadow:0 24px 48px -22px rgba(143,15,15,.38)}
+      .mvv-baralho .card.pos-1{z-index:2; transform:translate(14%,26px) scale(.93); opacity:.95;
+        background:linear-gradient(180deg,#fff,#F6ECD9); border-color:rgba(201,168,76,.75);
+        box-shadow:0 18px 36px -20px rgba(143,15,15,.32)}
+      .mvv-baralho .card.pos-2{z-index:1; transform:translate(-14%,26px) scale(.93); opacity:.95;
+        background:linear-gradient(180deg,#FBF6EC,#EFE0C2); border-color:rgba(201,168,76,.9);
+        box-shadow:0 14px 30px -18px rgba(143,15,15,.3)}
+      .mvv-dica{position:absolute; left:0; right:0; bottom:-3.6rem; text-align:center;
+        color:var(--ink-soft); font-size:.78rem; font-weight:600}
+      @media(max-width:767px){.mvv-baralho{margin-top:2.25rem; height:26rem}}
+      /* Pódio giratório (25/12/2026): primeiro na frente no centro,
+         os outros atrás espiando dos lados — tocar/arrastar gira,
+         sem setas/pontos poluindo */
+      .podio{position:relative; display:grid; margin-left:auto; margin-right:auto}
+      .podio>*{grid-area:1/1; min-width:0}
+      .podio .pos-0{z-index:3; transform:translate(0,0) scale(1); opacity:1}
+      .podio .pos-1{z-index:2; transform:translate(14%,26px) scale(.93); opacity:.92}
+      .podio .pos-2{z-index:1; transform:translate(-14%,26px) scale(.93); opacity:.92}
+      .podio .pos-oculto{z-index:0; transform:translate(0,34px) scale(.88); opacity:0; pointer-events:none}
+      .podio-dica{text-align:center; color:var(--ink-soft); font-size:.78rem; font-weight:600; margin:3.4rem 0 2.8rem}
+      /* Soluções completas em pódio */
+      .solucoes-podio{max-width:32rem; margin-top:3.5rem; margin-bottom:.5rem}
+      .solucoes-podio .card{width:84%; justify-self:center; cursor:pointer;
+        background:linear-gradient(180deg,#fff 0%,#FBF6EC 100%);
+        border:1px solid rgba(201,168,76,.5); border-radius:1.35rem;
+        box-shadow:0 24px 48px -24px rgba(143,15,15,.38);
+        transition:transform .45s ease, opacity .45s ease;
+        touch-action:pan-y; user-select:none; -webkit-user-select:none}
+      .solucoes-podio .card.pos-1,.solucoes-podio .card.pos-2{
+        background:linear-gradient(180deg,#FBF6EC,#EFE0C2); border-color:rgba(201,168,76,.9)}
+      @media(max-width:767px){.solucoes-podio{margin-top:2.25rem}}
+      /* Cases em pódio rotativo: gira sozinho devagar, pausa ao tocar */
+      .cases-podio{max-width:32rem; margin-top:3.5rem; margin-bottom:.5rem}
+      .cases-podio .card{width:84%; justify-self:center; cursor:pointer;
+        background:linear-gradient(180deg,#fff 0%,#FBF6EC 100%);
+        border:1px solid rgba(201,168,76,.5); border-radius:1.35rem;
+        box-shadow:0 24px 48px -24px rgba(143,15,15,.38);
+        transition:transform .45s ease, opacity .45s ease;
+        touch-action:pan-y; user-select:none; -webkit-user-select:none}
+      .cases-podio .card.pos-1,.cases-podio .card.pos-2{
+        background:linear-gradient(180deg,#FBF6EC,#EFE0C2); border-color:rgba(201,168,76,.9)}
+      @media(max-width:767px){.cases-podio{margin-top:2.25rem}}
+      @media(prefers-reduced-motion:reduce){.cases-podio .card{transition:none}}
 
-      /* Depoimentos */
-      .stars{color:var(--red); letter-spacing:.25em; font-size:.85rem; margin-top:1.25rem}
-      .quote{font-style:italic; font-size:.98rem; line-height:1.7; margin-top:1rem; flex:1}
-      .person{margin-top:2rem; padding-top:1.75rem; border-top:1px solid var(--border); display:flex; align-items:center; gap:1rem}
-      .avatar{
-        width:3rem; height:3rem; display:grid; place-items:center; border-radius:50%; flex-shrink:0;
-        border:1px solid rgba(160,19,19,.35); background:rgba(160,19,19,.06); color:var(--red);
-        font-weight:800; font-size:.85rem;
+      @media(max-width:767px){.news-carrossel{margin-top:2.25rem}}
+
+
+      /* Simulador de orçamento (lead -> CRM -> Cérebro) */
+      .sim-grid{display:grid; gap:1.5rem; margin-top:3.5rem; align-items:start}
+      @media(min-width:1024px){.sim-grid{grid-template-columns:1.25fr .75fr}}
+      .sim-opts{display:grid; gap:.85rem}
+      @media(min-width:640px){.sim-opts{grid-template-columns:1fr 1fr}}
+      .sim-opt{
+        text-align:left; border:1px solid var(--border); background:var(--card); border-radius:1rem;
+        padding:1.1rem 1.2rem; cursor:pointer; font-family:inherit; color:var(--ink); width:100%;
+        transition:border-color .2s, box-shadow .2s, transform .2s, background .2s;
       }
-      .person .nm{font-weight:800; font-size:.95rem}
-      .person .rl{font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-top:.15rem}
+      .sim-opt:hover{border-color:rgba(201,168,76,.8); transform:translateY(-2px)}
+      .sim-opt .t{display:flex; align-items:center; justify-content:space-between; gap:.75rem; font-weight:800; font-size:1rem}
+      .sim-opt .check{
+        width:1.45rem; height:1.45rem; border-radius:50%; flex-shrink:0; display:grid; place-items:center;
+        border:1.5px solid var(--border-strong); color:transparent; font-size:.8rem; font-weight:900;
+      }
+      .sim-opt .d{display:block; margin-top:.45rem; font-size:.85rem; line-height:1.55; color:var(--ink-soft)}
+      .sim-opt .v{display:block; margin-top:.7rem; font-size:.78rem; font-weight:800; color:#a01313; line-height:1.5}
+      .sim-opt[aria-pressed="true"]{border-color:#a01313; background:#fff; box-shadow:0 18px 40px -24px rgba(160,19,19,.45)}
+      .sim-opt[aria-pressed="true"] .check{background:#a01313; border-color:#a01313; color:#fff}
+      .sim-panel{border:1px solid var(--border); background:var(--card); border-radius:1rem; padding:1.6rem; display:flex; flex-direction:column; gap:1rem}
+      @media(min-width:1024px){.sim-panel{position:sticky; top:6rem}}
+      .sim-panel h3{font-size:1.15rem; font-weight:800}
+      .sim-resumo{font-size:.9rem; line-height:1.65; color:var(--ink-soft)}
+      .sim-resumo ul{margin:.5rem 0 0; padding-left:1.1rem}
+      .sim-resumo li{margin-top:.3rem}
+      .sim-resumo b{color:var(--ink)}
+      .sim-status{display:none; font-size:.85rem; font-weight:600; line-height:1.55; text-align:center}
+
+
+      .sim-progress{height:.5rem; border-radius:999px; background:var(--surface-2); overflow:hidden; margin-top:2.5rem}
+      .sim-progress span{display:block; height:100%; width:25%; background:#a01313; border-radius:999px; transition:width .35s ease}
+      .sim-step-label{margin-top:.8rem; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:#a01313; text-align:center}
+      .sim-step{display:none}
+      .sim-step.ativa{display:block; animation:simIn .35s ease}
+      @keyframes simIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+      @media(prefers-reduced-motion:reduce){.sim-step.ativa{animation:none} .sim-progress span{transition:none}}
+      .sim-pergunta{font-size:1.25rem; font-weight:800; text-align:center; margin-top:1.6rem}
+      .sim-ajuda{text-align:center; color:var(--ink-soft); font-size:.92rem; line-height:1.6; margin-top:.5rem}
+      .sim-chips{display:flex; flex-wrap:wrap; gap:.65rem; justify-content:center; margin-top:1.6rem}
+      .sim-chip{
+        border:1.5px solid var(--border-strong); background:#fff; color:var(--ink); border-radius:999px;
+        padding:.75rem 1.25rem; font-family:inherit; font-weight:700; font-size:.92rem; cursor:pointer; min-height:2.9rem;
+        transition:border-color .2s, background .2s, color .2s, transform .2s;
+      }
+      .sim-chip:hover{border-color:#a01313; transform:translateY(-1px)}
+      .sim-chip[aria-pressed="true"]{background:#a01313; border-color:#a01313; color:#fff}
+      .sim-nav{display:flex; gap:.85rem; justify-content:center; margin-top:2.2rem; flex-wrap:wrap}
+      .sim-nav .btn{min-width:11rem; justify-content:center}
+      .sim-final{max-width:36rem; margin:1.8rem auto 0; display:flex; flex-direction:column; gap:1rem}
+      .sim-honeypot{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+
+      /* Parceiro Credenciado + FAQ */
+      .parceiro-band{background:#080808; color:#fff; padding:4rem 0; position:relative; overflow:hidden}
+      .parceiro-band::before{content:""; position:absolute; inset:0; background:radial-gradient(ellipse 60% 90% at 0% 0%, rgba(201,168,76,.28), transparent 60%); pointer-events:none}
+      .parceiro-in{position:relative; display:flex; flex-direction:column; gap:2rem}
+      @media(min-width:768px){.parceiro-in{flex-direction:row; align-items:center; justify-content:space-between}}
+      .parceiro-in .k{font-size:.7rem; text-transform:uppercase; letter-spacing:.2em; color:#C8A96E; font-weight:800}
+      .parceiro-in h2{font-size:clamp(1.6rem,3.5vw,2.3rem); font-weight:900; line-height:1.2; margin-top:.75rem; max-width:38rem}
+      .parceiro-in p{margin-top:.9rem; color:rgba(255,255,255,.78); line-height:1.65; max-width:38rem}
+      .faq-list{max-width:52rem; margin:3.5rem auto 0; display:flex; flex-direction:column; gap:.85rem}
+      .faq-item{border:1px solid var(--border); background:var(--card); border-radius:1rem; overflow:hidden}
+      .faq-item summary{
+        cursor:pointer; list-style:none; padding:1.15rem 1.3rem; font-weight:800; font-size:1rem;
+        display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:2.75rem;
+      }
+      .faq-item summary::-webkit-details-marker{display:none}
+      .faq-item summary::after{content:"+"; color:#a01313; font-size:1.3rem; font-weight:900; flex-shrink:0}
+      .faq-item[open] summary::after{content:"–"}
+      .faq-item .a{padding:0 1.3rem 1.25rem; color:var(--ink-soft); line-height:1.7; font-size:.95rem}
 
       /* CTA band */
       .cta-band{
@@ -346,7 +525,7 @@
       @media(min-width:768px){.cta-in{flex-direction:row; align-items:center; justify-content:space-between}}
       .cta-in .k{font-size:.7rem; text-transform:uppercase; letter-spacing:.2em; color:#C8A96E; font-weight:800}
       .cta-in h2{font-size:clamp(1.6rem,3.5vw,2.3rem); font-weight:900; line-height:1.2; margin-top:.75rem; max-width:38rem}
-      .cta-in h2 .hl{color:#bf1a1a}
+      .cta-in h2 .hl{color:#a01313}
 
       /* Page header */
       .page-head{padding:4.5rem 0 0}
@@ -423,6 +602,8 @@
         font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; transition:background .2s;
       }
       .social-chips a:hover{background:var(--red); color:#fff}
+      .social-chips a{display:inline-flex; align-items:center; gap:.35rem}
+      .social-chips a svg{width:.85rem; height:.85rem; flex-shrink:0}
       form.lead{
         border:1px solid var(--border); border-radius:1rem; background:var(--card);
         padding:1.6rem; display:flex; flex-direction:column; gap:1rem;
@@ -504,7 +685,31 @@
       }
       @media(min-width:768px){.wa-float{right:1.5rem; width:3.5rem; height:3.5rem}}
       .wa-float:hover{transform:scale(1.07)}
+      .wa-float{background:#25D366; border:0; padding:0; cursor:pointer; font:inherit; border-radius:50%; overflow:hidden; box-shadow:0 10px 24px rgba(0,0,0,.28)}
       .wa-float svg{width:100%; height:100%; filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
+      .wa-chooser{
+        position:fixed; right:1rem; z-index:51;
+        bottom:calc(5rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+        width:min(19rem, calc(100vw - 2rem));
+        background:#fff; border:1px solid #ead9c8; border-radius:1.1rem;
+        box-shadow:0 24px 50px rgba(0,0,0,.25); padding:1rem;
+        opacity:0; transform:translateY(8px) scale(.98); pointer-events:none;
+        transition:opacity .18s, transform .18s;
+      }
+      .wa-chooser.open{opacity:1; transform:none; pointer-events:auto}
+      .wa-chooser h3{margin:0 0 .25rem; font-size:1rem; color:#080808}
+      .wa-chooser p{margin:0 0 .75rem; font-size:.85rem; color:#555}
+      .wa-opt{
+        display:flex; align-items:center; gap:.7rem; text-decoration:none;
+        border:1px solid #ead9c8; border-radius:.85rem; padding:.7rem .8rem; margin-top:.55rem;
+        color:#080808; background:#fffaf3; transition:border-color .15s, transform .15s;
+      }
+      .wa-opt:hover{border-color:#25D366; transform:translateY(-1px)}
+      .wa-opt .wa-opt-ico{width:1.9rem; height:1.9rem; flex:0 0 auto; display:block}
+      .wa-opt .wa-opt-ico svg{width:100%; height:100%; display:block}
+      .wa-opt b{display:block; font-size:.95rem; line-height:1.15}
+      .wa-opt span{display:block; font-size:.8rem; color:#666; margin-top:.1rem}
+      @media(min-width:768px){.wa-chooser{right:1.5rem; bottom:calc(5.5rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}}
 
       /* Logos originais em lockup (ícone + nome, como nos sites) */
       .lockup{display:flex; align-items:center; gap:.65rem; text-align:left}
@@ -543,7 +748,6 @@
         .hero-stats .num{font-size:1.45rem}
         .perf-card{padding:1.25rem}
         .perf-name{width:4.4rem; font-size:.8rem}
-        .perf-nums .v{font-size:1rem}
         .perf-conv .v{font-size:1.25rem}
         .card{padding:1.4rem}
         .wide-panel{padding:1.4rem}
@@ -564,7 +768,343 @@
         .footer-social{margin-left:0}
         .v-prev{left:.4rem}.v-next{right:.4rem}
         .v-prev,.v-next{width:2.6rem; height:2.6rem}
-        .marquee-track{font-size:.9rem; gap:2rem}
+      }
+
+      /* ===== Mescla antigo + novo (25/12/2026): miolo incrementado, cabeçalho/rodapé padrão ===== */
+      :root{--gold:#C9A84C; --gold-soft:#E2C06E}
+      .hero{background:
+        radial-gradient(560px 320px at 88% -10%, rgba(201,168,76,.28), transparent 65%),
+        radial-gradient(640px 380px at -12% 20%, rgba(160,19,19,.16), transparent 65%),
+        linear-gradient(180deg,#fff 0%,#FBF6EC 100%)}
+      .hero-grid{position:relative; z-index:1; padding-top:72px; padding-bottom:56px}
+      .hero h1{font-size:clamp(44px,9vw,84px); line-height:.96; letter-spacing:-1.5px}
+      .hero h1 .hl{color:#a01313}
+      @media(max-width:640px){.hero h1{font-size:clamp(32px,10.2vw,44px)}}
+      .hero .eyebrow{display:inline-flex; max-width:100%; white-space:nowrap; padding:.45rem clamp(.6rem,2.5vw,.9rem); border:1px solid rgba(201,168,76,.55); border-radius:999px; background:rgba(201,168,76,.10); color:#8a6d1f; font-size:clamp(7.5px,2.45vw,12px); letter-spacing:clamp(.6px,.2vw,2.5px)}
+      .hero-stats .num{font-size:2.5rem; background:linear-gradient(90deg,var(--gold) 0%,var(--gold-soft) 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+      .hero-stats .lbl{font-size:.8rem; font-weight:600}
+      .perf-card{background:rgba(255,255,255,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+        border-color:rgba(201,168,76,.45); box-shadow:0 34px 80px -34px rgba(143,15,15,.45),0 18px 44px -22px rgba(201,168,76,.55)}
+      .perf-card::before{content:""; position:absolute; inset:-26px; z-index:-1; border-radius:2rem;
+        background:linear-gradient(135deg,rgba(160,19,19,.34),transparent 55%,rgba(201,168,76,.30)); filter:blur(26px)}
+      .live-pill{background:rgba(201,168,76,.18); color:#8a6d1f}
+      .marquee-band{background:linear-gradient(180deg,#17110a,#241a10); border-color:rgba(201,168,76,.35)}
+      .marquee-band .cap{color:var(--gold-soft)}
+      .marquee-track{color:rgba(255,255,255,.72)}
+      .marquee-track span::after{content:" •"; color:var(--gold); margin-left:2.5rem}
+      .marquee-track span:hover{color:var(--gold-soft)}
+      .section-alt{background:radial-gradient(520px 260px at 100% 0%,rgba(201,168,76,.16),transparent 65%),var(--surface)}
+      .card{box-shadow:0 14px 34px -24px rgba(8,8,8,.35)}
+      .card:hover{border-color:rgba(201,168,76,.8); box-shadow:0 26px 52px -26px rgba(143,15,15,.42)}
+      .card:hover .icon-box{background:linear-gradient(135deg,var(--gold),var(--gold-soft)); color:#241a10}
+      .logo-plate{height:6.5rem; background:linear-gradient(180deg,#fff,#FBF6EC); border-color:rgba(201,168,76,.4)}
+      .logo-plate.plate-dark{background:#000}
+      .sec-head h2 .hl{color:#a01313}
+      @media(max-width:640px){.hero-grid{padding-top:44px}.hero-stats .num{font-size:1.9rem}.logo-plate{height:5.75rem}}
+
+      /* ===== Pacote motion (25/12/2026): alvo interativo, contadores, reveal, tilt ===== */
+      /* 1. Alvo do hero: anéis do símbolo girando devagar + parallax/tilt do dedo/mouse.
+         Sem pontinhos de fundo (removidos a pedido). */
+      .hero{--px:0; --py:0; perspective:1000px}
+      .hero-target{
+        position:absolute; z-index:0; pointer-events:none;
+        width:min(640px,125vw); aspect-ratio:1/1; right:-150px; top:-190px; opacity:.85;
+        transform:translate3d(calc(var(--px)*16px),calc(var(--py)*12px),0)
+          rotateX(calc(var(--py)*-5deg)) rotateY(calc(var(--px)*6deg));
+        transition:transform .4s ease-out;
+      }
+      .hero-target svg{display:block; width:100%; height:100%}
+      .hero-target .ring-a,.hero-target .ring-b,.hero-target .ring-c{
+        transform-box:fill-box; transform-origin:center; will-change:transform;
+      }
+      .hero-target .ring-a{animation:ringSpin 90s linear infinite}
+      .hero-target .ring-b{animation:ringSpinRev 70s linear infinite}
+      .hero-target .ring-c{animation:ringSpin 55s linear infinite}
+      .hero.target-paused .ring-a,.hero.target-paused .ring-b,.hero.target-paused .ring-c{animation-play-state:paused}
+      @keyframes ringSpin{to{transform:rotate(360deg)}}
+      @keyframes ringSpinRev{to{transform:rotate(-360deg)}}
+      .hero .perf-card{
+        transform:translate3d(calc(var(--px)*-7px),calc(var(--py)*-5px),0);
+        transition:transform .4s ease-out;
+      }
+      @media(max-width:767px){
+        .hero-target{width:400px; right:-200px; top:-125px; opacity:.6}
+      }
+
+      /* 2. Números contando (largura estável p/ não tremer) */
+      .hero-stats .num{font-variant-numeric:tabular-nums}
+
+      /* 3. Entrada suave ao rolar (classe só entra via JS; sem JS, tudo visível) */
+      .reveal{opacity:0; transform:translateY(18px);
+        transition:opacity .7s ease, transform .7s cubic-bezier(.22,.61,.36,1)}
+      .reveal.in{opacity:1; transform:translateY(0)}
+      @media print{.reveal{opacity:1; transform:none; transition:none}}
+
+      /* 4. Cards do Grupo: leve inclinação + brilho dourado na placa do logo */
+      .grupo-card.is-tilting{
+        transition:transform .15s ease-out, border-color .25s, box-shadow .25s;
+        will-change:transform;
+      }
+      .logo-plate{position:relative}
+      .logo-plate::after{
+        content:""; position:absolute; top:-25%; bottom:-25%; left:0; width:45%;
+        pointer-events:none;
+        background:linear-gradient(105deg,transparent,rgba(226,192,110,.45),rgba(255,255,255,.65),transparent);
+        transform:translateX(-180%) skewX(-18deg);
+      }
+      .grupo-card.is-tilting .logo-plate::after,
+      .grupo-card:focus-within .logo-plate::after{
+        transform:translateX(280%) skewX(-18deg);
+        transition:transform .9s ease;
+      }
+
+      @media (prefers-reduced-motion: reduce){
+        .hero-target .ring-a,.hero-target .ring-b,.hero-target .ring-c{animation:none}
+        .hero-target,.hero .perf-card{transform:none; transition:none}
+        .reveal{opacity:1; transform:none; transition:none}
+        .grupo-card.is-tilting{transition:none}
+        .logo-plate::after{display:none}
+      }
+      /* ===== Essencial agência grande (25/12/2026) ===== */
+      .fundador-grid{display:grid; gap:2rem; align-items:center}
+      @media(min-width:900px){.fundador-grid{grid-template-columns:320px 1fr}}
+      .fundador-foto{position:relative; border-radius:1.5rem; overflow:hidden; border:1px solid var(--border);
+        background:linear-gradient(160deg,#1a0505,#a01313 130%); aspect-ratio:4/5; max-width:320px; margin:0 auto; width:100%}
+      .fundador-foto img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
+      .fundador-foto .selo{position:absolute; left:1rem; bottom:1rem; background:rgba(8,8,8,.82); color:#fff;
+        border:1px solid rgba(200,169,110,.65); border-radius:999px; padding:.35rem .8rem; font-size:.72rem;
+        font-weight:700; letter-spacing:.14em; text-transform:uppercase}
+      .fundador-nome{font-family:Montserrat,sans-serif; font-weight:900; font-size:clamp(1.7rem,4vw,2.4rem); line-height:1.1; margin:.4rem 0 0}
+      .fundador-cargo{color:#a01313; font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; margin-top:.5rem}
+      .fundador-txt{color:var(--fg2); line-height:1.7; margin-top:1rem; max-width:38rem}
+      .cred-list{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.4rem; padding:0; list-style:none}
+      .cred-list li{border:1px solid var(--border-strong); background:var(--surface); border-radius:999px;
+        padding:.5rem .95rem; font-size:.85rem; font-weight:600}
+      .cred-list b{color:#a01313}
+      /* Equipe em carrossel manual (25/12/2026): passa pro lado no dedo
+         ou nas setas/pontos — sem automático. */
+      .equipe-carrossel{margin-top:2.5rem; position:relative}
+      .equipe-track{display:flex; gap:1.25rem; overflow-x:auto; scroll-snap-type:x mandatory;
+        scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:.5rem}
+      .equipe-track::-webkit-scrollbar{display:none}
+      .equipe-slide{flex:0 0 100%; scroll-snap-align:start; min-width:0}
+      .equipe-nav{display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:1rem}
+      .equipe-seta{width:2.75rem; height:2.75rem; border-radius:50%; border:1.5px solid var(--border-strong);
+        background:var(--surface); color:#a01313; font-size:1.15rem; font-weight:800; cursor:pointer;
+        display:flex; align-items:center; justify-content:center}
+      .equipe-seta:hover{border-color:#a01313}
+      .equipe-pontos{display:flex; gap:.5rem}
+      .equipe-ponto{width:.65rem; height:.65rem; border-radius:999px; border:0; padding:0; cursor:pointer;
+        background:var(--border-strong); transition:all .25s ease}
+      .equipe-ponto.ativo{width:1.6rem; background:#a01313}
+      .equipe-dica{text-align:center; color:var(--fg2); font-size:.8rem; margin:1.6rem 0 1.2rem}
+      /* Equipe em baralho reto (25/12/2026): Herbert/Amanda empilhados,
+         card de trás espiando embaixo e na lateral — sem setas/pontos */
+      .equipe-baralho{display:grid; margin-top:2.5rem; margin-bottom:5.5rem; position:relative}
+      .equipe-baralho .equipe-slide{grid-area:1/1; width:92%; justify-self:center; min-width:0; cursor:pointer;
+        border:1px solid rgba(201,168,76,.5); border-radius:1.5rem; padding:1.6rem;
+        background:linear-gradient(180deg,#fff 0%,#FBF6EC 100%);
+        transition:transform .45s ease, opacity .45s ease;
+        touch-action:pan-y; user-select:none; -webkit-user-select:none}
+      .equipe-baralho .equipe-slide.pos-0{z-index:2; transform:translate(0,0) scale(1); opacity:1;
+        box-shadow:0 26px 52px -26px rgba(143,15,15,.4)}
+      .equipe-baralho .equipe-slide.pos-1{z-index:1; transform:translate(7%,24px) scale(.96); opacity:.95;
+        background:linear-gradient(180deg,#FBF6EC,#EFE0C2); border-color:rgba(201,168,76,.9);
+        box-shadow:0 18px 38px -20px rgba(143,15,15,.32)}
+      .equipe-baralho .equipe-dica{position:absolute; left:0; right:0; bottom:-3.7rem; margin:0}
+      @media(max-width:767px){.equipe-baralho .equipe-slide{padding:1.25rem}}
+      /* Grupo em carrossel manual (25/12/2026): igual ao da equipe —
+         passa pro lado no dedo/mouse ou nas setas/pontos, sem automático.
+         Celular: 1 card com espiada do próximo; desktop: 3 por vez. */
+      .grupo-carrossel{margin-top:2.5rem; position:relative}
+      .grupo-track{display:flex; gap:1.25rem; overflow-x:auto; scroll-snap-type:x mandatory;
+        scrollbar-width:none; -webkit-overflow-scrolling:touch;
+        padding:.5rem .25rem 1.25rem; cursor:grab}
+      .grupo-track::-webkit-scrollbar{display:none}
+      .grupo-track.arrastando{cursor:grabbing; scroll-snap-type:none}
+      .grupo-track .grupo-card{flex:0 0 86%; scroll-snap-align:start; min-width:0}
+      @media(min-width:768px){.grupo-track .grupo-card{flex-basis:calc((100% - 1.25rem)/2)}}
+      @media(min-width:1024px){.grupo-track .grupo-card{flex-basis:calc((100% - 2.5rem)/3)}}
+      .grupo-nav{display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:.25rem}
+      .grupo-seta{width:2.75rem; height:2.75rem; flex:0 0 auto; border-radius:50%; border:1.5px solid var(--border-strong);
+        background:var(--surface); color:#a01313; font-size:1.15rem; font-weight:800; cursor:pointer;
+        display:flex; align-items:center; justify-content:center}
+      .grupo-seta:hover{border-color:#a01313}
+      .grupo-pontos{display:flex; gap:.3rem; flex-wrap:nowrap; justify-content:center; min-width:0}
+      .grupo-ponto{width:.45rem; height:.45rem; min-height:0; flex:0 0 auto; border-radius:999px; border:0; padding:0; cursor:pointer;
+        background:var(--border-strong); transition:all .25s ease}
+      .grupo-ponto.ativo{width:1.1rem; background:#a01313}
+      .grupo-dica{text-align:center; color:var(--fg2); font-size:.8rem; margin:1.6rem 0 1.2rem}
+      /* Cards do Grupo redesenhados (25/12/2026): todos mesma altura e
+         estrutura — placa de logo maior e central, nome + categoria,
+         descrição curta, 3 bullets curtos e botão fixo embaixo alinhado */
+      .grupo-track{align-items:stretch}
+      .grupo-track .grupo-card{
+        height:auto; align-self:stretch; position:relative; overflow:hidden;
+        padding:1.6rem 1.6rem 1.6rem; border-radius:1.35rem;
+        background:linear-gradient(180deg,#fff 0%,#FBF6EC 100%);
+        border:1px solid rgba(201,168,76,.45);
+        box-shadow:0 22px 44px -26px rgba(143,15,15,.35)}
+      .grupo-track .grupo-card::before{content:""; position:absolute; top:0; left:0; right:0; height:4px;
+        background:linear-gradient(90deg,#a01313,#C9A84C,#a01313)}
+      .grupo-track .grupo-card .logo-plate{height:7.25rem; border-radius:1rem; flex:0 0 auto;
+        background:linear-gradient(180deg,#fff,#FBF6EC); border-color:rgba(201,168,76,.45);
+        box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 10px 24px -18px rgba(143,15,15,.4)}
+      .grupo-track .grupo-card h3{margin-top:1.35rem; font-size:1.28rem; line-height:1.2;
+        min-height:2.4em; display:flex; align-items:flex-end}
+      .grupo-track .grupo-card .tag{min-height:2.2em; line-height:1.45; color:#a01313}
+      .grupo-track .grupo-card .desc{flex:0 0 auto; margin-top:.55rem; font-size:.92rem; line-height:1.6;
+        min-height:4.8em; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+      .grupo-track .grupo-card .check-list{margin-top:1.1rem; gap:.6rem; flex:1 0 auto}
+      .grupo-track .grupo-card .check-list li{font-size:.84rem; line-height:1.45; min-height:2.9em;
+        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+      .grupo-track .grupo-card .btn{margin-top:auto; justify-content:center; width:100%;
+        padding-top:.95rem; padding-bottom:.95rem}
+      @media(max-width:767px){
+        .grupo-track .grupo-card{padding:1.35rem}
+        .grupo-track .grupo-card .logo-plate{height:6.5rem}
+        .grupo-track .grupo-card h3{font-size:1.2rem}
+      }
+      /* Parceiro Credenciado: sistemas comercializáveis em cards passando
+         pro lado (manual, sem automático) + comissões só em % (25/12/2026) */
+      .parceiro-comissoes{display:flex; gap:.6rem; flex-wrap:nowrap; margin-top:1.4rem}
+      .parceiro-comissao{flex:1 1 0; min-width:0; border:1px solid rgba(201,168,76,.5); border-radius:1rem; padding:.8rem .4rem; text-align:center; background:rgba(255,255,255,.04)}
+      .parceiro-comissao .v{font-family:Montserrat,sans-serif; font-weight:900; font-size:1.6rem; color:#C8A96E; line-height:1}
+      .parceiro-comissao .k{font-size:.65rem; text-transform:uppercase; letter-spacing:.12em; color:rgba(255,255,255,.65); font-weight:800; margin-top:.35rem}
+      .parceiro-carrossel{position:relative; margin-top:2rem; width:100%}
+      .parceiro-track{display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory;
+        scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:.25rem .25rem 1rem; cursor:grab}
+      .parceiro-track::-webkit-scrollbar{display:none}
+      .parceiro-track.arrastando{cursor:grabbing; scroll-snap-type:none}
+      .parceiro-card{flex:0 0 72%; scroll-snap-align:start; min-width:0; box-sizing:border-box;
+        border:1px solid rgba(201,168,76,.35); border-radius:1rem; padding:1.1rem;
+        background:rgba(255,255,255,.04); color:#fff; display:flex; flex-direction:column; gap:.5rem}
+      .parceiro-card:hover{border-color:rgba(201,168,76,.8)}
+      .parceiro-card h3{font-size:1rem; font-weight:800; margin:.4rem 0 0}
+      .parceiro-card .tag{font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:rgba(255,255,255,.6)}
+      @media(min-width:768px){.parceiro-card{flex-basis:calc((100% - 2rem)/3)}}
+      @media(min-width:1024px){.parceiro-card{flex-basis:calc((100% - 3rem)/4)}}
+      .parceiro-nav{display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:.25rem}
+      .parceiro-seta{width:2.75rem; height:2.75rem; flex:0 0 auto; border-radius:50%;
+        border:1.5px solid rgba(201,168,76,.5); background:transparent; color:#C8A96E;
+        font-size:1.15rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center}
+      .parceiro-seta:hover{border-color:#C8A96E}
+      .parceiro-pontos{display:flex; gap:.3rem; flex-wrap:nowrap; justify-content:center; min-width:0}
+      .parceiro-ponto{width:.45rem; height:.45rem; min-height:0; flex:0 0 auto; border-radius:999px;
+        border:0; padding:0; cursor:pointer; background:rgba(255,255,255,.28); transition:all .25s ease}
+      .parceiro-ponto.ativo{width:1.1rem; background:#C8A96E}
+      .parceiro-dica{text-align:center; color:rgba(255,255,255,.55); font-size:.8rem; margin:1.6rem 0 1.2rem}
+      .parceiro-cta{margin-top:1.6rem}
+      /* Card de performance do hero (25/12/2026): números alinhados ao hero */
+      .perf-linha{margin:1.5rem 0 0; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.95rem; font-weight:700; line-height:1.55; color:var(--ink)}
+      .perf-conv-ecossistema{flex-direction:column; align-items:flex-start; gap:.15rem}
+      .perf-conv-ecossistema .k{font-weight:800}
+      .perf-conv-ecossistema .v{font-size:1.2rem; line-height:1.25; font-weight:900}
+      @media(max-width:767px){.perf-conv-ecossistema .v{font-size:1.05rem}}
+      .video-slot{margin-top:2.5rem; width:100%; box-sizing:border-box; border-radius:1.5rem; overflow:hidden; position:relative;
+        background:radial-gradient(600px 300px at 80% 0%, rgba(160,19,19,.55), rgba(8,8,8,0) 60%), #0b0b0b;
+        color:#fff; aspect-ratio:16/9; min-height:300px; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem}
+      .video-slot video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+      .video-slot .play{width:4.5rem; height:4.5rem; border-radius:50%; border:2px solid #C8A96E;
+        display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; color:#C8A96E}
+      .video-slot .play svg{width:1.6rem; height:1.6rem}
+      .video-slot h3{font-family:Montserrat,sans-serif; font-weight:900; font-size:clamp(1.25rem,3.4vw,1.9rem); margin:0}
+      .video-slot p{color:rgba(255,255,255,.78); margin:.6rem auto 0; max-width:30rem; line-height:1.6}
+      .agenda-card{background:var(--surface); border:1px solid var(--border); border-radius:1.5rem; padding:1.6rem; margin-top:2.5rem}
+      .agenda-card h3{font-family:Montserrat,sans-serif; font-weight:800; margin:1.4rem 0 .7rem; font-size:1rem}
+      .agenda-card h3:first-child{margin-top:0}
+      .chip-row{display:flex; flex-wrap:wrap; gap:.55rem}
+      .chip{border:1.5px solid var(--border-strong); background:#fff; border-radius:999px; padding:.6rem 1rem;
+        font:600 .9rem Inter,sans-serif; cursor:pointer; color:var(--ink)}
+      .chip[aria-pressed="true"]{background:#a01313; border-color:#a01313; color:#fff}
+      .agenda-grid{display:grid; gap:1rem; margin-top:1.4rem}
+      @media(min-width:720px){.agenda-grid{grid-template-columns:1fr 1fr}}
+      .legal-txt{max-width:46rem; margin:0 auto; color:var(--fg2); line-height:1.75}
+      .legal-txt h2{font-family:Montserrat,sans-serif; font-weight:800; color:var(--ink); font-size:1.2rem; margin:2rem 0 .6rem}
+      .legal-txt p,.legal-txt li{margin:.5rem 0}
+      .cookie-banner{position:fixed; left:1rem; right:1rem; bottom:calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); z-index:90; background:#0b0b0b; color:#fff;
+        border:1px solid rgba(200,169,110,.55); border-radius:1.25rem; padding:1.1rem 1.2rem;
+        box-shadow:0 24px 60px -20px rgba(0,0,0,.55); display:none}
+      .cookie-banner.on{display:block}
+      @media(min-width:760px){.cookie-banner{left:auto; max-width:26rem}}
+      .cookie-banner p{margin:0; font-size:.9rem; line-height:1.6; color:rgba(255,255,255,.88)}
+      .cookie-banner a{color:#C8A96E; font-weight:700}
+      .cookie-row{display:flex; gap:.6rem; margin-top:.9rem; flex-wrap:wrap}
+      .cookie-row .btn{padding:.65rem 1.2rem; font-size:.9rem}
+      .btn-recusar{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.45); border-radius:999px;
+        font:700 .9rem Inter,sans-serif; padding:.65rem 1.2rem; cursor:pointer}
+
+      /* Extras profissionais (25/12/2026): selos, portfólio filtrável,
+         horário no rodapé e proposta flutuante no celular */
+      .selos-confianca{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem}
+      @media(min-width:768px){.selos-confianca{grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.1rem}}
+      .selo-item{display:flex; flex-direction:column; gap:.5rem; min-width:0; border:1px solid rgba(201,168,76,.5);
+        background:linear-gradient(180deg,#fff,#FBF6EC); border-radius:1rem; padding:1rem}
+      .selo-topo{display:flex; align-items:center; gap:.55rem; min-width:0}
+      .selo-item .icon-box{width:1.9rem; height:1.9rem; flex-shrink:0; border-radius:.55rem; background:rgba(160,19,19,.1); color:var(--red)}
+      .selo-item .icon-box svg{width:1rem; height:1rem}
+      .selo-item .selo-wa{width:1.9rem; height:1.9rem; flex-shrink:0; border-radius:50%; overflow:hidden}
+      .selo-item .selo-wa img{width:100%; height:100%; display:block; border-radius:50%; object-fit:cover; transform:scale(1.22)}
+      .wa-float{aspect-ratio:1/1; border-radius:50%; overflow:hidden}
+      .wa-float img{position:absolute; inset:0; width:100%; height:100%; display:block; border-radius:50%; object-fit:cover; transform:scale(1.22)}
+      .wa-opt .wa-opt-ico img{width:100%; height:100%; display:block}
+      .selo-item b{font-family:Montserrat,sans-serif; font-weight:800; font-size:clamp(.8rem,3.4vw,.95rem);
+        line-height:1.2; letter-spacing:-.01em; white-space:nowrap}
+      .selo-texto{font-size:.82rem; line-height:1.5; color:var(--ink-soft)}
+      .footer-horario{margin:2px 0 0; font-size:12.5px; color:rgba(255,255,255,.85); font-weight:600}
+      .footer-horario b{color:#C8A96E}
+      .pf-filtros{display:flex; flex-wrap:wrap; gap:.55rem; justify-content:center; margin-top:2.5rem}
+      .pf-filtro{border:1.5px solid var(--border-strong); background:#fff; color:var(--ink); border-radius:999px;
+        padding:.65rem 1.15rem; font-family:inherit; font-weight:700; font-size:.9rem; cursor:pointer; min-height:2.75rem;
+        transition:border-color .2s, background .2s, color .2s}
+      .pf-filtro:hover{border-color:#a01313}
+      .pf-filtro[aria-pressed="true"]{background:#a01313; border-color:#a01313; color:#fff}
+      .pf-contagem{text-align:center; color:var(--ink-soft); font-size:.85rem; font-weight:600; margin-top:1rem}
+      .pf-grid{display:grid; gap:1rem; margin-top:1.5rem}
+      @media(min-width:640px){.pf-grid{grid-template-columns:repeat(2,1fr)}}
+      @media(min-width:1024px){.pf-grid{grid-template-columns:repeat(3,1fr)}}
+      .pf-card{border:1px solid var(--border); background:var(--card); border-radius:1rem; overflow:hidden;
+        display:flex; flex-direction:column; transition:border-color .25s, box-shadow .25s, transform .25s}
+      .pf-card:hover{border-color:var(--red); box-shadow:0 18px 40px -22px rgba(8,8,8,.28); transform:translateY(-3px)}
+      .pf-card[hidden]{display:none}
+      .pf-card .pf-img{display:block; aspect-ratio:48/25; overflow:hidden; background:#fff}
+      .pf-card .pf-img img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
+      .pf-card .pf-img.contain img{object-fit:contain; object-position:center; padding:.8rem; box-sizing:border-box}
+      .pf-card .pf-img.retrato{aspect-ratio:4/3}
+      .pf-card .pf-img.retrato img{object-position:center}
+      .pf-body{padding:1.1rem 1.2rem 1.25rem; display:flex; flex-direction:column; gap:.35rem; flex:1}
+      .pf-tag{font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:var(--red)}
+      .pf-body h3{font-size:1.02rem; font-weight:800}
+      .pf-body p{font-size:.86rem; line-height:1.55; color:var(--ink-soft); flex:1}
+      .pf-ver{margin-top:.6rem; display:inline-flex; align-items:center; gap:.4rem; font-size:.7rem; font-weight:800;
+        text-transform:uppercase; letter-spacing:.1em; color:var(--red)}
+      .pf-ver svg{width:.85rem; height:.85rem}
+      .pf-apresentacao{margin-top:4rem}
+      /* Proposta flutuante: só no celular, à esquerda, sem cobrir o
+         WhatsApp (logo real/original, à direita) */
+      .proposta-float{display:none}
+      @media(max-width:767px){
+        .proposta-float{
+          position:fixed; left:1rem; z-index:49;
+          bottom:calc(1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+          display:inline-flex; align-items:center; gap:.45rem;
+          background:var(--red); color:#fff; font-family:Montserrat,sans-serif; font-weight:800; font-size:.9rem;
+          padding:.85rem 1.25rem; border-radius:999px; min-height:3.25rem; box-sizing:border-box;
+          box-shadow:0 14px 32px -12px rgba(160,19,19,.65);
+        }
+        body[data-view="contato"] .proposta-float{display:none}
+      }
+
+      /* Contato/rodapé no mobile: cada informação numa linha só (25/12/2026) */
+      @media(max-width:767px){
+        .contact-card{gap:.75rem; padding:1rem}
+        .contact-card .icon-box{width:2.4rem; height:2.4rem; border-radius:.6rem}
+        .contact-card .v{white-space:nowrap; word-break:normal; font-size:min(.98rem,4.1vw); letter-spacing:-.01em}
+        .social-chips{flex-wrap:nowrap; gap:.35rem}
+        .social-chips{gap:.3rem}
+        .social-chips a{padding:.45rem .42rem; font-size:.5rem; letter-spacing:.02em; white-space:nowrap; gap:.25rem}
+        .social-chips a svg{width:.7rem; height:.7rem}
+        .footer-horario{white-space:nowrap; font-size:min(12.5px,3.4vw)}
       }
     </style>
   </head>
@@ -597,6 +1137,7 @@
             <div class="footer-brand">Marketing<span class="branco">2.0</span></div>
             <p class="footer-sub">Agência especializada em mídias sociais e crescimento digital.</p>
             <p class="footer-slogan">Muito mais que uma agência!</p>
+            <p class="footer-horario">Atendimento: <b>segunda a sexta, horário comercial</b></p>
           </div>
           <a class="footer-pill" href="https://www.marketing2ponto0.com.br" target="_blank" rel="noreferrer">marketing2ponto0.com.br</a>
           <div class="footer-nav">
@@ -605,6 +1146,9 @@
             <a href="#" data-nav="noticias">Notícias</a>
             <a href="#" data-nav="portfolio">Portfólio</a>
             <a href="#" data-nav="contato">Contato</a>
+            <a href="#" data-area-cliente>Área do cliente</a>
+            <a href="#" data-nav="privacidade">Privacidade</a>
+            <a href="#" data-nav="termos">Termos de uso</a>
             <div class="footer-social" id="footerSocial"></div>
           </div>
         </div>
@@ -617,7 +1161,28 @@
       </div>
     </footer>
 
-    <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noreferrer" aria-label="Falar no WhatsApp"></a>
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
+      <p>Usamos cookies para o site funcionar e, com a sua permissão, medir visitas e melhorar nossos anúncios. Veja a <a href="#" data-nav="privacidade">Política de Privacidade</a>.</p>
+      <div class="cookie-row">
+        <button class="btn btn-red" id="cookieAceitar" type="button">Aceitar</button>
+        <button class="btn-recusar" id="cookieRecusar" type="button">Recusar</button>
+      </div>
+    </div>
+
+    <div class="wa-chooser" id="waChooser" role="dialog" aria-label="Escolher WhatsApp" aria-hidden="true">
+      <h3>Falar no WhatsApp</h3>
+      <p>Escolha o número da sua região:</p>
+      <a class="wa-opt" id="waOpt11" href="#" target="_blank" rel="noreferrer">
+        <span class="wa-opt-ico" data-wa-ico></span>
+        <span><b>(11) 93450-3566</b><span>DDD 11 · São Paulo e região</span></span>
+      </a>
+      <a class="wa-opt" id="waOpt13" href="#" target="_blank" rel="noreferrer">
+        <span class="wa-opt-ico" data-wa-ico></span>
+        <span><b>(13) 99682-0331</b><span>DDD 13 · Baixada Santista e região</span></span>
+      </a>
+    </div>
+    <a class="proposta-float" href="#" data-nav="contato" aria-label="Pedir uma proposta">Pedir proposta</a>
+    <button class="wa-float" id="waFloat" type="button" aria-label="Falar no WhatsApp" aria-haspopup="dialog" aria-expanded="false" aria-controls="waChooser"></button>
 
     <div class="viewer" id="viewer" role="dialog" aria-label="Portfólio em tela cheia">
       <img id="viewerImg" src="assets/portfolio/pf-slide-01.jpg" alt="Portfólio Marketing 2.0 — página 1 de 16" />
@@ -678,11 +1243,32 @@
         wa: '<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#25D366" d="M16.003 0C7.166 0 .01 7.156.01 15.993c0 2.82.74 5.575 2.146 8.003L0 32l8.2-2.148a15.94 15.94 0 0 0 7.803 1.99h.007c8.836 0 15.993-7.157 15.993-15.994 0-4.273-1.664-8.29-4.688-11.313A15.87 15.87 0 0 0 16.003 0Z"/><path fill="#FFFFFF" d="M23.44 19.02c-.4-.2-2.37-1.17-2.74-1.3-.37-.13-.64-.2-.9.2-.27.4-1.03 1.3-1.26 1.56-.23.27-.47.3-.87.1-.4-.2-1.69-.62-3.22-1.98-1.19-1.06-1.99-2.37-2.22-2.77-.23-.4-.02-.62.18-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.13-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.32-.78-.65-.67-.9-.68l-.77-.01c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.34 0 1.97 1.43 3.87 1.63 4.14.2.27 2.82 4.3 6.83 6.03 2.38.94 3.32 1.02 4.51.86.73-.1 2.24-.92 2.55-1.8.32-.9.32-1.66.22-1.82-.1-.17-.37-.27-.77-.47Z"/></svg>',
         fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
         linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+        shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+        globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+        threads: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.3 0-6.8-2.9-6.8-9S7.7 3 12 3c3 0 5 1.4 6 3.6M12.3 12.3c2.1-.2 3.6.6 3.6 2.4 0 1.5-1.2 2.6-3 2.6-1.8 0-2.9-1-2.9-2.4 0-1.2 1-2 2.5-2 2.4 0 3.9 1.6 3.9 4"/></svg>',
+        youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>',
         tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1 .05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>'
       };
 
       /* ============ Dados (conteúdo do site original) ============ */
       var WHATSAPP_NUMBER = "5511934503566";
+      /* Lead do simulador -> CRM -> Cérebro (fluxo sistemas comerciais).
+         O endpoint de vendas do CRM (POST /api/public/hooks/crm-sales no Worker
+         marketing2ponto0crm) é assinado HMAC servidor-a-servidor: o segredo
+         nunca pode ir no front. Falta uma rota pública segura de lead no CRM
+         (POST com CORS p/ marketing2ponto0.com.br, validação + anti-spam,
+         gravando em leads com source "site-simulador-briefing" e notificando
+         por e-mail via Resend). A rota já está preparada no código do CRM
+         (src/routes/api/public/hooks/site-lead.ts) aguardando publicação
+         aprovada do Worker; até lá, se o envio falhar, abre o WhatsApp com
+         a simulação + briefing prontos. Quando a rota /crm ligar no domínio,
+         trocar o host para marketing2ponto0.com.br. */
+      var CRM_LEAD_ENDPOINT = "https://marketing2ponto0crm.marketingepublicidade2-0.workers.dev/api/public/hooks/site-lead";
+      /* Área do cliente: aponta pro CRM real de hoje (Worker temporário).
+         marketing2ponto0.com.br/crm ainda cai no site novo (fallback), não é
+         o CRM — quando a rota /crm ligar no domínio na publicação, trocar
+         esta URL para https://marketing2ponto0.com.br/crm. */
+      var AREA_CLIENTE_URL = "https://marketing2ponto0crm.marketingepublicidade2-0.workers.dev/crm";
       var WHATSAPP = "https://wa.me/5511934503566?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.";
       /* Contato identificado: quem vem de um card sem site externo (UP, A3H, Achadinhos) já chega dizendo de onde veio */
       var contatoInteresse = null;
@@ -695,17 +1281,29 @@
         instagram: "https://www.instagram.com/marketing2ponto0",
         facebook: "https://www.facebook.com/marketing2ponto0",
         linkedin: "https://www.linkedin.com/company/marketing2ponto0",
-        tiktok: "https://www.tiktok.com/@marketing2ponto0"
+        tiktok: "https://www.tiktok.com/@marketing2ponto0",
+        threads: "https://threads.net/@marketing2ponto0",
+        youtube: "https://www.youtube.com/@marketing2ponto0"
       };
 
       var stats = [
-        { num: "+10", label: "anos no mercado" },
-        { num: "+50", label: "clientes ativos" },
-        { num: "+100K", label: "leads captados" }
+        { num: "+10", value: 10, suffix: "", label: "anos no mercado" },
+        { num: "+50", value: 50, suffix: "", label: "clientes ativos" },
+        { num: "+100K", value: 100, suffix: "K", label: "leads captados" }
       ];
+      function statsHtml(center){
+        return stats.map(function(s){
+          return "<div" + (center ? " style='text-align:center'" : "") +
+            "><div class='num' data-target='" + s.value + "' data-suffix='" + s.suffix + "'>" + esc(s.num) +
+            "</div><div class='lbl'>" + esc(s.label) + "</div></div>";
+        }).join("");
+      }
 
       var clientLogos = [
-        "Clinic Medicina Diagnóstica","Visãotek","Parador do Pay","Canoa Cantareira"
+        "Santo Gole","HB Imóveis SP","Tríade Corretora BR","CDL Franco da Rocha",
+        "Amanda Carvalho Celebrante","Parador do Pay","Canoa Cantareira","Visãotek",
+        "Clinic Medicina Diagnóstica","Clinicard +","Construmax","RealFit",
+        "Clínica Verdi","GrãoCafé","TecnoLog","Moda Haus"
       ];
 
       var quemSomos = {
@@ -716,14 +1314,14 @@
           "Estratégias baseadas em dados e performance.",
           "Equipe criativa e apaixonada por resultados.",
           "Transparência em cada etapa do processo.",
-          "Sistemas sempre com a marca Marketing 2.0, sem white label: parceiros atuam como representantes comissionados."
+          "Sistemas sempre com a marca Marketing 2.0, sem white label: parceiros atuam como Parceiros Credenciados comissionados."
         ]
       };
 
       var mvv = [
-        { icon: "target", label: "Missão", title: "Crescimento digital com inteligência", desc: "Ajudar empresas a crescerem no ambiente digital com estratégias inteligentes, criativas e mensuráveis." },
-        { icon: "eye", label: "Visão", title: "Referência em marketing no Brasil", desc: "Ser referência em marketing no Brasil, reconhecida pela inovação e resultados consistentes." },
-        { icon: "heart", label: "Valores", title: "Nossos pilares", desc: "Comprometimento, criatividade, transparência e foco em resultados." }
+        { icon: "target", label: "Missão", title: "Tudo que sua marca precisa, num lugar só", desc: "Ajudar marcas a crescer com estratégia, conteúdo e sistemas próprios num lugar só — do post à plataforma, sem a marca precisar montar um quebra-cabeça de fornecedores." },
+        { icon: "eye", label: "Visão", title: "O ecossistema completo de marketing", desc: "Ser o ecossistema completo de marketing da região e online: agência, sistemas próprios e parceiros credenciados trabalhando juntos para a marca crescer." },
+        { icon: "heart", label: "Valores", title: "Nossos pilares", desc: "Resultado real, transparência em cada etapa, marca própria sem white label e atendimento próximo, de quem conhece o seu negócio pelo nome." }
       ];
 
       var diferenciais = [
@@ -752,20 +1350,14 @@
         { step: "04", icon: "trending", title: "Otimização", desc: "Monitoramos dados em tempo real e ajustamos para maximizar resultados." }
       ];
 
-      var depoimentos = [
-        { quote: "Medicina diagnóstica com presença diária nas redes, conteúdo educativo e avaliações do Google respondidas com aprovação da equipe.", name: "Clinic", role: "Medicina Diagnóstica", initials: "CL" },
-        { quote: "Ótica e prótese ocular com artes padronizadas, carrosséis educativos e atendimento direto pelo WhatsApp.", name: "Visãotek", role: "Ótica e prótese ocular", initials: "VT" },
-        { quote: "Bar e entretenimento com movimentação diária nas redes e campanhas para encher a casa nos fins de semana.", name: "Parador do Pay", role: "Bar e entretenimento", initials: "PP" },
-        { quote: "Restaurante e espaço de eventos com conteúdo constante para atrair público da região.", name: "Canoa Cantareira", role: "Restaurante e eventos", initials: "CC" }
-      ];
 
       var grupo = [
         { id: "up-fotos", name: "UP Fotos e Vídeos", tag: "Produção audiovisual", icon: "camera", sistema: true,
-          logo: "assets/logos/up-fotos.png", plateCls: "plate-full",
+          logo: "assets/logos/up-fotos-lockup.png", plateCls: "plate-full",
           description: "Produção audiovisual completa para marcas que precisam de imagem forte: fotografia de produto, ensaios institucionais, vídeos para redes sociais, reels e cobertura de eventos.",
           bullets: ["Fotografia de produto e catálogo","Ensaios institucionais e de equipe","Reels, shorts e vídeos verticais","Cobertura de eventos e making of","Edição, cor e finalização profissional"] },
         { id: "a3h-print", name: "A3H Print", tag: "Comunicação impressa", icon: "printer", sistema: true,
-          logo: "assets/logos/a3h-print.png", plateCls: "plate-full",
+          logo: "assets/logos/a3h-print-lockup.png", plateCls: "plate-full",
           description: "Comunicação impressa e visual com acabamento premium: do cartão de visita à fachada, garantindo que a marca seja consistente no digital e no físico.",
           bullets: ["Cartões, folders e materiais promocionais","Banners, faixas e adesivos","Comunicação visual e fachadas","Brindes e materiais personalizados","Acabamento premium e entrega rápida"] },
         { id: "trinity", name: "Trinity Tech", tag: "Loja de sites e sistemas prontos", icon: "code", site: "https://trinitytech.marketing2ponto0.com.br",
@@ -804,10 +1396,10 @@
           logo: "assets/logos/mkt-portal.png",
           description: "Portal de notícias e guias comerciais do grupo, com cobertura regional e nacional: política, cidade, cultura, esporte e entretenimento, alimentado todos os dias.",
           bullets: ["Notícias regionais e nacionais todos os dias","Guias comerciais das cidades atendidas","Cobertura da Bacia do Juquery e do litoral","Espaço para anunciantes e parceiros","Matérias com foto, vídeo e arte própria"] },
-        { id: "parceiros", name: "Parceiros Credenciados", tag: "Representantes com comissão recorrente", icon: "rocket", site: "https://parceiros.marketing2ponto0.com.br",
+        { id: "parceiros", name: "Parceiros Credenciados", tag: "Parceiros Credenciados com comissão recorrente", icon: "rocket", site: "https://parceiros.marketing2ponto0.com.br",
           logo: "assets/logos/parceiros.png", logoText: "Parceiros", logoSub: "Credenciados", plateCls: "plate-icon",
-          description: "Programa de representantes da Marketing 2.0: você vende os sistemas do grupo com seu link personalizado e recebe comissão recorrente todo mês, enquanto o cliente pagar. Sem white label — a marca é sempre Marketing 2.0, e o parceiro atua como representante comissionado.",
-          bullets: ["Licença anual de R$ 497, plano único","Comissão de 10% até 250 clientes ativos","20% acima de 250 e 30% acima de 500 clientes","Link personalizado para vender os sistemas do grupo","A Marketing 2.0 cuida do sistema, suporte e cobrança"] },
+          description: "Programa de Parceiros Credenciados da Marketing 2.0: você vende os sistemas do grupo com seu link personalizado e recebe comissão recorrente todo mês, enquanto o cliente pagar. Sem white label — a marca é sempre Marketing 2.0, e o parceiro atua como Parceiro Credenciado comissionado.",
+          bullets: ["Licença anual de R$ 497, plano único","Comissão recorrente de 10%, 20% e 30%","Link personalizado para vender os sistemas do grupo","A Marketing 2.0 cuida do sistema, suporte e cobrança"] },
         { id: "robo-de-vendas", name: "Robô de Vendas", tag: "Anúncios assistidos em grupos e Marketplace", icon: "rocket", site: "https://robodevendas.marketing2ponto0.com.br",
           logo: "assets/logos/robo-de-vendas.png", logoText: "Robô de Vendas", logoSub: "Marketing 2.0", plateCls: "plate-icon",
           description: "O robô preenche tudo para você — foto, título e descrição prontos no destino, com texto variado a cada grupo — e quem aperta o botão Publicar é você. Publicação assistida, com limites de segurança dentro do próprio robô: sem automação total e sem promessa de risco zero.",
@@ -841,7 +1433,13 @@
           resumo: "Rede de brinquedos protocolou pedido na Justiça de São Paulo para renegociar dívidas que envolvem seis empresas do grupo, incluindo PBKids.",
           foto: "assets/noticias/noticia-1196.jpg",
           alt: "Arte da matéria Ri Happy em crise da Marketing 2.0, com a fachada de uma loja Ri Happy",
-          link: "https://www.mktportal.com.br/#m-1196" }
+          link: "https://www.mktportal.com.br/#m-1196" },
+        { id: "instagram-logo", data: "13 de agosto de 2026", categoria: "Marketing",
+          titulo: "Instagram muda o logotipo após 10 anos",
+          resumo: "Novo design do logotipo em texto no topo do app, deixando de lado a fonte cursiva usada há uma década: aparência mais limpa e moderna.",
+          foto: "assets/noticias/noticia-instagram-logo.jpg",
+          alt: "Arte da notícia sobre a mudança do logotipo do Instagram, da Marketing 2.0",
+          link: "https://www.instagram.com/p/DcAMXKqv1IE/", fonte: "Instagram" }
       ];
 
       var servicoOptions = ["Gestão de Redes Sociais","Tráfego Pago (ADS)","Criação de Conteúdo","Branding & Logo","Site ou Landing Page","E-commerce","Sistema do Grupo Marketing 2.0","Ser Parceiro Credenciado","Pacote completo","Quero orientação"];
@@ -854,7 +1452,6 @@
         { view: "processo", label: "Processo" },
         { view: "grupo", label: "Grupo" },
         { view: "noticias", label: "Notícias" },
-        { view: "depoimentos", label: "Clientes" },
         { view: "portfolio", label: "Portfólio" },
         { view: "contato", label: "Contato" }
       ];
@@ -895,6 +1492,75 @@
             '<p class="desc">' + esc(m.desc) + "</p></article>";
         }).join("");
       }
+      function mvvCarrossel(){
+        var cards = mvv.map(function(m, i){
+          return '<article class="card pos-' + i + '" data-mvv="' + i + '" role="button" tabindex="0" aria-label="' + esc(m.label) + ' — toque para ver o próximo">' + iconBox(m.icon) +
+            '<div class="mvv-label" style="margin-top:1.25rem">' + esc(m.label) + "</div>" +
+            "<h3 style='margin-top:.5rem'>" + esc(m.title) + "</h3>" +
+            '<p class="desc">' + esc(m.desc) + "</p></article>";
+        }).join("");
+        return '<div class="mvv-baralho" id="mvvBaralho">' + cards + '<p class="mvv-dica">Toque no card para ver o próximo</p></div>';
+      }
+      /* Pódio giratório genérico: pos-0 frente, pos-1/pos-2 atrás dos
+         lados, resto oculto atrás. Tocar gira; arrastar gira no sentido. */
+      function podioGirar(container, seletor, dir){
+        var cards = Array.prototype.slice.call(container.querySelectorAll(seletor));
+        var n = cards.length; if (n < 2) return;
+        cards.forEach(function(card, idx){
+          var pos = n;
+          for (var i = 0; i < n; i++) if (card.classList.contains("pos-" + i)) pos = i;
+          if (card.classList.contains("pos-oculto")) pos = parseInt(card.dataset.pos || String(idx), 10);
+          var novo = ((pos + dir) % n + n) % n;
+          card.className = card.className.replace(/\bpos-\d+\b/g, "").replace(/\bpos-oculto\b/g, "").trim();
+          card.classList.add(novo <= 2 ? "pos-" + novo : "pos-oculto");
+          if (novo > 2) card.dataset.pos = novo; else delete card.dataset.pos;
+        });
+      }
+      function initPodio(container, seletor){
+        if (!container) return;
+        var startX = null, arrastou = false;
+        container.addEventListener("pointerdown", function(e){ startX = e.clientX; arrastou = false; });
+        container.addEventListener("pointermove", function(e){
+          if (startX === null) return;
+          var dx = e.clientX - startX;
+          if (Math.abs(dx) > 40 && !arrastou) { arrastou = true; podioGirar(container, seletor, dx < 0 ? -1 : 1); }
+        }, { passive: true });
+        container.addEventListener("pointerup", function(){ startX = null; });
+        container.addEventListener("pointercancel", function(){ startX = null; });
+        container.addEventListener("click", function(e){
+          if (arrastou) { arrastou = false; e.preventDefault(); e.stopPropagation(); return; }
+          if (e.target.closest("a,button")) return;
+          podioGirar(container, seletor, -1);
+        });
+        container.addEventListener("keydown", function(e){
+          if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a,button")) {
+            e.preventDefault(); podioGirar(container, seletor, -1);
+          }
+        });
+      }
+      function initMvvBaralho(){ initPodio(app.querySelector("#mvvBaralho"), ".card"); }
+      function initSolucoesPodio(){
+        app.querySelectorAll(".solucoes-podio").forEach(function(c){ initPodio(c, ".card"); });
+      }
+      var casesPodioTimer = null;
+      function initCasesPodio(){
+        if (casesPodioTimer) { clearInterval(casesPodioTimer); casesPodioTimer = null; }
+        var c = app.querySelector(".cases-podio");
+        if (!c) return;
+        initPodio(c, ".card");
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var pausadoAte = 0;
+        function pausar(){ pausadoAte = Date.now() + 8000; }
+        c.addEventListener("pointerdown", pausar);
+        c.addEventListener("touchstart", pausar, { passive: true });
+        c.addEventListener("mouseenter", pausar);
+        c.addEventListener("focusin", pausar);
+        casesPodioTimer = setInterval(function(){
+          if (!document.body.contains(c)) { clearInterval(casesPodioTimer); casesPodioTimer = null; return; }
+          if (Date.now() < pausadoAte || document.hidden) return;
+          podioGirar(c, ".card", -1);
+        }, 4000);
+      }
       function quemSomosPanel(){
         return '<div class="wide-panel"><div class="wide-grid"><div>' +
           "<h2>" + esc(quemSomos.title) + "</h2>" +
@@ -904,13 +1570,16 @@
           }).join("") + "</ul></div></div>";
       }
       function servicoCards(full){
-        return servicos.map(function(s){
-          return '<article class="card"><div style="display:flex; align-items:center; gap:1rem">' + iconBox(s.icon) +
+        var cards = servicos.map(function(s, i){
+          var pos = i <= 2 ? "pos-" + i : "pos-oculto";
+          return '<article class="card ' + pos + '" role="button" tabindex="0" aria-label="' + esc(s.title) + ' — toque para girar o pódio"><div style="display:flex; align-items:center; gap:1rem">' + iconBox(s.icon) +
             "<h3 style='margin-top:0'>" + esc(s.title) + "</h3></div>" +
             '<p class="desc">' + esc(s.desc) + "</p>" +
             (full ? checkList(s.details) : "") +
             '<span class="badge">' + esc(s.badge) + "</span></article>";
         }).join("");
+        return '<div class="podio solucoes-podio">' + cards + "</div>" +
+          '<p class="podio-dica">Toque no card para girar o pódio</p>';
       }
       function diferencialCards(full){
         return diferenciais.map(function(d){
@@ -918,15 +1587,6 @@
             "<h3>" + esc(d.title) + "</h3>" +
             '<p class="desc">' + esc(d.desc) + "</p>" +
             (full ? checkList(d.bullets) : "") + "</article>";
-        }).join("");
-      }
-      function depoimentoCards(){
-        return depoimentos.map(function(t){
-          return '<article class="card">' + iconBox("award") +
-            '<div class="stars">Cliente Marketing 2.0</div>' +
-            '<p class="quote" style="font-style:normal">' + esc(t.quote) + '</p>' +
-            '<div class="person"><div class="avatar">' + esc(t.initials) + '</div><div>' +
-            '<div class="nm">' + esc(t.name) + '</div><div class="rl">' + esc(t.role) + "</div></div></div></article>";
         }).join("");
       }
       function logoPlate(g){
@@ -962,84 +1622,706 @@
             "<h3>" + esc(g.name) + '</h3><div class="tag">' + esc(g.tag) + "</div>" +
             '<p class="desc">' + esc(g.description) + "</p>" +
             checkList(g.bullets.slice(0,3)) +
-            '<a class="btn btn-red" style="margin-top:1.5rem; justify-content:center" href="#" data-nav="grupo-' + g.id + '">Conhecer ' + (g.site || g.sistema ? "o sistema" : "a empresa") + " " + I.arrow + "</a>" +
+            '<a class="btn btn-red" href="#" data-nav="grupo-' + g.id + '">Conhecer ' + (g.site || g.sistema ? "o sistema" : "a empresa") + " " + I.arrow + "</a>" +
             "</article>";
         }).join("");
       }
+      /* Carrossel manual do Grupo (25/12/2026): todos os cards, passando
+         pro lado no dedo/mouse ou nas setas/pontos — sem automático. */
+      function grupoCarrossel(){
+        var pontos = grupo.map(function(g, i){
+          return '<button type="button" class="grupo-ponto' + (i === 0 ? " ativo" : "") +
+            '" aria-label="' + esc(g.name) + '" onclick="grupoIrPara(this,' + i + ')"></button>';
+        }).join("");
+        return '<div class="grupo-carrossel">' +
+          '<div class="grupo-track" id="grupoTrack" onscroll="grupoScroll(this)">' + grupoCards() + "</div>" +
+          '<div class="grupo-nav">' +
+            '<button type="button" class="grupo-seta" aria-label="Anterior" onclick="grupoIr(this,-1)">‹</button>' +
+            '<div class="grupo-pontos">' + pontos + "</div>" +
+            '<button type="button" class="grupo-seta" aria-label="Próximo" onclick="grupoIr(this,1)">›</button>' +
+          "</div>" +
+          '<p class="grupo-dica">Arraste pro lado para conhecer o ecossistema</p>' +
+        "</div>";
+      }
+      window.grupoIrPara = function(el, i){
+        var car = el.closest(".grupo-carrossel"); if (!car) return;
+        var t = car.querySelector(".grupo-track"); if (!t) return;
+        var card = t.children[i]; if (!card) return;
+        t.scrollTo({ left: card.offsetLeft - t.offsetLeft, behavior: "smooth" });
+      };
+      window.grupoIr = function(el, dir){
+        var car = el.closest(".grupo-carrossel"); if (!car) return;
+        var t = car.querySelector(".grupo-track"); if (!t || !t.children.length) return;
+        var passo = t.children[0].offsetWidth + 20;
+        var atual = Math.round(t.scrollLeft / passo);
+        var prox = Math.max(0, Math.min(t.children.length - 1, atual + dir));
+        var card = t.children[prox];
+        t.scrollTo({ left: card.offsetLeft - t.offsetLeft, behavior: "smooth" });
+      };
+      window.grupoScroll = function(t){
+        var car = t.closest(".grupo-carrossel"); if (!car || !t.children.length) return;
+        var passo = t.children[0].offsetWidth + 20;
+        var i = Math.round(t.scrollLeft / passo);
+        if (t.scrollLeft >= t.scrollWidth - t.clientWidth - 2) i = t.children.length - 1;
+        i = Math.max(0, Math.min(t.children.length - 1, i));
+        var pontos = car.querySelectorAll(".grupo-ponto");
+        pontos.forEach(function(p, idx){ p.classList.toggle("ativo", idx === i); });
+      };
 
+
+      var noticiasAtuais = noticias.slice(0,3);
       function noticiaCards(){
-        return noticias.map(function(n){
+        return noticiasAtuais.slice(0,3).map(function(n){
           return '<a class="news-card" href="' + n.link + '" target="_blank" rel="noreferrer">' +
-            '<span class="news-img"><img src="' + n.foto + '" alt="' + esc(n.alt) + '" loading="lazy"/></span>' +
+            '<span class="news-img"><img src="' + esc(n.foto) + '" alt="' + esc(n.alt) + '" loading="lazy"/></span>' +
             '<span class="news-body">' +
-              '<span class="news-meta"><span class="news-tag">' + esc(n.categoria) + '</span><span>' + esc(n.data) + "</span></span>" +
+              '<span class="news-meta"><span class="news-tag">Marketing 2.0</span><span class="news-subtag">' + esc(n.categoria) + "</span></span>" +
               "<h3>" + esc(n.titulo) + "</h3>" +
               '<span class="news-sum">' + esc(n.resumo) + "</span>" +
-              '<span class="news-link">Ler a matéria no MKT Portal ' + I.external + "</span>" +
+              '<span class="news-when">' + esc(n.data) + "</span>" +
+               '<span class="news-link">' + (n.fonte === "Instagram" ? "Ler no Instagram" : "Ler a matéria no MKT Portal") + ' ' + I.external + "</span>" +
             "</span></a>";
         }).join("");
       }
+      function noticiasCarrossel(){
+        var itens = noticiasAtuais.slice(0,3);
+        var pontos = itens.map(function(n, i){
+          return '<button type="button" class="news-ponto' + (i === 0 ? " ativo" : "") +
+            '" aria-label="' + esc(n.titulo) + '" onclick="noticiasIrPara(this,' + i + ')"></button>';
+        }).join("");
+        return '<div class="news-carrossel">' +
+          '<div class="news-track" onscroll="noticiasScroll(this)">' + noticiaCards() + "</div>" +
+          '<div class="news-nav">' +
+            '<button type="button" class="news-seta" aria-label="Anterior" onclick="noticiasIr(this,-1)">‹</button>' +
+            '<div class="news-pontos">' + pontos + "</div>" +
+            '<button type="button" class="news-seta" aria-label="Próxima" onclick="noticiasIr(this,1)">›</button>' +
+          "</div>" +
+          '<p class="news-dica">Arraste pro lado para ver as últimas notícias</p>' +
+        "</div>";
+      }
+      window.noticiasIrPara = function(el, i){
+        var car = el.closest(".news-carrossel"); if (!car) return;
+        var t = car.querySelector(".news-track"); if (!t) return;
+        var card = t.children[i]; if (!card) return;
+        t.scrollTo({ left: card.offsetLeft - t.offsetLeft, behavior: "smooth" });
+      };
+      window.noticiasIr = function(el, dir){
+        var car = el.closest(".news-carrossel"); if (!car) return;
+        var t = car.querySelector(".news-track"); if (!t || !t.children.length) return;
+        var passo = t.children[0].offsetWidth + 14;
+        var atual = Math.round(t.scrollLeft / passo);
+        var prox = Math.max(0, Math.min(t.children.length - 1, atual + dir));
+        var card = t.children[prox];
+        t.scrollTo({ left: card.offsetLeft - t.offsetLeft, behavior: "smooth" });
+      };
+      window.noticiasScroll = function(t){
+        var car = t.closest(".news-carrossel"); if (!car || !t.children.length) return;
+        var passo = t.children[0].offsetWidth + 14;
+        var i = Math.round(t.scrollLeft / passo);
+        if (t.scrollLeft >= t.scrollWidth - t.clientWidth - 2) i = t.children.length - 1;
+        i = Math.max(0, Math.min(t.children.length - 1, i));
+        var pontos = car.querySelectorAll(".news-ponto");
+        pontos.forEach(function(p, idx){ p.classList.toggle("ativo", idx === i); });
+      };
+
+      /* Notícias automáticas do MKT Portal (25/12/2026): no domínio
+         publicado, busca as 3 últimas da editoria Marketing direto na
+         fonte pública do portal (mesma consulta pública que o portal
+         usa, chave publishable de leitura). Na prévia e se a busca
+         falhar, ficam as 3 notícias fixas acima (fallback). */
+      var noticiasAutoTentou = false;
+      function atualizarNoticiasDoPortal(){
+        if (noticiasAutoTentou) return;
+        var host = (window.location && window.location.hostname) || "";
+        if (host !== "marketing2ponto0.com.br" && host !== "www.marketing2ponto0.com.br") return;
+        if (!window.fetch) return;
+        noticiasAutoTentou = true;
+        var q = "select=id,title,summary,image_url,category,section,published_at" +
+          "&order=published_at.desc.nullslast&status=eq.published&limit=3" +
+          "&and=(or(section.eq.marketing,section.eq.mkt,category.ilike.*marketing*))";
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
+        fetch("https://yuqidbvfilomxkwaaerl.supabase.co/rest/v1/articles?" + q, {
+          headers: { apikey: "sb_publishable_t3Qiwi-26sBX-0mbtdjXCA__h26yp3p", Authorization: "Bearer sb_publishable_t3Qiwi-26sBX-0mbtdjXCA__h26yp3p" },
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(function(rows){
+          if (timer) clearTimeout(timer);
+          if (!rows || !rows.length) return;
+          var novas = rows.filter(function(a){ return a && a.title && a.image_url; }).map(function(a){
+            var d = a.published_at ? new Date(a.published_at) : null;
+            return {
+              id: a.id,
+              data: d && !isNaN(d) ? d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" }) : "",
+              categoria: a.category || "Marketing",
+              titulo: a.title,
+              resumo: a.summary || "",
+              foto: a.image_url,
+              alt: "Arte da matéria " + a.title + ", da Marketing 2.0 no MKT Portal",
+              link: "https://www.mktportal.com.br/#m-" + a.id
+            };
+          });
+          if (!novas.length) return;
+          noticiasAtuais = novas.slice(0,3);
+          document.querySelectorAll(".news-carrossel").forEach(function(el){
+            var tmp = document.createElement("div");
+            tmp.innerHTML = noticiasCarrossel();
+            el.replaceWith(tmp.firstChild);
+          });
+        }).catch(function(){ if (timer) clearTimeout(timer); /* fallback: ficam as 3 fixas */ });
+      }
+
       function noticiasSection(){
         return '<section class="section"><div class="wrap">' +
           secHead("Notícias", "Marketing 2.0", "no MKT Portal", "As notícias da marca publicadas no nosso portal: tendências, mercado e o que muda para quem vende e anuncia. Toque para ler a matéria completa.") +
-          '<div class="news-grid">' + noticiaCards() + "</div>" +
-          '<div class="news-cta"><a class="btn btn-ghost" href="https://www.mktportal.com.br" target="_blank" rel="noreferrer">Ver o MKT Portal ' + I.external + "</a></div>" +
+          noticiasCarrossel() +
+          '<div class="news-cta"><a class="btn btn-ghost" href="https://www.mktportal.com.br" target="_blank" rel="noreferrer">Ver todas no MKT Portal ' + I.external + "</a></div>" +
         "</div></section>";
       }
 
+      /* ============ Simulador de orçamento ============ */
+      var SIM_OPCOES = [
+        { id: "social", titulo: "Gestão de redes sociais", desc: "Movimentação diária, conteúdo e engajamento — sem pacotes por publicação.", valor: "A definir na proposta" },
+        { id: "site", titulo: "Site / Landing page", desc: "Página pronta para vender, integrada às campanhas e ao WhatsApp.", valor: "Basic R$ 1.500 · Profissional R$ 2.200 · manutenção R$ 80/mês" },
+        { id: "loja", titulo: "Loja virtual", desc: "E-commerce completo, com checkout e pedidos organizados.", valor: "Hospedado R$ 1.550 + R$ 150/mês · auto-hospedado R$ 2.300" },
+        { id: "trafego", titulo: "Tráfego pago (ADS)", desc: "Campanhas para encher o WhatsApp e a loja, com verba sob seu controle.", valor: "A definir na proposta" },
+        { id: "foto-video", titulo: "Foto e vídeo", desc: "Produção UP Fotos e Vídeos: produto, ensaio, reels e cobertura.", valor: "A definir na proposta" },
+        { id: "identidade", titulo: "Identidade visual e logo", desc: "Marca profissional para redes, impressos e fachada.", valor: "A definir na proposta" },
+        { id: "guia-ooh", titulo: "Anúncio no Guia / Mídia OOH", desc: "Guia comercial da região e telas de mídia indoor.", valor: "A definir na proposta" },
+        { id: "sistema", titulo: "Sistema do Grupo", desc: "Venda no Link, Agenda Fácil, Reputação Pro e os demais sistemas próprios.", valor: "Conforme o sistema — a definir na proposta" }
+      ];
+      var SIM_BRIEFING = [
+        { id: "segmento", pergunta: "Qual é o ramo do seu negócio?", ajuda: "Toque em uma opção — é pra proposta já vir no seu tamanho.", multi: false,
+          opcoes: ["Loja / comércio", "Clínica / saúde", "Restaurante / bar", "Serviços", "Imobiliária / corretor", "Outro"] },
+        { id: "redes", pergunta: "Hoje, como estão suas redes sociais?", ajuda: "Sem julgamento — a gente parte de onde você está.", multi: false,
+          opcoes: ["Ainda não tenho", "Tenho, mas paradas", "Posto de vez em quando", "Posto toda semana"] },
+        { id: "objetivo", pergunta: "Qual é o seu objetivo principal?", ajuda: "Pode tocar em mais de um.", multi: true,
+          opcoes: ["Vender mais", "Encher o WhatsApp", "Lotar a agenda", "Fortalecer a marca"] },
+        { id: "urgencia", pergunta: "Quando você quer começar?", ajuda: "Pra gente priorizar sua proposta.", multi: false,
+          opcoes: ["Agora", "Este mês", "Só pesquisando"] }
+      ];
+      function casesSection(){
+        var cases = [
+          { icon:"heart", label:"Medicina diagnóstica", name:"Clinic Medicina Diagnóstica", logo:"assets/logos/case-clinic.png", insta:"clinicmedicinadiagnostica",
+            desc:"Presença diária nas redes, conteúdo educativo e avaliações do Google respondidas com aprovação da equipe.",
+            num:"517", numLabel:"avaliações respondidas no Google" },
+          { icon:"eye", label:"Prótese ocular", name:"Visãotek", logo:"assets/logos/case-visaotek.png",
+            desc:"Conteúdo educativo sobre prótese ocular em carrosséis de Feed e Stories, com identidade visual consistente e contato direto pelo WhatsApp.",
+            badge:"Conteúdo educativo" },
+          { icon:"megaphone", label:"Eventos e música ao vivo", name:"Parador do Pay", insta:"paradordopay",
+            desc:"Divulgação de eventos e da Segunda do Samba, com conteúdo constante para atrair público da região.",
+            badge:"Movimentação nas redes" },
+          { icon:"pin", label:"Restaurante e eventos", name:"Canoa Cantareira",
+            desc:"Presença nas redes para restaurante e eventos, com conteúdo constante para atrair público da região.",
+            badge:"Presença digital" },
+          { icon:"award", label:"Celebrante de casamentos", name:"Amanda Carvalho Celebrante", insta:"amandacarvalhocelebrante",
+            desc:"Celebre a vida, celebre os momentos com Amanda Carvalho Celebrante — presença nas redes sociais para quem vai dizer o sim.",
+            badge:"Celebrante de casamentos" }
+        ];
+        return '<section class="section" id="cases"><div class="wrap">' +
+          secHead("Cases", "Marcas que crescem", "com a gente", "Clientes e marcas atendidas com conteúdo, presença diária e sistemas próprios — trabalho real, do post ao resultado.") +
+          '<div class="podio cases-podio">' + cases.map(function(c, i){
+            return '<article class="card ' + (i <= 2 ? "pos-" + i : "pos-oculto") + '"' + (i > 2 ? ' data-pos="' + i + '"' : "") + ' role="button" tabindex="0" aria-label="' + esc(c.name) + ' — toque para girar o pódio">' +
+              '<div class="case-logo">' + (c.logo
+                ? '<img src="' + c.logo + '" alt="Logo ' + esc(c.name) + '" loading="lazy"/>'
+                : '<span class="case-logo-nome">' + esc(c.name) + "</span>") + "</div>" +
+              '<div class="case-label">' + esc(c.label) + "</div>" +
+              "<h3 style='margin-top:.5rem'>" + esc(c.name) + "</h3>" +
+              '<p class="desc">' + esc(c.desc) + "</p>" +
+              (c.num ? '<div class="case-num">' + esc(c.num) + "<small>" + esc(c.numLabel) + "</small></div>"
+                     : '<span class="badge">' + esc(c.badge) + "</span>") +
+              (c.insta ? '<a class="case-insta" href="https://www.instagram.com/' + c.insta + '" target="_blank" rel="noreferrer">' + I.instagram + "@" + c.insta + "</a>" : "") +
+              "</article>";
+          }).join("") + "</div>" +
+          '<p class="podio-dica">Toque no card para girar o pódio</p>' +
+        "</div></section>";
+      }
+      function simuladorSection(){
+        var opts = SIM_OPCOES.map(function(o){
+          return '<button type="button" class="sim-opt" data-sim-opt="' + o.id + '" aria-pressed="false">' +
+            '<span class="t">' + esc(o.titulo) + '<span class="check" aria-hidden="true">✓</span></span>' +
+            '<span class="d">' + esc(o.desc) + '</span>' +
+            '<span class="v">' + esc(o.valor) + "</span></button>";
+        }).join("");
+        var passosBriefing = SIM_BRIEFING.map(function(b, i){
+          return '<div class="sim-step" data-sim-step="' + (i + 2) + '">' +
+            '<div class="sim-pergunta">' + esc(b.pergunta) + "</div>" +
+            '<p class="sim-ajuda">' + esc(b.ajuda) + "</p>" +
+            '<div class="sim-chips" data-briefing="' + b.id + '">' + b.opcoes.map(function(op){
+              return '<button type="button" class="sim-chip" data-briefing-op="' + esc(op) + '" aria-pressed="false">' + esc(op) + "</button>";
+            }).join("") + "</div></div>";
+        }).join("");
+        return '<section class="section"><div class="wrap">' +
+          secHead("Simulador + briefing", "Monte o que sua marca", "precisa", "Um passo de cada vez, tocando nas opções: no fim, sua simulação e seu briefing caem direto no nosso CRM e a gente responde com a proposta item a item, sem pacotes fechados.") +
+          '<div class="sim-progress" aria-hidden="true"><span id="simBar"></span></div>' +
+          '<div class="sim-step-label" id="simStepLabel">Passo 1 de 6 · O que você precisa</div>' +
+          '<form id="simForm" novalidate>' +
+          '<div class="sim-step ativa" data-sim-step="1">' +
+            '<div class="sim-pergunta">O que você quer para a sua marca?</div>' +
+            '<p class="sim-ajuda">Pode tocar em mais de um. Valores fechados onde já existem; o resto, a definir na proposta.</p>' +
+            '<div class="sim-opts" id="simOpts" style="margin-top:1.8rem">' + opts + "</div>" +
+          "</div>" +
+          passosBriefing +
+          '<div class="sim-step" data-sim-step="6">' +
+            '<div class="sim-pergunta">Pra onde mandamos sua proposta?</div>' +
+            '<p class="sim-ajuda">Confira o resumo e deixe seu contato. Cai direto no nosso CRM.</p>' +
+            '<div class="sim-final">' +
+              '<div class="sim-panel" style="position:static"><h3>Sua simulação + briefing</h3>' +
+              '<div class="sim-resumo" id="simResumo"></div></div>' +
+              '<label class="f"><span>Nome *</span><input name="nome" placeholder="Seu nome" autocomplete="name"/></label>' +
+              '<label class="f"><span>WhatsApp *</span><input name="whatsapp" placeholder="(11) 9 XXXX-XXXX" autocomplete="tel"/></label>' +
+              '<label class="f"><span>E-mail *</span><input name="email" type="email" placeholder="seu@email.com" autocomplete="email"/></label>' +
+              '<label class="f"><span>Empresa e cidade</span><input name="empresa" placeholder="Sua empresa · cidade"/></label>' +
+              '<input class="sim-honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>' +
+              '<p class="sim-status" id="simStatus"></p>' +
+              '<button class="btn btn-red" type="submit" style="justify-content:center; width:100%">Enviar pro CRM e pedir proposta ' + I.arrow + "</button>" +
+              '<a class="btn btn-ghost" id="simWhats" href="' + WHATSAPP + '" target="_blank" rel="noreferrer" style="justify-content:center; width:100%"><span style="width:1.1rem;height:1.1rem;display:inline-block">' + I.wa + "</span> Prefiro falar no WhatsApp</a>" +
+              '<p class="form-note">Sem compromisso. Você recebe a proposta item a item, com valores fechados onde já existem.</p>' +
+            "</div>" +
+          "</div>" +
+          '<p class="sim-status" id="simErro" style="margin-top:1.4rem"></p>' +
+          '<div class="sim-nav">' +
+            '<button type="button" class="btn btn-ghost" id="simVoltar" style="display:none">← Voltar</button>' +
+            '<button type="button" class="btn btn-red" id="simContinuar">Continuar ' + I.arrow + "</button>" +
+          "</div>" +
+          "</form>" +
+        "</div></section>";
+      }
+      function initSimulador(){
+        var form = document.getElementById("simForm");
+        if (!form) return;
+        var box = document.getElementById("simOpts");
+        var resumo = document.getElementById("simResumo");
+        var status = document.getElementById("simStatus");
+        var erro = document.getElementById("simErro");
+        var whats = document.getElementById("simWhats");
+        var bar = document.getElementById("simBar");
+        var label = document.getElementById("simStepLabel");
+        var btnVoltar = document.getElementById("simVoltar");
+        var btnContinuar = document.getElementById("simContinuar");
+        var TITULOS = ["O que você precisa", "Seu ramo", "Suas redes hoje", "Seu objetivo", "Quando começar", "Seu contato"];
+        var passo = 1, TOTAL = 6;
+        var briefing = {};
+        function selecionadas(){
+          return SIM_OPCOES.filter(function(o){
+            var b = box.querySelector('[data-sim-opt="' + o.id + '"]');
+            return b && b.getAttribute("aria-pressed") === "true";
+          });
+        }
+        function textoSimulacao(sel){
+          return sel.map(function(o){ return "• " + o.titulo + " — " + o.valor; }).join("\n");
+        }
+        function textoBriefing(){
+          return SIM_BRIEFING.filter(function(b){ return briefing[b.id] && briefing[b.id].length; })
+            .map(function(b){ return "• " + b.pergunta + " " + briefing[b.id].join(", "); }).join("\n");
+        }
+        function atualizarResumo(){
+          var sel = selecionadas();
+          var partes = [];
+          if (sel.length) partes.push("<b>Simulação:</b><ul>" + sel.map(function(o){
+            return "<li><b>" + esc(o.titulo) + "</b> — " + esc(o.valor) + "</li>"; }).join("") + "</ul>");
+          var br = SIM_BRIEFING.filter(function(b){ return briefing[b.id] && briefing[b.id].length; });
+          if (br.length) partes.push("<b>Briefing:</b><ul>" + br.map(function(b){
+            return "<li>" + esc(b.pergunta) + " <b>" + esc(briefing[b.id].join(", ")) + "</b></li>"; }).join("") + "</ul>");
+          resumo.innerHTML = partes.length ? partes.join("") : "Volte um passo e toque nas opções para montar sua simulação.";
+          var msg = "Olá! Montei uma simulação + briefing no site da Marketing 2.0:\n\n" +
+            (sel.length ? textoSimulacao(sel) : "") +
+            (textoBriefing() ? "\n\nBriefing:\n" + textoBriefing() : "") +
+            "\n\nQuero receber a proposta item a item.";
+          whats.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+        }
+        function mostrarPasso(n){
+          passo = Math.max(1, Math.min(TOTAL, n));
+          form.querySelectorAll("[data-sim-step]").forEach(function(el){
+            el.classList.toggle("ativa", parseInt(el.getAttribute("data-sim-step"), 10) === passo);
+          });
+          bar.style.width = (passo / TOTAL * 100) + "%";
+          label.textContent = "Passo " + passo + " de " + TOTAL + " · " + TITULOS[passo - 1];
+          btnVoltar.style.display = passo > 1 ? "" : "none";
+          btnContinuar.style.display = passo < TOTAL ? "" : "none";
+          erro.style.display = "none";
+          if (passo === TOTAL) atualizarResumo();
+        }
+        box.addEventListener("click", function(e){
+          var b = e.target.closest ? e.target.closest("[data-sim-opt]") : null;
+          if (!b) return;
+          b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        });
+        form.querySelectorAll("[data-briefing]").forEach(function(grupo){
+          var def = SIM_BRIEFING.filter(function(b){ return b.id === grupo.getAttribute("data-briefing"); })[0];
+          grupo.addEventListener("click", function(e){
+            var b = e.target.closest ? e.target.closest("[data-briefing-op]") : null;
+            if (!b) return;
+            var ativo = b.getAttribute("aria-pressed") === "true";
+            if (!def.multi) grupo.querySelectorAll("[data-briefing-op]").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+            b.setAttribute("aria-pressed", ativo ? "false" : "true");
+            briefing[def.id] = Array.prototype.map.call(
+              grupo.querySelectorAll('[aria-pressed="true"]'),
+              function(x){ return x.getAttribute("data-briefing-op"); });
+          });
+        });
+        btnVoltar.addEventListener("click", function(){ mostrarPasso(passo - 1); });
+        btnContinuar.addEventListener("click", function(){
+          if (passo === 1 && !selecionadas().length) {
+            erro.textContent = "Toque em pelo menos uma opção para continuar.";
+            erro.style.color = "var(--red)"; erro.style.display = "block";
+            return;
+          }
+          mostrarPasso(passo + 1);
+        });
+        form.addEventListener("submit", function(e){
+          e.preventDefault();
+          var sel = selecionadas();
+          var nome = form.nome.value.trim();
+          var whatsapp = form.whatsapp.value.trim();
+          var email = form.email.value.trim();
+          var empresa = form.empresa.value.trim();
+          function falhar(txt){ status.textContent = txt; status.style.color = "var(--red)"; status.style.display = "block"; }
+          if (!sel.length) { mostrarPasso(1); return; }
+          if (!nome || !whatsapp || email.indexOf("@") < 1) {
+            falhar("Preencha nome, WhatsApp e um e-mail válido para a gente responder com a proposta.");
+            return;
+          }
+          var payload = {
+            nome: nome,
+            empresa: empresa,
+            email: email,
+            whatsapp: whatsapp,
+            servico: sel.map(function(o){ return o.titulo; }).join(", "),
+            mensagem: "Simulação pelo site:\n" + textoSimulacao(sel) +
+              (textoBriefing() ? "\n\nBriefing:\n" + textoBriefing() : ""),
+            website: form.website.value,
+            source: "site-simulador-briefing"
+          };
+          function abrirWhats(){
+            var texto = "Olá! Sou " + nome + " e montei uma simulação + briefing no site da Marketing 2.0:\n\n" +
+              textoSimulacao(sel) + (textoBriefing() ? "\n\nBriefing:\n" + textoBriefing() : "") +
+              (empresa ? "\n\nEmpresa/cidade: " + empresa : "") +
+              "\nMeu WhatsApp: " + whatsapp + "\n\nQuero receber a proposta item a item.";
+            window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(texto), "_blank", "noopener,noreferrer");
+            status.textContent = "Tudo pronto! Abrimos o WhatsApp com sua simulação e briefing preenchidos — é só enviar por lá.";
+            status.style.color = "var(--ink)"; status.style.display = "block";
+          }
+          status.textContent = "Enviando pro CRM…";
+          status.style.color = "var(--ink-soft)"; status.style.display = "block";
+          fetch(CRM_LEAD_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).then(function(r){
+            if (!r.ok) throw new Error("crm " + r.status);
+            status.textContent = "Recebido! Sua simulação e briefing já caíram no nosso CRM — a gente responde com a proposta item a item.";
+            status.style.color = "var(--ink)";
+          }).catch(function(){ abrirWhats(); });
+        });
+        mostrarPasso(1);
+      }
+
+      /* Carrossel manual do Parceiro Credenciado (25/12/2026): empresas e
+         sistemas que o parceiro pode comercializar, passando pro lado no
+         dedo/mouse ou nas setas/pontos — sem automático. Comissões só em
+         %, sem quantidade de clientes das faixas. */
+      function parceiroCarrossel(){
+        var comercializaveis = ["trinity","midia-ooh","venda-no-link","reputacao-pro","agenda-facil","ebooks","robo-de-vendas","futuro-politico","achadinhos","sistema-imobiliario"];
+        var itens = grupo.filter(function(g){ return comercializaveis.indexOf(g.id) >= 0; });
+        var cards = itens.map(function(g){
+          return '<article class="parceiro-card">' + logoPlate(g) +
+            "<h3>" + esc(g.name) + '</h3><div class="tag">' + esc(g.tag) + "</div>" +
+            '<a class="grupo-link" style="color:#C8A96E" href="#" data-nav="grupo-' + g.id + '">Conhecer ' + I.arrow + "</a>" +
+            "</article>";
+        }).join("");
+        var pontos = itens.map(function(g, i){
+          return '<button type="button" class="parceiro-ponto' + (i === 0 ? " ativo" : "") +
+            '" aria-label="' + esc(g.name) + '" onclick="parceiroIrPara(this,' + i + ')"></button>';
+        }).join("");
+        return '<div class="parceiro-carrossel">' +
+          '<div class="parceiro-track" onscroll="parceiroScroll(this)">' + cards + "</div>" +
+          '<div class="parceiro-nav">' +
+            '<button type="button" class="parceiro-seta" aria-label="Anterior" onclick="parceiroIr(this,-1)">‹</button>' +
+            '<div class="parceiro-pontos">' + pontos + "</div>" +
+            '<button type="button" class="parceiro-seta" aria-label="Próximo" onclick="parceiroIr(this,1)">›</button>' +
+          "</div>" +
+          '<p class="parceiro-dica">Arraste pro lado para ver o que você pode comercializar</p>' +
+        "</div>";
+      }
+      window.parceiroIrPara = function(el, i){
+        var car = el.closest(".parceiro-carrossel"); if (!car) return;
+        var t = car.querySelector(".parceiro-track"); if (!t) return;
+        var card = t.children[i]; if (!card) return;
+        t.scrollTo({ left: card.offsetLeft - t.offsetLeft, behavior: "smooth" });
+      };
+      window.parceiroIr = function(el, dir){
+        var car = el.closest(".parceiro-carrossel"); if (!car) return;
+        var t = car.querySelector(".parceiro-track"); if (!t || !t.children.length) return;
+        var passo = t.children[0].offsetWidth + 16;
+        var atual = Math.round(t.scrollLeft / passo);
+        var prox = Math.max(0, Math.min(t.children.length - 1, atual + dir));
+        var card = t.children[prox];
+        t.scrollTo({ left: card.offsetLeft - t.offsetLeft, behavior: "smooth" });
+      };
+      window.parceiroScroll = function(t){
+        var car = t.closest(".parceiro-carrossel"); if (!car || !t.children.length) return;
+        var passo = t.children[0].offsetWidth + 16;
+        var i = Math.round(t.scrollLeft / passo);
+        if (t.scrollLeft >= t.scrollWidth - t.clientWidth - 2) i = t.children.length - 1;
+        i = Math.max(0, Math.min(t.children.length - 1, i));
+        var pontos = car.querySelectorAll(".parceiro-ponto");
+        pontos.forEach(function(p, idx){ p.classList.toggle("ativo", idx === i); });
+      };
+      function parceiroSection(){
+        var comissoes = ["10%","20%","30%"].map(function(v){
+          return '<div class="parceiro-comissao"><div class="v">' + v + '</div><div class="k">de comissão</div></div>';
+        }).join("");
+        return '<section class="parceiro-band"><div class="wrap"><div class="parceiro-in"><div>' +
+          '<div class="k">Seja um Parceiro Credenciado</div>' +
+          "<h2>Venda os sistemas da Marketing 2.0 e ganhe comissão</h2>" +
+          "<p>Licença única de R$ 497/ano, sem white label: a marca é sempre Marketing 2.0 e você recebe comissão recorrente conforme sua carteira de clientes cresce.</p>" +
+          '<div class="parceiro-comissoes">' + comissoes + "</div></div>" +
+          '<a class="btn btn-white parceiro-cta" href="https://parceiros.marketing2ponto0.com.br" target="_blank" rel="noreferrer">Quero ser parceiro ' + I.arrow + "</a>" +
+          "</div>" + parceiroCarrossel() + "</div></section>";
+      }
+      var FAQ = [
+        { q: "Como funciona para começar?",
+          a: "Você monta a simulação aqui no site ou chama no WhatsApp, a gente entende o seu negócio e monta a proposta item a item — sem pacotes fechados. Aprovou, começamos pela organização das suas redes e do material da marca." },
+        { q: "Vocês atendem a minha cidade?",
+          a: "Sim. O atendimento é online, onde você estiver: gestão de redes, tráfego pago, sites e sistemas funcionam à distância. Produção de foto e vídeo presencial é combinada na proposta, conforme a distância." },
+        { q: "Quanto custa?",
+          a: "Depende do que a sua marca precisa, por isso não trabalhamos com pacotes por publicação. Alguns valores já são fechados — landing page Basic R$ 1.500 e Profissional R$ 2.200, por exemplo — e o restante é definido item a item na proposta, antes de você aprovar qualquer coisa." },
+        { q: "Qual é o prazo?",
+          a: "O prazo depende do escopo: site, identidade, produção e início da movimentação têm tempos diferentes. O prazo de cada entrega vai fechado na proposta, para você saber exatamente o que esperar antes de começar." },
+        { q: "Preciso já ter redes sociais ou site?",
+          a: "Não. Se você ainda não tem, a gente cria e organiza tudo do zero. Se já tem, aproveitamos o que existe e profissionalizamos a presença da sua marca." },
+        { q: "Como pago pelos sistemas do Grupo?",
+          a: "Cada sistema tem seu checkout online (Pix e cartão, conforme o sistema), com licença e renovação claras na tela antes do pagamento. Nada é cobrado sem você confirmar a compra." },
+        { q: "Como peço uma proposta?",
+          a: "Pelo simulador aqui do site ou direto no WhatsApp (11) 9.3450-3566. Conte o que a sua marca precisa que a gente responde com a proposta item a item, sem compromisso." }
+      ];
+      function faqSection(){
+        return '<section class="section section-alt"><div class="wrap">' +
+          secHead("Perguntas frequentes", "Dúvidas", "comuns", "O que mais perguntam antes de começar. Não achou a sua? Chama no WhatsApp.") +
+          '<div class="faq-list">' + FAQ.map(function(f){
+            return '<details class="faq-item"><summary>' + esc(f.q) + '</summary><div class="a">' + esc(f.a) + "</div></details>";
+          }).join("") + "</div>" +
+        "</div></section>";
+      }
+
+
       /* ============ Páginas ============ */
+      /* Alvo interativo do hero: anéis em arco no espírito do símbolo (vinho/dourado),
+         girando devagar em sentidos alternados; o parallax/tilt vem do initHeroTarget. */
+      function heroTargetHtml(){
+        return '<div class="hero-target" aria-hidden="true">' +
+          '<svg viewBox="0 0 400 400" fill="none">' +
+            '<g class="ring-a">' +
+              '<circle cx="200" cy="200" r="186" stroke="rgba(201,168,76,.20)" stroke-width="2"/>' +
+              '<circle cx="200" cy="200" r="186" stroke="rgba(160,19,19,.30)" stroke-width="18" stroke-dasharray="430 739" transform="rotate(-35 200 200)"/>' +
+            "</g>" +
+            '<g class="ring-b">' +
+              '<circle cx="200" cy="200" r="146" stroke="rgba(160,19,19,.14)" stroke-width="2"/>' +
+              '<circle cx="200" cy="200" r="146" stroke="rgba(201,168,76,.55)" stroke-width="16" stroke-dasharray="340 577" transform="rotate(140 200 200)"/>' +
+            "</g>" +
+            '<g class="ring-c">' +
+              '<circle cx="200" cy="200" r="108" stroke="rgba(201,168,76,.18)" stroke-width="2"/>' +
+              '<circle cx="200" cy="200" r="108" stroke="rgba(160,19,19,.34)" stroke-width="14" stroke-dasharray="260 419" transform="rotate(45 200 200)"/>' +
+              '<circle cx="200" cy="200" r="62" stroke="rgba(201,168,76,.35)" stroke-width="10" stroke-dasharray="150 240" transform="rotate(210 200 200)"/>' +
+            "</g>" +
+          "</svg></div>";
+      }
+      /* ===== Fundador + vídeo institucional (25/12/2026) =====
+         Foto: assets/fundador-herbert.jpg — trocar pelo arquivo de terno
+         mantendo o mesmo nome. Vídeo: quando o institucional ficar pronto,
+         preencher VIDEO_INSTITUCIONAL com o caminho do arquivo. */
+      var VIDEO_INSTITUCIONAL = "";
+      /* Equipe em baralho reto (25/12/2026): tocar/arrastar passa o da
+         frente pra trás; links e botões do card continuam funcionando. */
+      function initEquipeBaralho(){ initPodio(app.querySelector("#equipeBaralho"), ".equipe-slide"); }
+      function fundadorSection(){
+        var video = VIDEO_INSTITUCIONAL
+          ? '<div class="video-slot"><video controls preload="metadata" src="' + VIDEO_INSTITUCIONAL + '"></video></div>'
+          : '<div class="video-slot"><div><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>' +
+            "<h3>Conheça a Marketing 2.0 em 30 segundos</h3>" +
+            "<p>Vídeo institucional em produção — em breve, o fundador apresenta a agência aqui.</p></div></div>";
+        return '<section class="section"><div class="wrap">' +
+          secHead("Quem manda aqui", "Por trás da", "Marketing 2.0", "") +
+          '<div class="equipe-baralho" id="equipeBaralho">' +
+          '<div class="equipe-slide pos-0" role="button" tabindex="0" aria-label="Herbert C. Barbosa — toque para conhecer a Amanda"><div class="fundador-grid">' +
+            '<div class="fundador-foto"><img src="assets/fundador-herbert.jpg" alt="Herbert C. Barbosa, fundador da Marketing 2.0" width="960" height="1200" loading="lazy"/><span class="selo">Fundador</span></div>' +
+            "<div>" +
+              '<p class="fundador-nome">Herbert C. Barbosa</p>' +
+              '<p class="fundador-cargo">Fundador e estrategista-chefe</p>' +
+              '<p class="fundador-txt"><b>Formado em Marketing</b> e no marketing desde <b>2011</b>, Herbert fundou a <b>Marketing 2.0 em 23/12/2016</b> para entregar o que agência comum não entrega: movimentação diária das redes, tráfego pago incluso e sistemas próprios que vendem junto com a marca — do post à plataforma, sem white label.</p>' +
+              '<ul class="cred-list">' +
+                "<li>Formado em <b>Marketing</b></li>" +
+                "<li><b>MBA</b> em Transformação Digital e Futuro dos Negócios</li>" +
+                "<li><b>MBA</b> em Gestão, Empreendedorismo e Desenvolvimento de Negócios</li>" +
+                "<li><b>MBA</b> em Gestão Pública com ênfase em Cidades Inteligentes</li>" +
+                "<li>No marketing desde <b>2011</b></li>" +
+                "<li>Fundou a <b>Marketing 2.0</b> em <b>23/12/2016</b></li>" +
+                "<li><b>+50</b> marcas e clientes atendidos</li>" +
+                "<li>Atendimento <b>online</b>, onde a sua marca estiver</li>" +
+              "</ul>" +
+              '<div style="margin-top:1.8rem; display:flex; gap:.7rem; flex-wrap:wrap">' +
+                '<a class="btn btn-red" href="#" data-nav="contato">Falar com a agência ' + I.arrow + "</a>" +
+                '<a class="btn btn-ghost" href="#agendar" data-scroll-agenda>Agendar reunião</a>' +
+              "</div>" +
+            "</div>" +
+          "</div></div>" +
+          '<div class="equipe-slide pos-1" role="button" tabindex="0" aria-label="Amanda Carvalho — toque para voltar ao Herbert"><div class="fundador-grid">' +
+            '<div class="fundador-foto"><img src="assets/equipe-amanda.jpg" alt="Amanda Carvalho, Diretora de Operações da Marketing 2.0" width="460" height="575" loading="lazy"/><span class="selo">Operações</span></div>' +
+            "<div>" +
+              '<p class="fundador-nome">Amanda Carvalho</p>' +
+              '<p class="fundador-cargo">Diretora de Operações</p>' +
+              '<p class="fundador-txt">Formada em <b>Gestão Comercial</b> e com <b>MBA em Marketing Digital</b>, Amanda Carvalho está na Marketing 2.0 desde a fundação. É a responsável pelos <b>treinamentos dos Parceiros Credenciados</b> — quem entra pra rede aprende com ela — e pelo <b>financeiro</b> da agência, cuidando para tudo funcionar por trás das câmeras. É também <b>uma das vozes dos vídeos</b> de clientes e parceiros e <b>gerencia as publicações dos guias comerciais</b>.</p>' +
+              '<ul class="cred-list">' +
+                "<li>Formada em <b>Gestão Comercial</b></li>" +
+                "<li><b>MBA</b> em Marketing Digital</li>" +
+                "<li>Treinamentos dos <b>Parceiros Credenciados</b></li>" +
+                "<li><b>Financeiro</b> da agência</li>" +
+                "<li><b>Voz</b> dos vídeos de clientes e parceiros</li>" +
+                "<li>Publicações dos <b>guias comerciais</b></li>" +
+                "<li>Desde a <b>fundação</b></li>" +
+              "</ul>" +
+            "</div>" +
+          "</div></div>" +
+          '<p class="equipe-dica">Toque no card para conhecer a equipe</p>' +
+          "</div>" + video +
+        "</div></section>";
+      }
+
+      /* ===== Agendar reunião pelo WhatsApp (25/12/2026) =====
+         Sem formulário de dia/horário: a pessoa escolhe o DDD, a
+         mensagem já vai pronta pedindo a reunião e a agência confirma
+         a disponibilidade na conversa. */
+      function agendaSection(){
+        var msg = encodeURIComponent("Olá! Quero agendar uma reunião com a Marketing 2.0. Podem me passar os dias e horários disponíveis?");
+        function opcao(numero, rotulo, regiao){
+          return '<a class="contact-card" href="https://wa.me/' + numero + "?text=" + msg + '" target="_blank" rel="noreferrer">' +
+            '<span class="icon-box" style="background:#fff;padding:.35rem;box-sizing:border-box"><img src="assets/whatsapp.svg" alt="" width="24" height="24" style="width:100%;height:100%;display:block"/></span>' +
+            '<span><span class="k">' + rotulo + '</span><span class="v" style="display:block">' + regiao + "</span></span></a>";
+        }
+        return '<section class="section" id="agendar"><div class="wrap" style="max-width:44rem">' +
+          secHead("Agende uma reunião", "Agendar reunião pelo", "WhatsApp",
+            "Escolha o número da sua região e chame no WhatsApp: a mensagem já vai pronta pedindo a reunião. A gente confirma a disponibilidade com você na conversa — atendimento de segunda a sexta, em horário comercial.") +
+          '<div class="contact-stack" style="margin-top:2.5rem">' +
+            opcao("5511934503566", "DDD 11 · São Paulo e região", "(11) 93450-3566") +
+            opcao("5513996820331", "DDD 13 · Baixada Santista e região", "(13) 99682-0331") +
+          "</div>" +
+        "</div></section>";
+      }
+      function initAgenda(){ /* seção simples, sem formulário */ }
+
+      /* ===== Privacidade e Termos (LGPD) ===== */
+      function legalWrap(eyebrow, titulo, destaque, corpo){
+        return pageHead(eyebrow, titulo, destaque, "") +
+          '<section class="section" style="padding-top:0"><div class="wrap"><div class="legal-txt">' + corpo +
+          '<p style="margin-top:2.5rem"><a class="btn btn-red" href="#" data-nav="contato">Falar com a agência ' + I.arrow + "</a></p>" +
+          "</div></div></section>";
+      }
+      function viewPrivacidade(){
+        return legalWrap("Transparência", "Política de", "Privacidade",
+          "<p>Esta política explica como a <b>Marketing 2.0</b> trata os dados pessoais de quem visita este site e pede contato, proposta ou reunião, conforme a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).</p>" +
+          "<h2>Quais dados coletamos</h2>" +
+          "<p>Os dados que você mesmo informa nos formulários do site (simulador/briefing e contato) e nas conversas de WhatsApp: nome, WhatsApp, e-mail, empresa/cidade e as respostas sobre o seu negócio. Também podemos coletar dados de navegação por cookies, somente com a sua permissão no aviso de cookies.</p>" +
+          "<h2>Para que usamos</h2>" +
+          "<ul><li>Responder ao seu pedido e montar a proposta;</li>" +
+          "<li>Confirmar reuniões e atendimentos;</li>" +
+          "<li>Organizar o atendimento no nosso CRM;</li>" +
+          "<li>Medir visitas e melhorar anúncios, quando você aceita os cookies de medição.</li></ul>" +
+          "<p>Não vendemos seus dados. O compartilhamento acontece apenas com as ferramentas necessárias para operar o atendimento e os sistemas contratados (por exemplo, CRM, e-mail e plataformas de anúncio), sempre limitado à finalidade.</p>" +
+          "<h2>Cookies</h2>" +
+          "<p>Cookies essenciais mantêm o site funcionando. Cookies de medição e anúncio só são ativados se você clicar em “Aceitar” no aviso de cookies; recusando, o site continua funcionando normalmente.</p>" +
+          "<h2>Seus direitos</h2>" +
+          "<p>Você pode pedir acesso, correção ou exclusão dos seus dados, e revogar o consentimento a qualquer momento, pelo e-mail <b>" + CONTACT_EMAIL + "</b> ou pelo WhatsApp (11) 9.3450-3566.</p>" +
+          "<h2>Segurança e retenção</h2>" +
+          "<p>Guardamos os dados apenas pelo tempo necessário ao atendimento e às obrigações legais, com acesso restrito à equipe da Marketing 2.0.</p>" +
+          "<p><i>Última atualização: dezembro de 2026.</i></p>");
+      }
+      function viewTermos(){
+        return legalWrap("Transparência", "Termos de", "Uso",
+          "<p>Ao navegar neste site e usar os formulários da <b>Marketing 2.0</b>, você concorda com estes termos.</p>" +
+          "<h2>Conteúdo do site</h2>" +
+          "<p>Textos, marcas, logos, imagens e vídeos deste site pertencem à Marketing 2.0 ou aos seus clientes e parceiros, e não podem ser copiados ou reutilizados sem autorização.</p>" +
+          "<h2>Propostas e valores</h2>" +
+          "<p>Os valores exibidos no site são referências dos serviços e sistemas indicados. A proposta final é sempre montada item a item, conforme a necessidade da sua marca, e só vale após a sua aprovação.</p>" +
+          "<h2>Agendamento de reunião</h2>" +
+          "<p>O horário escolhido no site é um pedido de reunião. A confirmação é feita pela nossa equipe pelo WhatsApp ou e-mail informado.</p>" +
+          "<h2>Sistemas do Grupo</h2>" +
+          "<p>Cada sistema do Grupo Marketing 2.0 tem seus próprios termos e condições na página dele. A contratação acontece dentro de cada sistema, com a marca Marketing 2.0, sem white label.</p>" +
+          "<h2>Responsabilidade</h2>" +
+          "<p>Trabalhamos para manter as informações do site corretas e atualizadas, mas conteúdos podem mudar sem aviso prévio. Links para sites de terceiros são de responsabilidade dos respectivos donos.</p>" +
+          "<h2>Contato</h2>" +
+          "<p>Dúvidas sobre estes termos: <b>" + CONTACT_EMAIL + "</b> ou WhatsApp (11) 9.3450-3566.</p>" +
+          "<p><i>Última atualização: dezembro de 2026.</i></p>");
+      }
+
+
+      function selosConfianca(){
+        var selos = [
+          { icone: '<span class="icon-box">' + I.shield + "</span>", titulo: "Pagamento", texto: "Seguro, com checkout protegido nos sistemas do grupo." },
+          { icone: '<span class="icon-box">' + I.globe + "</span>", titulo: "Atendimento", texto: "Online, onde a sua marca estiver, sem sair do lugar." },
+          { icone: '<span class="selo-wa"><img src="assets/whatsapp.svg" alt="" width="24" height="24"/></span>', titulo: "WhatsApp", texto: "Resposta de segunda a sexta, em horário comercial." },
+          { icone: '<span class="icon-box">' + I.award + "</span>", titulo: "Desde 2016", texto: "Marketing 2.0 no mercado, com sistemas próprios." }
+        ];
+        return '<section style="padding:2.5rem 0 0"><div class="wrap"><div class="selos-confianca">' +
+          selos.map(function(x){
+            return '<div class="selo-item"><div class="selo-topo">' + x.icone + "<b>" + esc(x.titulo) +
+              '</b></div><div class="selo-texto">' + esc(x.texto) + "</div></div>";
+          }).join("") + "</div></div></section>";
+      }
+
       function viewHome(){
-        var perfRows = [
-          { name: "Instagram", pct: 82, color: "#E1306C" },
-          { name: "Facebook", pct: 54, color: "#1877F2" },
-          { name: "TikTok", pct: 67, color: "#FF0050" },
-          { name: "LinkedIn", pct: 38, color: "#A01313" }
+        var perfChips = [
+          { name: "Instagram", color: "#E1306C" },
+          { name: "Facebook", color: "#1877F2" },
+          { name: "TikTok", color: "#FF0050" },
+          { name: "LinkedIn", color: "#0A66C2" },
+          { name: "Threads", color: "#000000" },
+          { name: "Twitter/X", color: "#14171A" },
+          { name: "Google", color: "#C8A96E" },
+          { name: "WhatsApp", color: "#25D366" }
         ].map(function(c){
-          return '<div class="perf-row"><span class="perf-dot" style="background:' + c.color + '"></span>' +
-            '<span class="perf-name">' + c.name + '</span>' +
-            '<span class="perf-bar"><span class="perf-fill" style="display:block; width:' + c.pct + "%; background:" + c.color + '"></span></span>' +
-            '<span class="perf-pct">' + c.pct + "%</span></div>";
+          return '<span class="perf-chip"><span class="perf-dot" style="background:' + c.color + '"></span>' + c.name + "</span>";
         }).join("");
 
-        var row1 = clientLogos.slice(0,2), row2 = clientLogos.slice(2);
+        var row1 = clientLogos.slice(0,8), row2 = clientLogos.slice(8);
         function mqRow(items, cls){
-          var doubled = items.concat(items, items, items, items, items, items);
+          var doubled = items.concat(items);
           return '<div class="marquee"><div class="marquee-track ' + cls + '">' +
             doubled.map(function(l){ return "<span>" + esc(l) + "</span>"; }).join("") + "</div></div>";
         }
 
         return '' +
-        '<section class="hero"><div class="wrap hero-grid"><div>' +
-          '<span class="eyebrow">Agência especializada em mídias sociais</span>' +
-          '<h1>Muito mais<br/>que uma<br/><span class="hl">agência!</span></h1>' +
-          '<p class="lead">Especializados em <b>mídias sociais</b> e crescimento digital, com <b>sistemas próprios</b> para vender, agendar, anunciar e crescer. Criatividade, dados e <b>tráfego pago já incluso</b> para resultados reais.</p>' +
+        '<section class="hero">' + heroTargetHtml() + '<div class="wrap hero-grid"><div>' +
+          '<span class="eyebrow">Por que somos muito mais que uma agência?</span>' +
+          '<h1>Tudo que sua<br/>marca precisa,<br/><span class="hl">num lugar só!</span></h1>' +
+          '<p class="lead">Especializados em <b>redes sociais</b> e <b>crescimento digital</b>, com <b>sistemas próprios</b> para vender, agendar, anunciar e crescer. Criatividade, dados e <b>tráfego pago já incluso</b> para resultados reais.</p>' +
           '<div class="hero-actions">' +
             '<a class="btn btn-red" href="#" data-nav="contato">Quero crescer agora ' + I.arrow + "</a>" +
             '<a class="btn btn-ghost" href="' + WHATSAPP + '" target="_blank" rel="noreferrer"><span style="width:1.1rem;height:1.1rem;display:inline-block">' + I.wa + "</span> WhatsApp</a>" +
           "</div>" +
-          '<div class="hero-stats">' + stats.map(function(s){
-            return "<div><div class='num'>" + esc(s.num) + "</div><div class='lbl'>" + esc(s.label) + "</div></div>";
-          }).join("") + "</div>" +
+          '<div class="hero-stats">' + statsHtml(false) + "</div>" +
         "</div>" +
         '<div class="perf-card">' +
-          '<div class="perf-top"><div><div class="t1">Performance</div><div class="t2">Últimos 30 dias</div></div><span class="live-pill">ao vivo</span></div>' +
-          '<div class="perf-rows">' + perfRows + "</div>" +
-          '<div class="perf-nums">' +
-            '<div><div class="v">247k</div><div class="k">alcance total</div></div>' +
-            '<div><div class="v" style="color:var(--red)">8,4%</div><div class="k">engajamento</div></div>' +
-            '<div><div class="v">1,2k</div><div class="k">seguidores</div></div>' +
-          "</div>" +
-          '<a class="perf-conv" href="#" data-nav="contato"><span class="k">Conversão este mês</span><span class="v">+72,5%</span></a>' +
+          '<div class="perf-top"><div><div class="t1">Estrutura real</div><div class="t2">Canais que atendemos</div></div><span class="live-pill">desde 2016</span></div>' +
+          '<div class="perf-chips">' + perfChips + "</div>" +
+          '<p class="perf-linha">Do post à plataforma: estratégia, conteúdo, tráfego e sistemas próprios</p>' +
+          '<a class="perf-conv perf-conv-ecossistema" href="#" data-nav="grupo"><span class="k">UMA EMPRESA,</span><span class="v">um ecossistema completo</span></a>' +
         "</div></div></section>" +
 
         '<div class="marquee-band"><div class="wrap"><p class="cap">Marcas que crescem com a Marketing 2.0</p></div>' +
           mqRow(row1, "mq-left") + mqRow(row2, "mq-right") + "</div>" +
 
+        selosConfianca() +
+
         '<section class="section"><div class="wrap">' +
           secHead("Quem somos", "Missão, visão e", "valores", "Marketing 2.0 | O Motor de Crescimento do Seu Negócio") +
-          '<div class="grid-3" style="margin-top:3.5rem">' + mvvCards() + "</div>" +
+          mvvCarrossel() +
           quemSomosPanel() +
         "</div></section>" +
+
+        fundadorSection() +
 
         '<section class="section" style="padding-top:0"><div class="wrap"><div class="dif-split"><div>' +
           '<span class="eyebrow">Nosso maior diferencial</span>' +
@@ -1057,7 +2339,7 @@
 
         '<section class="section section-alt"><div class="wrap">' +
           secHead("O que entregamos", "Soluções completas para sua", "marca", "Do planejamento estratégico à execução diária: tudo o que sua marca precisa em um só lugar.") +
-          '<div class="grid-3" style="margin-top:3.5rem">' + servicoCards(true) + "</div>" +
+          servicoCards(true) +
         "</div></section>" +
 
         '<section class="section"><div class="wrap">' +
@@ -1068,33 +2350,36 @@
         "</div></section>" +
 
         '<section class="section section-alt"><div class="wrap">' +
-          secHead("Grupo Marketing 2.0", "Um ecossistema", "completo", "São 16 empresas e sistemas próprios conectados para entregar tudo que sua marca precisa — do post à plataforma, sempre com a marca Marketing 2.0, sem white label. Toque em um deles para conhecer.") +
-          '<div class="grid-3" style="margin-top:3.5rem">' + grupoCards() + "</div>" +
+          secHead("Grupo Marketing 2.0", "Um ecossistema", "completo", "Um sistema, um ecossistema completo: empresas e sistemas próprios conectados para entregar tudo que sua marca precisa — do post à plataforma, sempre com a marca Marketing 2.0, sem white label. Arraste pro lado e toque em um deles para conhecer.") +
+          grupoCarrossel() +
         "</div></section>" +
+
+        casesSection() +
+
+        simuladorSection() +
+
+        parceiroSection() +
+
+        ctaBand() +
 
         noticiasSection() +
 
-        '<section class="section section-alt"><div class="wrap">' +
-          secHead("Quem já cresceu com a gente", "Clientes", "reais, marcas reais", "Marcas atendidas hoje pela Marketing 2.0, com movimentação diária e tráfego pago incluso.") +
-          '<div class="grid-3" style="margin-top:3.5rem">' + depoimentoCards() + "</div>" +
-        "</div></section>" +
+        faqSection() +
 
-        ctaBand();
+        agendaSection();
       }
 
       function viewServicos(){
         return pageHead("O que entregamos", "Soluções completas para sua", "marca", "Do planejamento estratégico à execução diária: tudo o que sua marca precisa em um só lugar.") +
-          '<section class="section"><div class="wrap"><div class="grid-3">' + servicoCards(true) + "</div></div></section>" + ctaBand();
+          '<section class="section"><div class="wrap">' + servicoCards(true) + "</div></section>" + ctaBand();
       }
 
       function viewQuemSomos(){
         return pageHead("Quem somos", "Marketing 2.0 |", "O Motor de Crescimento do Seu Negócio", "") +
           '<section class="section"><div class="wrap">' + quemSomosPanel() +
-          '<div class="grid-3" style="margin-top:1.5rem">' + mvvCards() + "</div>" +
-          '<div class="hero-stats" style="margin:3rem auto 0; max-width:36rem">' + stats.map(function(s){
-            return "<div style='text-align:center'><div class='num'>" + esc(s.num) + "</div><div class='lbl'>" + esc(s.label) + "</div></div>";
-          }).join("") + "</div>" +
-          "</div></section>" + ctaBand();
+          mvvCarrossel() +
+          '<div class="hero-stats" style="margin:3rem auto 0; max-width:36rem">' + statsHtml(true) + "</div>" +
+          "</div></section>" + fundadorSection() + agendaSection() + ctaBand();
       }
 
       function viewDiferenciais(){
@@ -1113,8 +2398,8 @@
       }
 
       function viewGrupo(){
-        return pageHead("Grupo Marketing 2.0", "Um ecossistema", "completo", "São 16 empresas e sistemas próprios conectados para entregar tudo que sua marca precisa — do post à plataforma, sempre com a marca Marketing 2.0, sem white label. Toque em um deles para conhecer.") +
-          '<section class="section"><div class="wrap"><div class="grid-3">' + grupoCards() + "</div></div></section>" + ctaBand();
+        return pageHead("Grupo Marketing 2.0", "Um ecossistema", "completo", "Um sistema, um ecossistema completo: empresas e sistemas próprios conectados para entregar tudo que sua marca precisa — do post à plataforma, sempre com a marca Marketing 2.0, sem white label. Arraste pro lado e toque em um deles para conhecer.") +
+          '<section class="section"><div class="wrap">' + grupoCarrossel() + "</div></section>" + ctaBand();
       }
 
       /* Legenda de cada tela real, na ordem em que a narração apresenta o sistema */
@@ -1183,29 +2468,113 @@
       function viewNoticias(){
         return pageHead("Notícias", "Marketing 2.0", "no MKT Portal", "As notícias da marca publicadas no nosso portal: tendências, mercado e o que muda para quem vende e anuncia. Toque para ler a matéria completa.") +
           '<section class="section"><div class="wrap">' +
-          '<div class="news-grid" style="margin-top:0">' + noticiaCards() + "</div>" +
+          noticiasCarrossel() +
           '<div class="news-cta"><a class="btn btn-red" href="https://www.mktportal.com.br" target="_blank" rel="noreferrer">Ver todas no MKT Portal ' + I.external + "</a></div>" +
           "</div></section>" + ctaBand();
       }
 
-      function viewDepoimentos(){
-        return pageHead("Quem já cresceu com a gente", "Clientes", "reais, marcas reais", "Marcas atendidas hoje pela Marketing 2.0, com movimentação diária e tráfego pago incluso.") +
-          '<section class="section"><div class="wrap"><div class="grid-3">' + depoimentoCards() + "</div>" +
-          '<div style="margin-top:3.5rem">' +
-            '<p style="text-align:center; font-size:.72rem; text-transform:uppercase; letter-spacing:.2em; color:var(--red); font-weight:800; margin-bottom:1.25rem">Marcas que crescem com a Marketing 2.0</p>' +
-            '<p style="text-align:center; color:var(--ink-soft); font-weight:700; line-height:2; max-width:52rem; margin:0 auto">' + clientLogos.map(esc).join(" &nbsp;·&nbsp; ") + "</p>" +
-          "</div></div></section>" + ctaBand();
-      }
 
+      /* Portfólio filtrável por tipo: só artes e telas reais que já
+         existem no site/assets — nenhuma peça inventada. */
+      var PF_TIPOS = [
+        { id: "todos", label: "Todos" },
+        { id: "redes", label: "Redes sociais" },
+        { id: "sites", label: "Sites" },
+        { id: "sistemas", label: "Sistemas" },
+        { id: "foto-video", label: "Foto e vídeo" }
+      ];
+      var PF_PECAS = [
+        { tipo: "redes", tag: "Redes sociais", titulo: "Arte: Tendências 2027", img: "assets/noticias/noticia-1536.jpg", cls: "retrato",
+          desc: "Arte da matéria sobre as 5 tendências de marketing digital para 2027, publicada pela Marketing 2.0.",
+          link: "https://www.mktportal.com.br/#m-1536", linkLabel: "Ver a matéria" },
+        { tipo: "redes", tag: "Redes sociais", titulo: "Arte: Ri Happy em crise", img: "assets/noticias/noticia-1196.jpg", cls: "retrato",
+          desc: "Arte da matéria sobre o pedido de recuperação extrajudicial da Ri Happy.",
+          link: "https://www.mktportal.com.br/#m-1196", linkLabel: "Ver a matéria" },
+        { tipo: "redes", tag: "Redes sociais", titulo: "Arte: novo logotipo do Instagram", img: "assets/noticias/noticia-instagram-logo.jpg", cls: "retrato",
+          desc: "Arte da notícia sobre a mudança do logotipo do Instagram após 10 anos.",
+          link: "https://www.instagram.com/p/DcAMXKqv1IE/", linkLabel: "Ver no Instagram" },
+        { tipo: "sites", tag: "Sites", titulo: "MKT Portal", img: "assets/screens/mkt-portal-1.jpg",
+          desc: "Portal de notícias e guias comerciais do grupo, com cobertura regional e nacional todos os dias.",
+          link: "https://www.mktportal.com.br", linkLabel: "Acessar o site" },
+        { tipo: "sites", tag: "Sites", titulo: "Buskiache", img: "assets/screens/buskiache-1.jpg",
+          desc: "Guia comercial com busca por cidade e categoria, conectando o comércio local a novos clientes.",
+          link: "https://www.buskiache.com.br", linkLabel: "Acessar o site" },
+        { tipo: "sites", tag: "Sites", titulo: "Loja de E-books Marketing 2.0", img: "assets/screens/ebooks-1.jpg",
+          desc: "Loja digital com catálogo de e-books de saúde, marketing digital e ganhar dinheiro.",
+          link: "https://ebooks.marketing2ponto0.com.br", linkLabel: "Acessar a loja" },
+        { tipo: "sistemas", tag: "Sistemas", titulo: "Agenda Fácil", img: "assets/screens/agenda-facil-1.jpg",
+          desc: "Agendamento online para clínicas e consultórios: o paciente marca pelo celular e a clínica organiza a agenda.",
+          link: "https://agendafacil.marketing2ponto0.com.br", linkLabel: "Conhecer o sistema" },
+        { tipo: "sistemas", tag: "Sistemas", titulo: "Reputação Pro", img: "assets/screens/reputacao-pro-1.jpg",
+          desc: "Respostas às avaliações do Google geradas com IA, publicadas só com a aprovação do dono.",
+          link: "https://reputacaopro.marketing2ponto0.com.br", linkLabel: "Conhecer o sistema" },
+        { tipo: "sistemas", tag: "Sistemas", titulo: "Leads Prontos", img: "assets/screens/leads-prontos-1.jpg",
+          desc: "Leads qualificados de quem pediu cotação, prontos para desbloquear e fechar.",
+          link: "https://leads.marketing2ponto0.com.br", linkLabel: "Conhecer o sistema" },
+        { tipo: "sistemas", tag: "Sistemas", titulo: "Venda no Link", img: "assets/screens/venda-no-link-1.jpg",
+          desc: "Catálogo digital e checkout pelo link, com pedidos caindo direto no WhatsApp.",
+          link: "https://www.vendanolink.com.br", linkLabel: "Conhecer o sistema" },
+        { tipo: "sistemas", tag: "Sistemas", titulo: "Robô de Vendas", img: "assets/screens/robo-de-vendas-1.jpg",
+          desc: "O robô preenche o anúncio nos grupos e no Marketplace; quem aperta Publicar é você.",
+          link: "https://robodevendas.marketing2ponto0.com.br", linkLabel: "Conhecer o sistema" },
+        { tipo: "sistemas", tag: "Sistemas", titulo: "O Futuro Político", img: "assets/screens/futuro-politico-1.jpg",
+          desc: "Mapa de votos de todas as cidades desde 2000, visitas da rua e apuração ao vivo.",
+          link: "https://ofuturopolitico.marketing2ponto0.com.br", linkLabel: "Conhecer o sistema" },
+        { tipo: "sistemas", tag: "Sistemas", titulo: "Mídia OOH 360º", img: "assets/screens/midia-ooh-1.jpg",
+          desc: "TV e rádio indoor para comércios, com programação e anúncios gerenciados à distância.",
+          link: "https://midiaooh360.com.br", linkLabel: "Conhecer o sistema" },
+        { tipo: "sistemas", tag: "Sistemas", titulo: "Achadinhos", img: "assets/screens/achadinhos-1.jpg",
+          desc: "Ofertas encontradas nos marketplaces com texto de venda pronto para os grupos do afiliado.",
+          nav: "grupo-achadinhos", linkLabel: "Conhecer o sistema" },
+        { tipo: "foto-video", tag: "Foto e vídeo", titulo: "UP Fotos e Vídeos", img: "assets/logos/up-fotos-lockup.png", cls: "contain",
+          desc: "Produção audiovisual: fotografia de produto, ensaios institucionais, reels e cobertura de eventos.",
+          nav: "grupo-up-fotos", linkLabel: "Conhecer a UP" },
+        { tipo: "foto-video", tag: "Foto e vídeo", titulo: "Editor Foto/Vídeo", img: "assets/screens/editor-1.jpg",
+          desc: "Editor de foto e vídeo do grupo, direto no navegador, para o material das marcas.",
+          nav: "grupo-up-fotos", linkLabel: "Conhecer a produção" }
+      ];
+      window.pfFiltrar = function(btn){
+        var tipo = btn.getAttribute("data-pf-filtro");
+        var botoes = document.querySelectorAll("[data-pf-filtro]");
+        botoes.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        var visiveis = 0;
+        document.querySelectorAll("[data-pf-tipo]").forEach(function(card){
+          var mostrar = tipo === "todos" || card.getAttribute("data-pf-tipo") === tipo;
+          card.hidden = !mostrar;
+          if (mostrar) visiveis++;
+        });
+        var cont = document.getElementById("pfContagem");
+        if (cont) cont.textContent = visiveis + (visiveis === 1 ? " peça" : " peças") +
+          (tipo === "todos" ? " no portfólio" : " neste tipo");
+      };
       function viewPortfolio(){
+        var filtros = PF_TIPOS.map(function(t, i){
+          return '<button type="button" class="pf-filtro" data-pf-filtro="' + t.id + '" aria-pressed="' +
+            (i === 0 ? "true" : "false") + '" onclick="pfFiltrar(this)">' + esc(t.label) + "</button>";
+        }).join("");
+        var pecas = PF_PECAS.map(function(x){
+          var ver = x.link
+            ? '<a class="pf-ver" href="' + x.link + '" target="_blank" rel="noreferrer">' + esc(x.linkLabel) + " " + I.external + "</a>"
+            : '<a class="pf-ver" href="#" data-nav="' + x.nav + '">' + esc(x.linkLabel) + " " + I.arrow + "</a>";
+          return '<article class="pf-card" data-pf-tipo="' + x.tipo + '">' +
+            '<span class="pf-img' + (x.cls ? " " + x.cls : "") + '"><img src="' + x.img + '" alt="' +
+              esc(x.titulo) + ' — trabalho real da Marketing 2.0" loading="lazy"/></span>' +
+            '<div class="pf-body"><span class="pf-tag">' + esc(x.tag) + "</span><h3>" + esc(x.titulo) +
+            "</h3><p>" + esc(x.desc) + "</p>" + ver + "</div></article>";
+        }).join("");
         var items = SLIDES.map(function(src, idx){
           var n = idx + 1, nn = (n < 10 ? "0" + n : "" + n);
           return '<div class="pf-item"><img src="' + src + '" alt="Portfólio Marketing 2.0 — página ' + n + '" loading="' + (idx < 2 ? "eager" : "lazy") + '"/>' +
             '<span class="pf-num">#' + nn + "</span>" +
             '<button class="pf-expand" type="button" data-full="' + idx + '" aria-label="Ver página ' + n + ' em tela cheia">' + I.maximize + "</button></div>";
         }).join("");
-        return pageHead("Portfólio", "Conheça parte do", "nosso trabalho", "Cases, entregas e resultados que transformam marcas em líderes — apresentação completa em 16 páginas.") +
-          '<div class="wrap" style="max-width:64rem"><div class="pf-list">' + items + "</div>" +
+        return pageHead("Portfólio", "Conheça parte do", "nosso trabalho", "Filtre por tipo de entrega — redes sociais, sites, sistemas e foto/vídeo — e veja trabalhos reais do grupo. Abaixo, a apresentação completa em 16 páginas.") +
+          '<div class="wrap"><div class="pf-filtros" role="group" aria-label="Filtrar portfólio por tipo">' + filtros + "</div>" +
+          '<p class="pf-contagem" id="pfContagem">' + PF_PECAS.length + ' peças no portfólio</p>' +
+          '<div class="pf-grid">' + pecas + "</div></div>" +
+          '<div class="wrap pf-apresentacao" style="max-width:64rem">' +
+          secHead("Apresentação completa", "Portfólio em", "16 páginas", "") +
+          '<div class="pf-list">' + items + "</div>" +
           '<div class="pf-cta"><p>Pronto para ter resultados como esses na sua marca?</p><div class="row">' +
             '<a class="btn btn-red" href="#" data-nav="contato">Quero crescer agora ' + I.arrow + "</a>" +
             '<a class="btn btn-ghost" href="' + WHATSAPP + '" target="_blank" rel="noreferrer"><span style="width:1.1rem;height:1.1rem;display:inline-block">' + I.wa + "</span> WhatsApp</a>" +
@@ -1215,23 +2584,31 @@
 
       function viewContato(){
         var options = servicoOptions.map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; }).join("");
-        var waHref = contatoInteresse ? whatsappDe(contatoInteresse) : WHATSAPP;
+        var waMsg = contatoInteresse
+          ? encodeURIComponent("Olá! Vim pelo site da Marketing 2.0 e quero saber mais sobre " + contatoInteresse + ".")
+          : encodeURIComponent("Olá! Vim pelo site e gostaria de mais informações.");
+        function waCard(numero, rotulo, fone){
+          return '<a class="contact-card" href="https://wa.me/' + numero + "?text=" + waMsg + '" target="_blank" rel="noreferrer">' +
+            '<span class="icon-box" style="background:#fff;padding:.35rem;box-sizing:border-box"><img src="assets/whatsapp.svg" alt="" width="24" height="24" style="width:100%;height:100%;display:block"/></span>' +
+            '<span><span class="k">' + rotulo + '</span><span class="v" style="display:block">' + fone + "</span></span></a>";
+        }
         var msgInicial = contatoInteresse ? "Olá! Vim pelo site da Marketing 2.0 e quero saber mais sobre " + contatoInteresse + "." : "";
         return '<section class="section"><div class="wrap contact-grid" style="max-width:72rem"><div>' +
           '<span class="eyebrow">Fale com a gente</span>' +
           '<h1 style="font-size:clamp(2rem,5vw,3.2rem); font-weight:900; line-height:1.12; margin-top:1rem">Vamos conversar<br/>sobre o seu <span class="hl">negócio</span></h1>' +
           '<p style="margin-top:1rem; color:var(--ink-soft); line-height:1.65; max-width:28rem">Preencha o formulário e um especialista entrará em contato em até 24h com uma análise inicial gratuita.</p>' +
           '<div class="contact-stack">' +
-            '<a class="contact-card" href="' + waHref + '" target="_blank" rel="noreferrer"><span class="icon-box"><span style="width:1.3rem;height:1.3rem;display:block">' + I.wa + '</span></span><span><span class="k">WhatsApp' + (contatoInteresse ? " · " + esc(contatoInteresse) : "") + '</span><span class="v" style="display:block">(11) 9.3450-3566</span></span></a>' +
+            waCard("5511934503566", "WhatsApp · DDD 11" + (contatoInteresse ? " · " + esc(contatoInteresse) : ""), "(11) 93450-3566") +
+            waCard("5513996820331", "WhatsApp · DDD 13", "(13) 99682-0331") +
             '<a class="contact-card" href="mailto:' + CONTACT_EMAIL + '"><span class="icon-box">' + I.mail + '</span><span><span class="k">E-mail</span><span class="v" style="display:block">' + CONTACT_EMAIL + "</span></span></a>" +
             '<div class="contact-card" style="align-items:flex-start"><span class="icon-box">' + I.instagram + '</span><span style="flex:1"><span class="k">Redes sociais</span><span class="v" style="display:block">@marketing2ponto0</span>' +
               '<span class="social-chips">' +
-                '<a href="' + SOCIAL.instagram + '" target="_blank" rel="noreferrer">Instagram</a>' +
-                '<a href="' + SOCIAL.facebook + '" target="_blank" rel="noreferrer">Facebook</a>' +
-                '<a href="' + SOCIAL.linkedin + '" target="_blank" rel="noreferrer">LinkedIn</a>' +
-                '<a href="' + SOCIAL.tiktok + '" target="_blank" rel="noreferrer">TikTok</a>' +
+                '<a href="' + SOCIAL.instagram + '" target="_blank" rel="noreferrer">' + I.instagram + 'Instagram</a>' +
+                '<a href="' + SOCIAL.facebook + '" target="_blank" rel="noreferrer">' + I.fb + 'Facebook</a>' +
+                '<a href="' + SOCIAL.linkedin + '" target="_blank" rel="noreferrer">' + I.linkedin + 'LinkedIn</a>' +
+                '<a href="' + SOCIAL.tiktok + '" target="_blank" rel="noreferrer">' + I.tiktok + 'TikTok</a>' +
               "</span></span></div>" +
-            '<div class="contact-card"><span class="icon-box">' + I.phone + '</span><span><span class="k">Atendimento</span><span class="v" style="display:block">Seg a Sex · 8h às 17h</span></span></div>' +
+            '<div class="contact-card"><span class="icon-box">' + I.phone + '</span><span><span class="k">Atendimento · horário comercial</span><span class="v" style="display:block">Segunda a sexta · 8h às 17h</span></span></div>' +
           "</div></div>" +
           '<form class="lead" id="leadForm" novalidate>' +
             '<div class="form-2">' +
@@ -1259,9 +2636,10 @@
         "processo": viewProcesso,
         "grupo": viewGrupo,
         "noticias": viewNoticias,
-        "depoimentos": viewDepoimentos,
         "portfolio": viewPortfolio,
-        "contato": viewContato
+        "contato": viewContato,
+        "privacidade": viewPrivacidade,
+        "termos": viewTermos
       };
 
       /* ============ Navegação ============ */
@@ -1277,10 +2655,12 @@
         if (view.indexOf("grupo-") === 0) html = viewGrupoDetail(view.slice(6));
         else html = (VIEWS[view] || viewHome)();
         app.innerHTML = html;
+        document.body.setAttribute("data-view", baseView(view));
         window.scrollTo({ top: 0, behavior: "auto" });
         closeMenu();
         markActive();
         bindView();
+        atualizarNoticiasDoPortal();
         try { history.replaceState(null, "", "#" + view); } catch (e) {}
         document.title = titleFor(view);
       }
@@ -1294,9 +2674,10 @@
           "processo": "Processo — Marketing 2.0",
           "grupo": "Grupo — Marketing 2.0",
           "noticias": "Notícias — Marketing 2.0",
-          "depoimentos": "Clientes — Marketing 2.0",
           "portfolio": "Portfólio — Marketing 2.0",
-          "contato": "Contato — Marketing 2.0"
+          "contato": "Contato — Marketing 2.0",
+          "privacidade": "Privacidade — Marketing 2.0",
+          "termos": "Termos de Uso — Marketing 2.0"
         };
         if (view.indexOf("grupo-") === 0) {
           for (var i = 0; i < grupo.length; i++) if (grupo[i].id === view.slice(6)) return grupo[i].name + " — Grupo Marketing 2.0";
@@ -1389,6 +2770,178 @@
           });
         }
       }
+      /* ============ Pacote motion ============ */
+      function reducedMotion(){
+        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+      var revealObserver = null, counterObserver = null, heroObserver = null, counterRafs = [];
+
+      /* 1. Alvo do hero: parallax/tilt suave com dedo ou mouse; pausa fora da tela */
+      function initHeroTarget(){
+        var hero = app.querySelector(".hero");
+        if (heroObserver) { heroObserver.disconnect(); heroObserver = null; }
+        if (!hero) return;
+        if (window.IntersectionObserver) {
+          heroObserver = new IntersectionObserver(function(entries){
+            hero.classList.toggle("target-paused", !entries[0].isIntersecting);
+          }, { threshold: 0 });
+          heroObserver.observe(hero);
+        }
+        if (reducedMotion()) return;
+        function move(e){
+          var r = hero.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2));
+          var py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) * 2));
+          hero.style.setProperty("--px", px.toFixed(3));
+          hero.style.setProperty("--py", py.toFixed(3));
+        }
+        function reset(){
+          hero.style.setProperty("--px", "0");
+          hero.style.setProperty("--py", "0");
+        }
+        hero.addEventListener("pointermove", move, { passive: true });
+        hero.addEventListener("pointerdown", move, { passive: true });
+        hero.addEventListener("pointerleave", reset);
+        hero.addEventListener("pointercancel", reset);
+      }
+
+      /* 2. Números +10/+50/+100K contando ao entrar na tela */
+      function animateCount(el){
+        var target = parseInt(el.getAttribute("data-target"), 10) || 0;
+        var suffix = el.getAttribute("data-suffix") || "";
+        var duration = 1300, start = null;
+        function frame(ts){
+          if (!start) start = ts;
+          var p = Math.min(1, (ts - start) / duration);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = "+" + Math.round(target * eased) + suffix;
+          if (p < 1) counterRafs.push(requestAnimationFrame(frame));
+          else el.textContent = "+" + target + suffix;
+        }
+        counterRafs.push(requestAnimationFrame(frame));
+      }
+      function initCounters(){
+        if (counterObserver) { counterObserver.disconnect(); counterObserver = null; }
+        for (var i = 0; i < counterRafs.length; i++) cancelAnimationFrame(counterRafs[i]);
+        counterRafs = [];
+        var nums = app.querySelectorAll(".hero-stats .num[data-target]");
+        if (!nums.length || reducedMotion() || !window.IntersectionObserver) return;
+        /* Zera antes da pintura (bind roda logo após o render): sem piscar o valor final */
+        for (var j = 0; j < nums.length; j++) {
+          nums[j].textContent = "+0" + (nums[j].getAttribute("data-suffix") || "");
+        }
+        counterObserver = new IntersectionObserver(function(entries){
+          for (var k = 0; k < entries.length; k++) {
+            if (entries[k].isIntersecting) {
+              animateCount(entries[k].target);
+              counterObserver.unobserve(entries[k].target);
+            }
+          }
+        }, { threshold: .35 });
+        for (var m = 0; m < nums.length; m++) counterObserver.observe(nums[m]);
+      }
+
+      /* 3. Entrada suave das seções ao rolar (discreta, uma vez só) */
+      function initReveal(){
+        if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
+        if (reducedMotion() || !window.IntersectionObserver) return;
+        var els = app.querySelectorAll(
+          ".sec-head, .card, .news-card, .dif-item, .proc-step, .wide-panel, " +
+          ".detail-panel, .pf-item, .cta-in, .marquee-band, .contact-card, form.lead, " +
+          ".dif-split > div:first-child"
+        );
+        if (!els.length) return;
+        var parents = [], counts = [];
+        for (var i = 0; i < els.length; i++) {
+          var parent = els[i].parentNode;
+          var idx = parents.indexOf(parent);
+          if (idx === -1) { parents.push(parent); counts.push(0); idx = parents.length - 1; }
+          els[i].style.transitionDelay = Math.min(counts[idx]++, 5) * 60 + "ms";
+          els[i].classList.add("reveal");
+        }
+        revealObserver = new IntersectionObserver(function(entries){
+          for (var k = 0; k < entries.length; k++) {
+            if (!entries[k].isIntersecting) continue;
+            var el = entries[k].target;
+            el.classList.add("in");
+            revealObserver.unobserve(el);
+            /* Limpa depois da transição p/ o hover/tilt voltarem ao ritmo normal */
+            (function(node){
+              setTimeout(function(){
+                node.classList.remove("reveal", "in");
+                node.style.transitionDelay = "";
+              }, 1200);
+            })(el);
+          }
+        }, { threshold: .1, rootMargin: "0px 0px -6% 0px" });
+        for (var m = 0; m < els.length; m++) revealObserver.observe(els[m]);
+      }
+
+      /* Carrosséis do Grupo e das marcas: arrastar com o mouse (no dedo, a rolagem é
+         nativa). Clique depois de arrastar não abre o card. */
+      function initGrupoCarrossel(){
+        var tracks = app.querySelectorAll(".grupo-track, .parceiro-track, .news-track");
+        for (var i = 0; i < tracks.length; i++) {
+          (function(t){
+            var arrastando = false, startX = 0, startScroll = 0, moveu = false;
+            t.addEventListener("pointerdown", function(e){
+              if (e.pointerType !== "mouse") return;
+              arrastando = true; moveu = false;
+              startX = e.clientX; startScroll = t.scrollLeft;
+            });
+            t.addEventListener("pointermove", function(e){
+              if (!arrastando) return;
+              var dx = e.clientX - startX;
+              if (Math.abs(dx) > 6) { moveu = true; t.classList.add("arrastando"); }
+              if (moveu) t.scrollLeft = startScroll - dx;
+            }, { passive: true });
+            function soltar(){
+              arrastando = false;
+              t.classList.remove("arrastando");
+            }
+            t.addEventListener("pointerup", soltar);
+            t.addEventListener("pointercancel", soltar);
+            t.addEventListener("pointerleave", soltar);
+            t.addEventListener("click", function(e){
+              if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; }
+            }, true);
+            t.addEventListener("dragstart", function(e){ e.preventDefault(); });
+          })(tracks[i]);
+        }
+      }
+
+      /* 4. Cards do Grupo: leve inclinação com dedo/mouse (brilho dourado é CSS) */
+      function initGrupoTilt(){
+        if (reducedMotion()) return;
+        var cards = app.querySelectorAll(".grupo-card");
+        for (var i = 0; i < cards.length; i++) {
+          (function(card){
+            function move(e){
+              var tr = card.closest ? card.closest(".grupo-track") : null;
+              if (tr && tr.classList.contains("arrastando")) { reset(); return; }
+              var r = card.getBoundingClientRect();
+              if (!r.width || !r.height) return;
+              var x = (e.clientX - r.left) / r.width - .5;
+              var y = (e.clientY - r.top) / r.height - .5;
+              card.classList.add("is-tilting");
+              card.style.transform =
+                "perspective(850px) rotateX(" + (-y * 6).toFixed(2) + "deg)" +
+                " rotateY(" + (x * 7).toFixed(2) + "deg) translateY(-4px)";
+            }
+            function reset(){
+              card.classList.remove("is-tilting");
+              card.style.transform = "";
+            }
+            card.addEventListener("pointermove", move, { passive: true });
+            card.addEventListener("pointerdown", move, { passive: true });
+            card.addEventListener("pointerleave", reset);
+            card.addEventListener("pointerup", reset);
+            card.addEventListener("pointercancel", reset);
+          })(cards[i]);
+        }
+      }
+
       function bindView(){
         var expandBtns = app.querySelectorAll("[data-full]");
         for (var i = 0; i < expandBtns.length; i++) {
@@ -1397,6 +2950,17 @@
           });
         }
         initMotion();
+        initHeroTarget();
+        initCounters();
+        initReveal();
+        initGrupoCarrossel();
+        initMvvBaralho();
+        initEquipeBaralho();
+        initSolucoesPodio();
+        initCasesPodio();
+        initGrupoTilt();
+        initSimulador();
+        initAgenda();
         var form = document.getElementById("leadForm");
         if (form) form.addEventListener("submit", onLeadSubmit);
       }
@@ -1430,6 +2994,26 @@
           "<p>Recebemos seu contato e já abrimos o WhatsApp para agilizar a conversa. Falaremos em breve.</p></div>";
       }
 
+      /* Área do cliente: abre a URL pública quando existir; até lá, contato */
+      document.addEventListener("click", function(e){
+        var t = e.target.closest ? e.target.closest("[data-area-cliente]") : null;
+        if (!t) return;
+        e.preventDefault();
+        if (AREA_CLIENTE_URL) { window.open(AREA_CLIENTE_URL, "_blank", "noopener,noreferrer"); return; }
+        contatoInteresse = "Área do cliente";
+        navigate("contato");
+      });
+
+      /* Botão "Agendar reunião" rola até a seção (ou abre a home nela) */
+      document.addEventListener("click", function(e){
+        var t = e.target.closest ? e.target.closest("[data-scroll-agenda]") : null;
+        if (!t) return;
+        e.preventDefault();
+        var alvo = document.getElementById("agendar");
+        if (!alvo) { navigate("home"); alvo = document.getElementById("agendar"); }
+        if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
       /* Clique global em [data-nav] */
       document.addEventListener("click", function(e){
         var t = e.target.closest ? e.target.closest("[data-nav]") : null;
@@ -1445,9 +3029,10 @@
       mainNav.innerHTML = NAV.map(function(n){
         return '<a href="#" data-nav="' + n.view + '" data-nav-link="' + n.view + '">' + n.label + "</a>";
       }).join("");
+      mainNav.innerHTML += '<a href="#" data-area-cliente>Área do cliente</a>';
       mobileNav.innerHTML = NAV.map(function(n){
         return '<a href="#" data-nav="' + n.view + '" data-nav-link="' + n.view + '">' + n.label + "</a>";
-      }).join("") + '<a class="btn btn-red" href="#" data-nav="contato">Falar agora ' + I.arrow + "</a>";
+      }).join("") + '<a href="#" data-area-cliente>Área do cliente</a>' + '<a class="btn btn-red" href="#" data-nav="contato">Falar agora ' + I.arrow + "</a>";
 
       var burger = document.getElementById("burger");
       var mobileMenu = document.getElementById("mobileMenu");
@@ -1471,13 +3056,47 @@
 
       /* ============ Rodapé / WhatsApp ============ */
       document.getElementById("year").textContent = new Date().getFullYear();
-      document.getElementById("waFloat").href = WHATSAPP;
-      document.getElementById("waFloat").innerHTML = I.wa;
+      var waFloat = document.getElementById("waFloat");
+      var waChooser = document.getElementById("waChooser");
+      /* Logo real/original do WhatsApp, do arquivo já existente no workspace (assets/whatsapp.svg), sem redesenhar */
+      waFloat.innerHTML = '<img src="assets/whatsapp.svg" alt="" width="24" height="24"/>';
+      waChooser.querySelectorAll("[data-wa-ico]").forEach(function(el){ el.innerHTML = '<img src="assets/whatsapp.svg" alt="" width="24" height="24"/>'; });
+      function waLink(numero){
+        var pagina = (location.hash || "").replace(/^#\/?/, "").split("/")[0];
+        var deOnde = pagina ? "site da Marketing 2.0 (página: " + pagina + ")" : "site da Marketing 2.0";
+        return "https://wa.me/" + numero + "?text=" +
+          encodeURIComponent("Olá! Vim pelo " + deOnde + " e gostaria de mais informações.");
+      }
+      function waAtualizarLinks(){
+        document.getElementById("waOpt11").href = waLink("5511934503566");
+        document.getElementById("waOpt13").href = waLink("5513996820331");
+      }
+      function waFechar(){
+        waChooser.classList.remove("open");
+        waChooser.setAttribute("aria-hidden", "true");
+        waFloat.setAttribute("aria-expanded", "false");
+      }
+      waFloat.addEventListener("click", function(e){
+        e.stopPropagation();
+        var abrir = !waChooser.classList.contains("open");
+        if (abrir) {
+          waAtualizarLinks();
+          waChooser.classList.add("open");
+          waChooser.setAttribute("aria-hidden", "false");
+          waFloat.setAttribute("aria-expanded", "true");
+        } else { waFechar(); }
+      });
+      waChooser.addEventListener("click", function(e){ e.stopPropagation(); });
+      document.addEventListener("click", waFechar);
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape") waFechar(); });
+      waAtualizarLinks();
       document.getElementById("footerSocial").innerHTML =
         '<a href="' + SOCIAL.instagram + '" target="_blank" rel="noreferrer" aria-label="Instagram">' + I.instagram + "</a>" +
         '<a href="' + SOCIAL.facebook + '" target="_blank" rel="noreferrer" aria-label="Facebook">' + I.fb + "</a>" +
-        '<a href="' + SOCIAL.linkedin + '" target="_blank" rel="noreferrer" aria-label="LinkedIn">' + I.linkedin + "</a>" +
-        '<a href="' + SOCIAL.tiktok + '" target="_blank" rel="noreferrer" aria-label="TikTok">' + I.tiktok + "</a>";
+        '<a href="' + SOCIAL.threads + '" target="_blank" rel="noreferrer" aria-label="Threads">' + I.threads + "</a>" +
+        '<a href="' + SOCIAL.tiktok + '" target="_blank" rel="noreferrer" aria-label="TikTok">' + I.tiktok + "</a>" +
+        '<a href="' + SOCIAL.youtube + '" target="_blank" rel="noreferrer" aria-label="YouTube">' + I.youtube + "</a>" +
+        '<a href="' + SOCIAL.linkedin + '" target="_blank" rel="noreferrer" aria-label="LinkedIn">' + I.linkedin + "</a>";
 
       /* ============ Visualizador do portfólio ============ */
       var viewer = document.getElementById("viewer");
@@ -1521,6 +3140,24 @@
         if (e.key === "Escape") closeViewer();
       });
 
+      /* ============ Cookies (LGPD) ============ */
+      (function(){
+        var banner = document.getElementById("cookieBanner");
+        var escolha = null;
+        try { escolha = localStorage.getItem("mkt-cookies"); } catch (e) {}
+        if (escolha === "aceito" && window.mktLigarMedicao) mktLigarMedicao();
+        if (!escolha && banner) banner.classList.add("on");
+        function decidir(v){
+          try { localStorage.setItem("mkt-cookies", v); } catch (e) {}
+          if (banner) banner.classList.remove("on");
+          if (v === "aceito" && window.mktLigarMedicao) { mktLigarMedicao(); if (window.mktMedir) mktMedir("PageView"); }
+        }
+        var ba = document.getElementById("cookieAceitar");
+        var br = document.getElementById("cookieRecusar");
+        if (ba) ba.addEventListener("click", function(){ decidir("aceito"); });
+        if (br) br.addEventListener("click", function(){ decidir("recusado"); });
+      })();
+
       /* ============ Início ============ */
       var initial = "home";
       try {
@@ -1529,5 +3166,5 @@
       } catch (e) {}
       navigate(initial);
     </script>
-  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script></body>
+  </body>
 </html>
