@@ -1321,9 +1321,9 @@
       };
 
       var mvv = [
-        { icon: "target", label: "Missão", title: "Tudo que sua marca precisa, num lugar só", desc: "Ajudar marcas a crescer com estratégia, conteúdo e sistemas próprios num lugar só — do post à plataforma, sem a marca precisar montar um quebra-cabeça de fornecedores." },
-        { icon: "eye", label: "Visão", title: "O ecossistema completo de marketing", desc: "Ser o ecossistema completo de marketing da região e online: agência, sistemas próprios e parceiros credenciados trabalhando juntos para a marca crescer." },
-        { icon: "heart", label: "Valores", title: "Nossos pilares", desc: "Resultado real, transparência em cada etapa, marca própria sem white label e atendimento próximo, de quem conhece o seu negócio pelo nome." }
+        { icon: "target", label: "Missão", title: "Crescimento digital com inteligência", desc: "Ajudar empresas a crescerem no ambiente digital com estratégias inteligentes, criativas e mensuráveis." },
+        { icon: "eye", label: "Visão", title: "Referência em marketing no Brasil", desc: "Ser referência em marketing no Brasil, reconhecida pela inovação e resultados consistentes." },
+        { icon: "heart", label: "Valores", title: "Nossos pilares", desc: "Comprometimento, criatividade, transparência e foco em resultados." }
       ];
 
       var diferenciais = [
@@ -1494,8 +1494,14 @@
             '<p class="desc">' + esc(m.desc) + "</p></article>";
         }).join("");
       }
-      function mvvGrid(){
-        return '<div class="mvv-grid">' + mvvCards() + '</div>';
+      function mvvCarrossel(){
+        var cards = mvv.map(function(m, i){
+          return '<article class="card pos-' + i + '" data-mvv="' + i + '" role="button" tabindex="0" aria-label="' + esc(m.label) + ' — toque para ver o próximo">' + iconBox(m.icon) +
+            '<div class="mvv-label" style="margin-top:1.25rem">' + esc(m.label) + "</div>" +
+            "<h3 style='margin-top:.5rem'>" + esc(m.title) + "</h3>" +
+            '<p class="desc">' + esc(m.desc) + "</p></article>";
+        }).join("");
+        return '<div class="mvv-baralho" id="mvvBaralho">' + cards + '<p class="mvv-dica">Toque no card para ver o próximo</p></div>';
       }
       /* Pódio giratório genérico: pos-0 frente, pos-1/pos-2 atrás dos
          lados, resto oculto atrás. Tocar gira; arrastar gira no sentido. */
@@ -2313,7 +2319,7 @@
 
         '<section class="section"><div class="wrap">' +
           secHead("Quem somos", "Missão, visão e", "valores", "Marketing 2.0 | O Motor de Crescimento do Seu Negócio") +
-          mvvGrid() +
+          mvvCarrossel() +
           quemSomosPanel() +
         "</div></section>" +
 
@@ -2373,7 +2379,7 @@
       function viewQuemSomos(){
         return pageHead("Quem somos", "Marketing 2.0 |", "O Motor de Crescimento do Seu Negócio", "") +
           '<section class="section"><div class="wrap">' + quemSomosPanel() +
-          mvvGrid() +
+          mvvCarrossel() +
           '<div class="hero-stats" style="margin:3rem auto 0; max-width:36rem">' + statsHtml(true) + "</div>" +
           "</div></section>" + fundadorSection() + agendaSection() + ctaBand();
       }
